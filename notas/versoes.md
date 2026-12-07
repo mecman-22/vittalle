@@ -7,6 +7,9 @@ Como registrar: a entrada mais nova fica no topo, com versão, data (horário de
 
 ---
 
+## 0.0.1019 — 07/12/2026
+- **Serviços (por ocasião):** os 6 cartões (Casamento, Formatura, Padrinhos e pais dos noivos, Trabalho e dia a dia, Peças leves para o calor, Ajuste da sua peça) estavam só com fundo escuro e agora mostram uma foto cada, usando fotos que já estavam no site. (pedido do Mec · `916a15a`)
+
 ## 0.0.1018 — 13/11/2026
 - **Loja:** no bloco de horários e pagamento, novo convite "Já fez uma peça com a gente? Conte como foi no Google", com o botão "Avaliar no Google" que abre a página da loja no Google Maps. (rotina Vittalle+ · `b1383cc`)
 
