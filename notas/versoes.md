@@ -7,6 +7,9 @@ Como registrar: a entrada mais nova fica no topo, com versão, data (horário de
 
 ---
 
+## 0.0.1020 — 07/12/2026
+- **Serviços (por ocasião), celular:** os cartões ficaram mais altos, para a foto de cada ocasião aparecer inteira atrás do título em vez de uma faixa fina. (pedido do Mec · `566fdc6`)
+
 ## 0.0.1019 — 07/12/2026
 - **Serviços (por ocasião):** os 6 cartões (Casamento, Formatura, Padrinhos e pais dos noivos, Trabalho e dia a dia, Peças leves para o calor, Ajuste da sua peça) estavam só com fundo escuro e agora mostram uma foto cada, usando fotos que já estavam no site. (pedido do Mec · `916a15a`)
 
