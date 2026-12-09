@@ -1,0 +1,4 @@
+# Configuracao do GitHub Pages
+# As notas internas (pesquisa, fontes, versoes) ficam so no repositorio e nao sao publicadas no site.
+exclude:
+  - notas
