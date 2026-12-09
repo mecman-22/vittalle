@@ -7,6 +7,11 @@ Como registrar: a entrada mais nova fica no topo, com versão, data (horário de
 
 ---
 
+## 0.0.1021 — 09/12/2026
+- **Fotos (Início, Serviços e Portfólio):** cada foto ganhou uma versão menor (500 px, pasta img/fotos-500), usada quando a foto aparece pequena na tela. As páginas ficaram bem mais leves no computador (Portfólio: de 2,2 MB para 0,8 MB; Serviços: de 1,5 MB para 0,6 MB; Início: de 0,8 MB para 0,35 MB). Celulares de tela nítida e a foto ampliada continuam usando a foto grande, então nada perde qualidade.
+- **Segurança:** as notas internas (pesquisa, fontes, histórico) deixaram de ser publicadas no endereço do site. Elas continuam guardadas no GitHub.
+- **Google:** o mapa do site (sitemap) foi atualizado com a data de hoje. (auditoria a pedido do Mec · `8852e17`)
+
 ## 0.0.1020 — 07/12/2026
 - **Serviços (por ocasião), celular:** os cartões ficaram mais altos, para a foto de cada ocasião aparecer inteira atrás do título em vez de uma faixa fina. (pedido do Mec · `566fdc6`)
 
