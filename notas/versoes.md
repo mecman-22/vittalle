@@ -7,6 +7,10 @@ Como registrar: a entrada mais nova fica no topo, com versão, data (horário de
 
 ---
 
+## 0.0.1022 — 09/12/2026
+- **Catálogo:** as fotos dos tecidos ganharam mais um tamanho (400 px, pasta img/catalogo-400), usado nas telas comuns de computador e nos celulares de tela menos nítida. Nessas telas a página caiu de 1,2 MB para 0,7 MB. Telas muito nítidas continuam com a foto de 550 px, e a foto ampliada continua com 1100 px. As fotos originais não mudaram.
+- **Menu (todas as páginas):** a área de clique de cada link do menu ficou maior, sem mudar o visual, para ficar mais fácil acertar no computador e no celular. (style.css v=24 · pedido do Mec · `52ccacf`)
+
 ## 0.0.1021 — 09/12/2026
 - **Fotos (Início, Serviços e Portfólio):** cada foto ganhou uma versão menor (500 px, pasta img/fotos-500), usada quando a foto aparece pequena na tela. As páginas ficaram bem mais leves no computador (Portfólio: de 2,2 MB para 0,8 MB; Serviços: de 1,5 MB para 0,6 MB; Início: de 0,8 MB para 0,35 MB). Celulares de tela nítida e a foto ampliada continuam usando a foto grande, então nada perde qualidade.
 - **Segurança:** as notas internas (pesquisa, fontes, histórico) deixaram de ser publicadas no endereço do site. Elas continuam guardadas no GitHub.
