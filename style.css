@@ -496,6 +496,9 @@
   /* --- paginas separadas --- */
   .section-head h1{ font-size:clamp(1.8rem,3.4vw,2.8rem); max-width:14ch; }
   nav.links a[aria-current="page"]{ color:var(--brass); border-bottom:1px solid var(--brass); padding-bottom:2px; }
+  /* area de clique maior nos links do menu, sem mudar o visual */
+  nav.links a{ position:relative; }
+  nav.links a::before{ content:""; position:absolute; inset:-11px -7px; }
   .tick{ cursor:pointer; }
   .tick.active{ color:var(--silver); }
   .page-top{ padding-top:56px; }
