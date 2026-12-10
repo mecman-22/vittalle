@@ -54,3 +54,69 @@ document.documentElement.classList.add('js');
   lightbox.addEventListener('click', (e) => { if(e.target === lightbox) closeLightbox(); });
   document.addEventListener('keydown', (e) => { if(e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox(); });
   }
+
+  /* Catalogo: o cliente separa os tecidos de que gostou e manda a lista pronta no WhatsApp.
+     A selecao fica guardada so no navegador do cliente (localStorage). */
+  (function(){
+    const items = document.querySelectorAll('.malha-item');
+    if(!items.length) return;
+    const KEY = 'vittalle-tecidos-separados';
+    let picked = [];
+    try { picked = JSON.parse(localStorage.getItem(KEY)) || []; } catch(e){ picked = []; }
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(picked)); } catch(e){} };
+    const label = (it) => {
+      const ref = it.querySelector('.malha-ref'), name = it.querySelector('.malha-name');
+      return ((ref ? ref.textContent.trim() + ' ' : '') + (name ? name.textContent.trim() : '')).trim();
+    };
+
+    const bar = document.createElement('div');
+    bar.className = 'pick-bar';
+    bar.setAttribute('role','region');
+    bar.setAttribute('aria-label','Tecidos separados');
+    bar.innerHTML = '<span class="pick-count" aria-live="polite"></span>' +
+      '<a class="pick-send" target="_blank" rel="noopener">Enviar no WhatsApp</a>' +
+      '<button type="button" class="pick-clear">Limpar</button>';
+    document.body.appendChild(bar);
+    const count = bar.querySelector('.pick-count');
+    const send = bar.querySelector('.pick-send');
+
+    const buttons = [];
+    function render(){
+      const valid = picked.filter(p => buttons.some(b => b.dataset.pick === p));
+      if(valid.length !== picked.length){ picked = valid; save(); }
+      buttons.forEach(b => {
+        const on = picked.includes(b.dataset.pick);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.textContent = on ? '✓ Separado' : '+ Separar';
+        b.closest('.malha-item').classList.toggle('picked', on);
+      });
+      const n = picked.length;
+      count.textContent = n === 1 ? '1 tecido separado' : n + ' tecidos separados';
+      const msg = 'Olá, vi o site da Vittalle Speciale e separei estes tecidos do catálogo:\n' +
+        picked.map(p => '- ' + p).join('\n') + '\nPodemos conversar sobre a peça?';
+      send.href = 'https://wa.me/5521972672477?text=' + encodeURIComponent(msg);
+      bar.classList.toggle('show', n > 0);
+      document.body.classList.toggle('has-pick', n > 0);
+    }
+
+    items.forEach(it => {
+      const info = it.querySelector('.malha-info');
+      const id = label(it);
+      if(!info || !id) return;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'malha-pick';
+      b.dataset.pick = id;
+      b.setAttribute('aria-label', 'Separar ' + id);
+      b.addEventListener('click', (e) => {
+        e.stopPropagation();
+        picked = picked.includes(id) ? picked.filter(p => p !== id) : picked.concat(id);
+        save(); render();
+      });
+      b.addEventListener('keydown', (e) => e.stopPropagation());
+      info.appendChild(b);
+      buttons.push(b);
+    });
+    bar.querySelector('.pick-clear').addEventListener('click', () => { picked = []; save(); render(); });
+    render();
+  })();

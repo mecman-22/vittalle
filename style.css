@@ -583,3 +583,41 @@
   }
   /* toque mais rapido: sem atraso de duplo toque e sem destaque azul */
   a, button, [role="button"], [role="link"], summary{ touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+  /* --- Catálogo: separar tecidos e mandar a lista no WhatsApp --- */
+  .pick-hint{ display:none; margin:18px 0 0; font-size:14px; line-height:1.5; color:var(--ink-soft); }
+  .js .pick-hint{ display:block; }
+  .malha-item .malha-pick{
+    display:block; width:100%; margin-top:10px; padding:9px 8px; cursor:pointer;
+    font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:0.05em; text-transform:uppercase;
+    background:transparent; color:var(--ink); border:1px solid var(--ink); border-radius:2px;
+    transition:background .2s ease, color .2s ease;
+  }
+  .malha-item .malha-pick:hover{ background:var(--ink); color:var(--ivory); }
+  .malha-item .malha-pick:focus-visible{ outline:2px solid var(--brass); outline-offset:2px; }
+  .malha-item .malha-pick[aria-pressed="true"]{ background:var(--ink); color:var(--silver); }
+  .malha-item.picked{ border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); }
+  .pick-bar{
+    position:fixed; left:50%; bottom:18px; z-index:61; transform:translate(-50%, 140%);
+    display:flex; align-items:center; gap:14px; padding:10px 10px 10px 18px;
+    background:var(--ink); color:var(--ivory); border:1px solid rgba(201,203,208,.35); border-radius:999px;
+    box-shadow:0 10px 30px rgba(0,0,0,.35); font-size:13px; white-space:nowrap;
+    opacity:0; visibility:hidden; transition:transform .3s ease, opacity .3s ease, visibility .3s;
+  }
+  .pick-bar.show{ transform:translate(-50%, 0); opacity:1; visibility:visible; }
+  .pick-bar .pick-send{
+    background:#1f7a4d; color:#fff; padding:10px 16px; border-radius:999px;
+    font-size:12px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase;
+  }
+  .pick-bar .pick-clear{
+    background:none; border:0; color:var(--silver); cursor:pointer; font:inherit; font-size:12px;
+    text-decoration:underline; padding:10px 8px;
+  }
+  .pick-bar a:focus-visible, .pick-bar button:focus-visible{ outline:2px solid var(--silver); outline-offset:2px; }
+  body.has-pick .wa-float{ display:none; }
+  body.has-pick{ padding-bottom:84px; }
+  @media (max-width:520px){
+    .pick-bar{ left:10px; right:10px; bottom:10px; transform:translateY(140%); justify-content:space-between; gap:8px; padding-left:14px; }
+    .pick-bar.show{ transform:translateY(0); }
+    .pick-bar .pick-count{ white-space:normal; font-size:12px; }
+  }
+  @media print{ .pick-bar, .malha-pick, .pick-hint{ display:none !important; } }
