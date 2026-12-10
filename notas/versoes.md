@@ -7,6 +7,10 @@ Como registrar: a entrada mais nova fica no topo, com versão, data (horário de
 
 ---
 
+## 0.0.1024 — 10/12/2026
+- **Início (banner):** as frases "A elegância na hora de vestir. Está na Vittalle" e "Qualidade. Sofisticação. Inovação." saíram da imagem do banner do computador, que agora mostra só o terno e o logo VITTALLE speciale. O fundo foi recomposto no lugar das letras, e o banner do celular já não tinha as frases.
+- **Início (nova faixa):** as duas frases foram para uma faixa grafite logo abaixo do banner, como texto de verdade e com a mesma composição (frase à esquerda e valores à direita, com as linhas prateadas). Agora elas aparecem também no celular e podem ser lidas pelo Google. (style.css v=26 · pedido do Mec · `5ec3c7e`)
+
 ## 0.0.1023 — 10/12/2026
 - **Catálogo:** cada tecido ganhou o botão "Separar". O cliente marca os tecidos de que gostou e aparece uma barra no rodapé da tela ("3 tecidos separados · Enviar no WhatsApp · Limpar"). O botão abre o WhatsApp com a lista pronta (referência e nome de cada tecido). A seleção fica guardada só no navegador do cliente, mesmo se ele sair e voltar. Uma frase abaixo dos atalhos das linhas explica como usar. Enquanto a barra aparece, o botão flutuante do WhatsApp sai da tela para não ficar um por cima do outro. (style.css v=25, app.js v=3 · pesquisa a pedido do Mec · `ce056aa`)
 
