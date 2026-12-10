@@ -430,3 +430,12 @@
 - Adaptado: loja.html, no bloco de horários e pagamento, ganhou "Já fez uma peça com a gente? Conte como foi no Google" com botão "Avaliar no Google" (link do Google Maps da loja já usado no site). Não mostra nota, contagem nem depoimentos (não confirmados). style.css v=22. Versão 0.0.1018.
 - Descartado: preços "a partir de", desconto à vista, consulta grátis, áreas atendidas (não confirmados), formulário por e-mail e newsletter (sem backend), exibir avaliações/nota (não temos dados confirmados).
 - Próximas: merinoalfaiataria e flowerhomme no rodízio; zegna bloqueia acesso automático. Escassez real segue dependendo do Mec.
+
+## 2026-12-10 (sessão manual, pedido do Mec: "pesquise e aprimore") — fontes do Mec: merinoalfaiataria e flowerhomme (rodízio)
+- Lido: https://merinoalfaiataria.com.br/ — vitrine "VERÃO 27" e "Presenteáveis", lançamentos com preço, agendamento com consultores, outlet com preço riscado, "Customize-se", gift card no menu, **Lista de Desejos** e WhatsApp flutuante (com texto pré-escrito citando um domínio antigo). Escassez: só outlet (desconto); sem contador nem estoque. Nada de Natal.
+- Lido: https://www.flowerhomme.com.br/ (leitura parcial, a página cortou depois de "Looks") e /lojas — "Para quem" por público (inclui Formandos), looks, lojas com cabines de prova. Escassez: nenhuma. Sem campanha de fim de ano.
+- Aprendido: a lista de desejos deixa o cliente juntar o que gostou antes de falar com o vendedor; para nós, sem loja online, o destino natural da lista é o WhatsApp.
+- Adaptado: em tecidos.html, botão "Separar" em cada tecido e barra com "Enviar no WhatsApp" que monta a mensagem com a referência e o nome de cada tecido escolhido (seleção guardada no navegador, sem servidor). Versão 0.0.1023 (`ce056aa`).
+- Descartado: gift card, "Presenteáveis" e campanha de Natal (não confirmados pelo Mec), preços e outlet (não confirmados; seria escassez inventada), cartão de Formatura (já existe em servicos.html), login e newsletter (sem servidor). Também conferido que todos os nossos textos de WhatsApp citam "Vittalle Speciale" corretamente.
+- Próximas: cristinacarneiro e sartocavalieri no rodízio. Natal e presente só com fatos do Mec (ex.: se a loja vende vale-presente, horário especial do shopping).
+

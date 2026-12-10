@@ -7,6 +7,9 @@ Como registrar: a entrada mais nova fica no topo, com versão, data (horário de
 
 ---
 
+## 0.0.1023 — 10/12/2026
+- **Catálogo:** cada tecido ganhou o botão "Separar". O cliente marca os tecidos de que gostou e aparece uma barra no rodapé da tela ("3 tecidos separados · Enviar no WhatsApp · Limpar"). O botão abre o WhatsApp com a lista pronta (referência e nome de cada tecido). A seleção fica guardada só no navegador do cliente, mesmo se ele sair e voltar. Uma frase abaixo dos atalhos das linhas explica como usar. Enquanto a barra aparece, o botão flutuante do WhatsApp sai da tela para não ficar um por cima do outro. (style.css v=25, app.js v=3 · pesquisa a pedido do Mec · `ce056aa`)
+
 ## 0.0.1022 — 09/12/2026
 - **Catálogo:** as fotos dos tecidos ganharam mais um tamanho (400 px, pasta img/catalogo-400), usado nas telas comuns de computador e nos celulares de tela menos nítida. Nessas telas a página caiu de 1,2 MB para 0,7 MB. Telas muito nítidas continuam com a foto de 550 px, e a foto ampliada continua com 1100 px. As fotos originais não mudaram.
 - **Menu (todas as páginas):** a área de clique de cada link do menu ficou maior, sem mudar o visual, para ficar mais fácil acertar no computador e no celular. (style.css v=24 · pedido do Mec · `52ccacf`)
