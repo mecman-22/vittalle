@@ -7,6 +7,9 @@ Como registrar: a entrada mais nova fica no topo, com versão, data (horário de
 
 ---
 
+## 0.0.1028 — 11/12/2026
+- **Rodapé de festas (7 páginas):** a mensagem agora usa os dizeres padrão pedidos pelo Mec, "Um feliz Natal e um próspero Ano Novo!", no lugar de "Boas festas! Que o seu Natal seja elegante e 2027 chegue sob medida." Continua aparecendo só de 1º de dezembro a 6 de janeiro. (pedido do Mec · `72efcca`)
+
 ## 0.0.1027 — 11/12/2026
 - **Edição de festas (Início):** logo abaixo do slogan entrou o bloco "Natal e Réveillon, *sob medida*". É um cartão grafite com moldura e estrela prateadas e um brilho discreto ao fundo. Ele tem três botões de WhatsApp com a mensagem já escrita (Natal, Réveillon e confraternização), lembra de chamar cedo por causa das provas e leva à linha Tropical do catálogo, leve para o calor.
 - **Rodapé (7 páginas):** "Boas festas! Que o seu Natal seja elegante e 2027 chegue sob medida."

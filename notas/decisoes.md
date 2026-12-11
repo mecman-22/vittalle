@@ -30,7 +30,7 @@ Como ela é, e deve continuar:
 - **Quando aparece:** só de 1º de dezembro a 6 de janeiro. Quem decide é o script do `<head>` de cada página, que põe a classe `festas` no `<html>`. O hash desse script está na Content-Security-Policy das 7 páginas: se o script mudar, o hash tem de ser recalculado.
 - **O que mostra:**
   - na página inicial, o bloco `.festas-sec`, logo abaixo do slogan;
-  - no rodapé das 7 páginas, a frase `.foot-festas`.
+  - no rodapé das 7 páginas, a frase `.foot-festas`, com os dizeres padrão escolhidos pelo Mec: "Um feliz Natal e um próspero Ano Novo!".
 - **Regra:** os dois elementos têm a classe `festas-only`. Fora do período, ficam escondidos.
 - **Para tirar de vez:** apague os elementos com `festas-only`, o bloco "Edição de festas" do style.css e a parte do script depois de `add("js");`. Depois atualize o hash na Content-Security-Policy das 7 páginas.
 - **Fatos:** promoção, vale-presente ou horário especial de fim de ano só entram se o Mec confirmar.
