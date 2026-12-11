@@ -7,6 +7,9 @@ Como registrar: a entrada mais nova fica no topo, com versão, data (horário de
 
 ---
 
+## 0.0.1026 — 11/12/2026
+- **Início:** saiu a faixa grafite abaixo do banner (com "Qualidade. Sofisticação. Inovação."). O slogan oficial "A elegância na hora de vestir. Está na Vittalle" agora é o título grande do bloco abaixo do banner, no lugar e no estilo em que ficava "O corte é seu. O resto é ofício.", com "Vittalle" em itálico prata. No computador a frase fica em duas linhas. (style.css v=28 · pedido do Mec · `4aa77b9`)
+
 ## 0.0.1025 — 11/12/2026
 - **Slogan oficial da loja:** "A elegância na hora de vestir. Está na Vittalle" passou a ser a frase oficial. Ela virou o título principal da página inicial (é a frase que o Google lê como título da página) e foi registrada como slogan da loja nos dados que o Google usa para entender o site. O visual da faixa abaixo do banner não mudou.
 - **Início:** saiu a frase "O corte é seu. O resto é ofício." O bloco logo abaixo da faixa agora começa direto em "Alfaiataria sob medida — Rio de Janeiro", seguido do texto e dos botões. (style.css v=27 · pedido do Mec · `1680fc5`)
