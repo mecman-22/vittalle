@@ -52,7 +52,12 @@ document.documentElement.classList.add('js');
   });
   lbClose.addEventListener('click', closeLightbox);
   lightbox.addEventListener('click', (e) => { if(e.target === lightbox) closeLightbox(); });
-  document.addEventListener('keydown', (e) => { if(e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox(); });
+  document.addEventListener('keydown', (e) => {
+    if(!lightbox.classList.contains('open')) return;
+    if(e.key === 'Escape') closeLightbox();
+    /* com a foto aberta, o Tab fica no botao Fechar em vez de andar pela pagina escondida atras */
+    else if(e.key === 'Tab'){ e.preventDefault(); lbClose.focus(); }
+  });
   }
 
   /* Catalogo: o cliente separa os tecidos de que gostou e manda a lista pronta no WhatsApp.
@@ -62,7 +67,10 @@ document.documentElement.classList.add('js');
     if(!items.length) return;
     const KEY = 'vittalle-tecidos-separados';
     let picked = [];
-    try { picked = JSON.parse(localStorage.getItem(KEY)) || []; } catch(e){ picked = []; }
+    try { picked = JSON.parse(localStorage.getItem(KEY)); } catch(e){ picked = []; }
+    /* dado guardado fora do formato esperado (lista de textos) e descartado */
+    if(!Array.isArray(picked)) picked = [];
+    picked = picked.filter(p => typeof p === 'string');
     const save = () => { try { localStorage.setItem(KEY, JSON.stringify(picked)); } catch(e){} };
     const label = (it) => {
       const ref = it.querySelector('.malha-ref'), name = it.querySelector('.malha-name');
