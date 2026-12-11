@@ -623,3 +623,54 @@
   @media print{ .pick-bar, .malha-pick, .pick-hint{ display:none !important; } }
 
 
+
+  /* --- Edição de festas (Natal e Réveillon) ---
+     Aparece só de 1º de dezembro a 6 de janeiro: o script no <head> põe a classe "festas" no <html>.
+     Fora dessas datas (ou sem JavaScript) tudo que tem .festas-only fica escondido. */
+  .festas-only{ display:none; }
+  html.festas section.festas-only, html.festas div.festas-only{ display:block; }
+  .hero + .festas-sec{ padding-top:48px; }
+  .festas-card{
+    position:relative; overflow:hidden; text-align:center;
+    background:radial-gradient(120% 90% at 50% 0%, #2a2a2e 0%, var(--ink) 62%);
+    color:var(--ivory); padding:64px 8% 58px; border-radius:2px;
+    border:1px solid rgba(201,203,208,.35);
+  }
+  .festas-card::before{ content:""; position:absolute; inset:12px; border:1px solid rgba(201,203,208,.22); pointer-events:none; }
+  .festas-orn{ width:46px; height:46px; color:var(--silver); display:block; margin:0 auto 18px; opacity:.9; }
+  .festas-tag{ display:block; font-size:12px; letter-spacing:.14em; color:var(--silver); margin-bottom:16px; }
+  .festas-card h2{ font-size:clamp(2rem, 4vw, 3.2rem); line-height:1.05; color:var(--ivory); }
+  .festas-card h2 .ital{ font-style:italic; font-weight:400; color:var(--silver); }
+  .festas-card p{ max-width:56ch; margin:20px auto 0; font-size:16px; line-height:1.65; color:rgba(236,236,238,.82); }
+  .festas-links{ display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:32px; }
+  .festas-links a{
+    padding:13px 22px; border:1px solid rgba(201,203,208,.55); border-radius:2px; color:var(--ivory);
+    font-size:13px; letter-spacing:.06em; text-transform:uppercase; font-weight:500;
+    transition:background .25s ease, color .25s ease, border-color .25s ease;
+  }
+  .festas-links a:hover{ background:var(--silver); color:var(--ink); border-color:var(--silver); }
+  .festas-more{ display:inline-block; margin-top:26px; font-size:14px; line-height:1.6; color:var(--silver); text-decoration:underline; text-decoration-color:rgba(201,203,208,.5); text-underline-offset:5px; }
+  .festas-more:hover{ color:#fff; text-decoration-color:#fff; }
+  .festas-card a:focus-visible{ outline:2px solid var(--silver); outline-offset:3px; }
+  /* brilho prateado discreto ao fundo */
+  .festas-spark{
+    position:absolute; inset:0; pointer-events:none; opacity:.55;
+    background-image:
+      radial-gradient(1.4px 1.4px at 12% 22%, #fff 60%, transparent 61%),
+      radial-gradient(1px 1px at 22% 68%, #fff 60%, transparent 61%),
+      radial-gradient(1.6px 1.6px at 34% 14%, #fff 60%, transparent 61%),
+      radial-gradient(1px 1px at 47% 82%, #fff 60%, transparent 61%),
+      radial-gradient(1.3px 1.3px at 63% 26%, #fff 60%, transparent 61%),
+      radial-gradient(1px 1px at 74% 72%, #fff 60%, transparent 61%),
+      radial-gradient(1.5px 1.5px at 86% 18%, #fff 60%, transparent 61%),
+      radial-gradient(1px 1px at 92% 58%, #fff 60%, transparent 61%),
+      radial-gradient(1.2px 1.2px at 6% 84%, #fff 60%, transparent 61%);
+    animation:festas-twinkle 4.5s ease-in-out infinite alternate;
+  }
+  @keyframes festas-twinkle{ from{ opacity:.25; } to{ opacity:.7; } }
+  @media (prefers-reduced-motion: reduce){ .festas-spark{ animation:none; } }
+  @media (max-width:520px){
+    .festas-card{ padding:52px 22px 46px; }
+    .festas-links{ flex-direction:column; align-items:stretch; }
+  }
+  .foot-festas{ flex-basis:100%; font-family:'Fraunces',serif; font-style:italic; font-size:16px; color:var(--ink); }
