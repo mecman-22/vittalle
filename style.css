@@ -674,3 +674,37 @@
     .festas-links{ flex-direction:column; align-items:stretch; }
   }
   .foot-festas{ flex-basis:100%; font-family:'Fraunces',serif; font-style:italic; font-size:16px; color:var(--ink); }
+
+  /* Edição de festas: faixa prateada no topo de todas as páginas */
+  html.festas div.festas-bar{ display:flex; }
+  .festas-bar{
+    align-items:center; justify-content:center; flex-wrap:wrap; gap:6px 12px;
+    padding:10px 18px; text-align:center; color:var(--ink);
+    background:linear-gradient(90deg, #b9bcc3 0%, #e9eaed 30%, #cfd1d6 55%, #eff0f2 78%, #b9bcc3 100%);
+    border-bottom:1px solid rgba(21,21,22,.18); font-size:13px; line-height:1.4;
+  }
+  .festas-bar strong{ font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; }
+  .festas-bar .fb-star{ font-size:14px; }
+  .festas-bar .fb-sep{ opacity:.5; }
+  .festas-bar .fb-msg{ font-family:'Fraunces',serif; font-style:italic; font-size:15px; }
+  .festas-bar a{ margin-left:6px; padding:5px 12px; background:var(--ink); color:var(--ivory); border-radius:999px; font-size:12px; letter-spacing:.04em; white-space:nowrap; }
+  .festas-bar a:hover{ background:#000; }
+  .festas-bar a:focus-visible{ outline:2px solid var(--ink); outline-offset:2px; }
+  @media (max-width:640px){
+    .festas-bar{ padding:10px 14px 12px; }
+    .festas-bar .fb-sep{ display:none; }
+    .festas-bar .fb-msg{ flex-basis:100%; }
+  }
+
+  /* Edição de festas: bolas de Natal penduradas no cartão */
+  .festas-bauble{ position:absolute; top:12px; width:38px; height:auto; color:var(--silver); pointer-events:none; transform-origin:50% 0; animation:festas-sway 5s ease-in-out infinite alternate; }
+  .festas-bauble.b1{ left:7%; width:34px; }
+  .festas-bauble.b2{ left:15%; width:42px; animation-delay:-1.5s; }
+  .festas-bauble.b3{ right:16%; width:30px; animation-delay:-2.5s; }
+  .festas-bauble.b4{ right:7%; width:40px; animation-delay:-.8s; }
+  @keyframes festas-sway{ from{ transform:rotate(-3deg); } to{ transform:rotate(3deg); } }
+  @media (prefers-reduced-motion: reduce){ .festas-bauble{ animation:none; } }
+  @media (max-width:820px){ .festas-bauble.b2, .festas-bauble.b3{ display:none; } .festas-bauble.b1{ left:5%; width:28px; } .festas-bauble.b4{ right:5%; width:30px; } }
+  .festas-orn{ width:52px; height:52px; }
+  html.festas .foot-festas{ font-size:18px; }
+  .festas-sec{ scroll-margin-top:150px; }
