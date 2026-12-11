@@ -7,6 +7,15 @@ Como registrar: a entrada mais nova fica no topo, com versão, data (horário de
 
 ---
 
+## 0.0.1030 — 11/12/2026
+- **Auditoria de código e segurança (pedido do Mec):**
+  - **Catálogo, botão "Separar":** se a lista guardada no navegador estivesse corrompida, os botões paravam de funcionar. Agora uma lista inválida é descartada e tudo segue normal.
+  - **Foto ampliada (Catálogo e Portfólio):** com a foto aberta, a tecla Tab andava pela página escondida atrás dela. Agora fica no botão "Fechar".
+  - **Foto ampliada:** a imagem vazia deixou de ter `src=""`, que alguns navegadores tratavam como um pedido à própria página.
+  - **Títulos (Processo, Serviços e Catálogo):** a ordem dos títulos pulava do título principal direto para subtítulos, o que atrapalha leitores de tela e o Google. Entrou um título invisível em cada página para organizar, sem mudar nada no visual.
+  - **Sitemap:** atualizado com a data de hoje.
+- (app.js v=4, style.css v=31 · `80d5a22`)
+
 ## 0.0.1029 — 11/12/2026
 - **Edição de festas mais fácil de reconhecer (pedido do Mec):**
   - **Faixa prateada no topo das 7 páginas:** "✦ Especial de fim de ano · *Um feliz Natal e um próspero Ano Novo!*", com o botão "Ideias para as festas →", que leva ao cartão de festas da página inicial.
