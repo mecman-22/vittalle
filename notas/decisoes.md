@@ -29,9 +29,10 @@ Como ela é, e deve continuar:
 - **O que é:** pedido do Mec, "uma versão de Natal elegante". Fica por cima da versão oficial, que não muda.
 - **Quando aparece:** só de 1º de dezembro a 6 de janeiro. Quem decide é o script do `<head>` de cada página, que põe a classe `festas` no `<html>`. O hash desse script está na Content-Security-Policy das 7 páginas: se o script mudar, o hash tem de ser recalculado.
 - **O que mostra:**
-  - na página inicial, o bloco `.festas-sec`, logo abaixo do slogan;
+  - no topo das 7 páginas, a faixa prateada `.festas-bar` ("Especial de fim de ano"), com o link para `index.html#festas`;
+  - na página inicial, o bloco `.festas-sec`, logo abaixo do slogan, com id `festas`, bolas de Natal e floco de neve;
   - no rodapé das 7 páginas, a frase `.foot-festas`, com os dizeres padrão escolhidos pelo Mec: "Um feliz Natal e um próspero Ano Novo!".
-- **Regra:** os dois elementos têm a classe `festas-only`. Fora do período, ficam escondidos.
+- **Regra:** os três elementos têm a classe `festas-only`. Fora do período, ficam escondidos.
 - **Para tirar de vez:** apague os elementos com `festas-only`, o bloco "Edição de festas" do style.css e a parte do script depois de `add("js");`. Depois atualize o hash na Content-Security-Policy das 7 páginas.
 - **Fatos:** promoção, vale-presente ou horário especial de fim de ano só entram se o Mec confirmar.
 

@@ -7,6 +7,13 @@ Como registrar: a entrada mais nova fica no topo, com versão, data (horário de
 
 ---
 
+## 0.0.1029 — 11/12/2026
+- **Edição de festas mais fácil de reconhecer (pedido do Mec):**
+  - **Faixa prateada no topo das 7 páginas:** "✦ Especial de fim de ano · *Um feliz Natal e um próspero Ano Novo!*", com o botão "Ideias para as festas →", que leva ao cartão de festas da página inicial.
+  - **Cartão da página inicial:** ganhou bolas de Natal prateadas penduradas, que balançam devagar. A estrela que parecia uma bússola virou um floco de neve, e a etiqueta agora diz "Especial de fim de ano".
+  - **Rodapé:** os votos ficaram maiores e ganharam a estrela ✦.
+  - Tudo continua aparecendo só de 1º de dezembro a 6 de janeiro. (style.css v=30 · `041e9eb`)
+
 ## 0.0.1028 — 11/12/2026
 - **Rodapé de festas (7 páginas):** a mensagem agora usa os dizeres padrão pedidos pelo Mec, "Um feliz Natal e um próspero Ano Novo!", no lugar de "Boas festas! Que o seu Natal seja elegante e 2027 chegue sob medida." Continua aparecendo só de 1º de dezembro a 6 de janeiro. (pedido do Mec · `72efcca`)
 
