@@ -7,6 +7,11 @@ Como registrar: a entrada mais nova fica no topo, com versão, data (horário de
 
 ---
 
+## 0.0.1027 — 11/12/2026
+- **Edição de festas (Início):** logo abaixo do slogan entrou o bloco "Natal e Réveillon, *sob medida*". É um cartão grafite com moldura e estrela prateadas e um brilho discreto ao fundo. Ele tem três botões de WhatsApp com a mensagem já escrita (Natal, Réveillon e confraternização), lembra de chamar cedo por causa das provas e leva à linha Tropical do catálogo, leve para o calor.
+- **Rodapé (7 páginas):** "Boas festas! Que o seu Natal seja elegante e 2027 chegue sob medida."
+- **Automático:** tudo isso só aparece de 1º de dezembro a 6 de janeiro. Em 7 de janeiro o site volta sozinho a ser a versão oficial (0.0.1026), sem precisar publicar nada, e no próximo dezembro a edição de festas volta sozinha. Não foram anunciados promoções, preços, vale-presente nem horários especiais (nada disso foi confirmado). (style.css v=29 · pedido do Mec · `bfcafe5`)
+
 ## 0.0.1026 — 11/12/2026
 - **Início:** saiu a faixa grafite abaixo do banner (com "Qualidade. Sofisticação. Inovação."). O slogan oficial "A elegância na hora de vestir. Está na Vittalle" agora é o título grande do bloco abaixo do banner, no lugar e no estilo em que ficava "O corte é seu. O resto é ofício.", com "Vittalle" em itálico prata. No computador a frase fica em duas linhas. (style.css v=28 · pedido do Mec · `4aa77b9`)
 

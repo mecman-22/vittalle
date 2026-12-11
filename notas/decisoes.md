@@ -23,3 +23,15 @@ Como ela é, e deve continuar:
   - fotos do catálogo em 1100 px, com versões menores em img/catalogo-550 e img/catalogo-400;
   - aba "Catálogo" no menu;
   - botão "Separar" no catálogo.
+
+## Edição de festas (Natal e Réveillon), desde a versão 0.0.1027 (11/12/2026)
+
+- **O que é:** pedido do Mec, "uma versão de Natal elegante". Fica por cima da versão oficial, que não muda.
+- **Quando aparece:** só de 1º de dezembro a 6 de janeiro. Quem decide é o script do `<head>` de cada página, que põe a classe `festas` no `<html>`. O hash desse script está na Content-Security-Policy das 7 páginas: se o script mudar, o hash tem de ser recalculado.
+- **O que mostra:**
+  - na página inicial, o bloco `.festas-sec`, logo abaixo do slogan;
+  - no rodapé das 7 páginas, a frase `.foot-festas`.
+- **Regra:** os dois elementos têm a classe `festas-only`. Fora do período, ficam escondidos.
+- **Para tirar de vez:** apague os elementos com `festas-only`, o bloco "Edição de festas" do style.css e a parte do script depois de `add("js");`. Depois atualize o hash na Content-Security-Policy das 7 páginas.
+- **Fatos:** promoção, vale-presente ou horário especial de fim de ano só entram se o Mec confirmar.
+
