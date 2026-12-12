@@ -7,6 +7,11 @@ Como registrar: a entrada mais nova fica no topo, com versão, data (horário de
 
 ---
 
+## 0.0.1031 — 12/12/2026
+- **Convite final (Serviços, Processo, Catálogo e Portfólio):** essas páginas terminavam sem um próximo passo. Agora cada uma fecha com uma faixa grafite: "Próximo passo · Pronto para a sua prova?", um texto curto com o endereço da loja e os botões "Agendar prova no WhatsApp" (mensagem já escrita, citando a página de onde o cliente veio) e "Como chegar" (vai para a página Loja).
+- **Catálogo:** os nomes das cores Camelo e Caramelo, nas amostras do topo, estavam difíceis de ler. Agora estão legíveis.
+- **Auditoria:** as 7 páginas, no computador e no celular, estão sem erros, sem links quebrados e sem tags abertas. A proteção de código cobre os scripts, a foto ampliada funciona pelo teclado e a edição de festas liga e desliga nas datas certas. (style.css v=32 · pesquisa a pedido do Mec · `be42bad`)
+
 ## 0.0.1030 — 11/12/2026
 - **Auditoria de código e segurança (pedido do Mec):**
   - **Catálogo, botão "Separar":** se a lista guardada no navegador estivesse corrompida, os botões paravam de funcionar. Agora uma lista inválida é descartada e tudo segue normal.

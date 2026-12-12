@@ -439,3 +439,11 @@
 - Descartado: gift card, "Presenteáveis" e campanha de Natal (não confirmados pelo Mec), preços e outlet (não confirmados; seria escassez inventada), cartão de Formatura (já existe em servicos.html), login e newsletter (sem servidor). Também conferido que todos os nossos textos de WhatsApp citam "Vittalle Speciale" corretamente.
 - Próximas: cristinacarneiro e sartocavalieri no rodízio. Natal e presente só com fatos do Mec (ex.: se a loja vende vale-presente, horário especial do shopping).
 
+## 2026-12-12 (sessão manual, pedido do Mec: "pesquise por novidades, aprimore e audite") — fontes do Mec: cristinacarneiro e sartocavalieri (rodízio)
+- Lido: https://cristinacarneiro.com.br/ — hero com WhatsApp pré-preenchido, selos (anos, avaliações, parcelamento), cartões por público, acervo com "Ver os modelos pelo WhatsApp", depoimentos do Google, passo a passo em 5 etapas, blog com tendências de 2026, bairros atendidos e **CTA final "Pronto para estar impecável?"** (WhatsApp + como chegar + contato). Escassez: nenhuma. Nada de Natal ou Réveillon.
+- Lido: https://sartocavalieri.com/ — hero "Elegância e exclusividade", serviços, produtos, marcas de tecido, **"Agende uma visita" no fim da página**, rodapé com contatos. WhatsApp sem texto pré-escrito. Escassez: nenhuma. Nada sazonal.
+- Aprendido: as duas terminam a página com um convite claro para marcar o atendimento; as nossas páginas internas terminavam sem próximo passo.
+- Adaptado: faixa "Próximo passo · Pronto para a sua prova?" no fim de Serviços, Processo, Catálogo e Portfólio, com WhatsApp pré-escrito por página e "Como chegar". Versão 0.0.1031 (`be42bad`).
+- Descartado: selos com anos, número de avaliações e parcelamento; bairros atendidos; marcas de tecido; depoimentos (nada disso foi confirmado pelo Mec). Newsletter descartada por não ter servidor.
+- Próximas: camisariaturquesa e difranchesco no rodízio.
+
