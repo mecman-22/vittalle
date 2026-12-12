@@ -19,7 +19,7 @@ Como ela é, e deve continuar:
 - **Visual:** grafite e prata, com o banner no topo da página inicial.
 - **Vitrine da página inicial:** loja-39, dsc7387, cintos e sandalia, nessa ordem.
 - **Outras decisões que continuam valendo:**
-  - imagem de compartilhamento img/og-vittalle.jpg;
+  - imagem de compartilhamento img/og-vittalle-terno.jpg: o terno preto com o logo VITTALLE speciale, recortado do banner (desde a versão 0.0.1032, a pedido do Mec; antes era a foto do rapaz de óculos);
   - fotos do catálogo em 1100 px, com versões menores em img/catalogo-550 e img/catalogo-400;
   - aba "Catálogo" no menu;
   - botão "Separar" no catálogo.
