@@ -7,6 +7,11 @@ Como registrar: a entrada mais nova fica no topo, com versão, data (horário de
 
 ---
 
+## 0.0.1033 — 13/12/2026
+- **Perguntas frequentes (Processo):** as 20 perguntas agora estão em 3 grupos: Loja e agendamento · Peças e ocasiões · Tecidos, tamanhos e cuidados. Cada pergunta tem um link direto que abre a resposta sozinho. Exemplos: processo.html#tamanhos, #horario, #pagamento, #traje-do-convite, #cuidados, #fim-de-ano. Assim o Mec pode responder um cliente no WhatsApp mandando o link da pergunta.
+- **Descrição do Processo no Google:** dizia "perguntas sobre prazos", mas não existe pergunta sobre prazo. Agora diz "sobre trajes, tecidos, tamanhos e pagamento".
+- **Auditoria:** as 7 páginas, no computador e no celular, estão sem erros, sem links quebrados, sem ids repetidos, com os títulos em ordem e com a proteção de código conferida. A imagem de compartilhamento nova (o terno) aparece em todas as páginas. (style.css v=33 · app.js v=5 · pesquisa a pedido do Mec · `COMMIT`)
+
 ## 0.0.1032 — 12/12/2026
 - **Imagem de compartilhamento:** quando o link do site é enviado no WhatsApp ou em redes sociais, a miniatura agora mostra o terno preto com o logo VITTALLE speciale (o banner do site), no lugar da foto do rapaz de óculos. Arquivo novo img/og-vittalle-terno.jpg (1200×630, recortado do banner, com o logo centralizado para caber também na miniatura quadrada). O arquivo antigo img/og-vittalle.jpg foi apagado. (a pedido do Mec · `a5fbbeb`)
 

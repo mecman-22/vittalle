@@ -128,3 +128,19 @@ document.documentElement.classList.add('js');
     bar.querySelector('.pick-clear').addEventListener('click', () => { picked = []; save(); render(); });
     render();
   })();
+
+  // FAQ: um link direto para uma pergunta (ex.: processo.html#tamanhos) abre a resposta
+  (function(){
+    function openFromHash(){
+      let id;
+      try { id = decodeURIComponent(location.hash.slice(1)); } catch(e){ return; }
+      if(!id) return;
+      const el = document.getElementById(id);
+      if(!el || el.tagName !== 'DETAILS' || !el.closest('.faq-list')) return;
+      el.open = true;
+      el.classList.add('faq-hit');
+      el.scrollIntoView({block:'start'});
+    }
+    window.addEventListener('hashchange', openFromHash);
+    openFromHash();
+  })();
