@@ -1,11 +1,5 @@
 # Registro de pesquisas
 
-## 2026-12-13 — Camisaria Turquesa e Di Franchesco
-- **Camisaria Turquesa** (camisariaturquesa.com.br): site de camisaria sob medida em SP. Explica "Como funciona" em etapas numeradas, com o contato ao lado de cada etapa. Tem "Perguntas Frequentes" e guias organizados por assunto (modelos de colarinho, tecidos por tipo: lisos, listrados, quadriculados, texturizados). A descrição do Google já traz o WhatsApp e o atendimento com hora marcada. Não tem campanha de fim de ano.
-- **Adaptado na Vittalle (0.0.1033):** as 20 perguntas da página Processo foram organizadas em 3 grupos (Loja e agendamento · Peças e ocasiões · Tecidos, tamanhos e cuidados). Cada pergunta ganhou um link direto, que abre a resposta sozinho, por exemplo processo.html#tamanhos, para o Mec mandar no WhatsApp.
-- **Não usado:** o guia de colarinhos e as tabelas de medidas, porque a Vittalle não divulga camisas no site e as medidas são tiradas na loja.
-- **Di Franchesco** (difranchesco.com): o site recusou o acesso automático (erro 406). Fica para a próxima rodada.
-
 ## 2026-11-02 — foco (c) SEO local
 - Buscas: alfaiataria sob medida RJ (só diretórios genéricos, nada aproveitável); marcação LocalBusiness JSON-LD para loja física.
 - Fonte: https://dev.to/sabrielagency/schema-markup-json-ld-for-local-businesses-a-practical-implementation-guide-2n25
@@ -453,3 +447,8 @@
 - Descartado: selos com anos, número de avaliações e parcelamento; bairros atendidos; marcas de tecido; depoimentos (nada disso foi confirmado pelo Mec). Newsletter descartada por não ter servidor.
 - Próximas: camisariaturquesa e difranchesco no rodízio.
 
+## 2026-12-13 (sessão manual, pedido do Mec: "pesquise por novidades, aprimore e audite") — fontes do Mec: camisariaturquesa e difranchesco (rodízio)
+- **Camisaria Turquesa** (camisariaturquesa.com.br): site de camisaria sob medida em SP. Explica "Como funciona" em etapas numeradas, com o contato ao lado de cada etapa. Tem "Perguntas Frequentes" e guias organizados por assunto (modelos de colarinho, tecidos por tipo: lisos, listrados, quadriculados, texturizados). A descrição do Google já traz o WhatsApp e o atendimento com hora marcada. Não tem campanha de fim de ano.
+- **Adaptado na Vittalle (0.0.1033):** as 20 perguntas da página Processo foram organizadas em 3 grupos (Loja e agendamento · Peças e ocasiões · Tecidos, tamanhos e cuidados). Cada pergunta ganhou um link direto, que abre a resposta sozinho, por exemplo processo.html#tamanhos, para o Mec mandar no WhatsApp.
+- **Não usado:** o guia de colarinhos e as tabelas de medidas, porque a Vittalle não divulga camisas no site e as medidas são tiradas na loja.
+- **Di Franchesco** (difranchesco.com): o site recusou o acesso automático (erro 406). Fica para a próxima rodada.
