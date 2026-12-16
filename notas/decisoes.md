@@ -36,9 +36,9 @@ Como ela é, e deve continuar:
 - **Para tirar de vez:** apague os elementos com `festas-only`, o bloco "Edição de festas" do style.css e a parte do script depois de `add("js");`. Depois atualize o hash na Content-Security-Policy das 7 páginas.
 - **Fatos:** promoção, vale-presente ou horário especial de fim de ano só entram se o Mec confirmar.
 
-## Painel de edição (admin.html, desde a versão 0.0.1034)
+## Painel de edição (vtsadm10.html, desde a versão 0.0.1034; endereço trocado na 0.0.1035)
 
-- **Arquivos:** admin.html e admin.js, na raiz do site.
+- **Arquivos:** vtsadm10.html e vtsadm10.js, na raiz do site. Até a 0.0.1034 eram admin.html e admin.js. O Mec trocou o endereço por segurança: **não citar o endereço do painel no robots.txt, no sitemap nem em links do site.** A página tem noindex.
 - **Como funciona:** o Mec entra com uma chave de acesso do GitHub (fine-grained token, só o repositório mecman-22/vittalle, permissão Contents: Read and write). A chave fica só no navegador dele; nunca colocar chave em arquivo.
 - **O que edita:** só textos (títulos, parágrafos, botões, perguntas). Fotos, links, cores e estrutura continuam sendo feitos pelo Claude.
 - **Ao publicar,** o painel faz um único commit na `main` com:
@@ -48,5 +48,5 @@ Como ela é, e deve continuar:
   - os textos iguais nos dados JSON-LD, que também são atualizados.
 - **Textos repetidos em todas as páginas** (faixa .announce, faixa de festas e rodapé) mudam nas 7 páginas de uma vez. Menu, régua lateral e número da versão não são editáveis no painel.
 - **Sessões e rotinas que mexerem no site:** sempre `git pull` antes, porque o Mec pode ter publicado pelo painel. Uma mudança do painel que contrarie as regras acima (por exemplo, o slogan) vale como nova decisão do Mec.
-- **Se mudar a estrutura das páginas** (header, footer, .announce, .festas-bar, rodapé com "Versão 0.0.NNNN (DD/MM/AAAA)"), conferir se o painel continua funcionando: as constantes ficam no topo de admin.js.
+- **Se mudar a estrutura das páginas** (header, footer, .announce, .festas-bar, rodapé com "Versão 0.0.NNNN (DD/MM/AAAA)"), conferir se o painel continua funcionando: as constantes ficam no topo de vtsadm10.js.
 

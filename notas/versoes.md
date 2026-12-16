@@ -7,6 +7,9 @@ Como registrar: a entrada mais nova fica no topo, com versão, data (horário de
 
 ---
 
+## 0.0.1035 — 16/12/2026
+- **Painel de edição:** por segurança, a pedido do Mec, o endereço mudou de admin.html para **vtsadm10.html**. O endereço antigo deixou de existir. Ele também saiu do robots.txt, para não ficar listado lá; o painel continua fora do Google pela marcação noindex. (pedido do Mec · `COMMIT`)
+
 ## 0.0.1034 — 16/12/2026
 - **Painel de edição (novo):** o endereço vittallespeciale.com.br/admin.html abre um painel para o Mec editar os textos do site direto no navegador, no computador ou no celular:
   - escolhe a página, clica no texto e escreve; o que mudou fica marcado em amarelo, com botão para desfazer;

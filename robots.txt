@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /notas/
-Disallow: /admin.html
 Sitemap: https://vittallespeciale.com.br/sitemap.xml
