@@ -12,7 +12,7 @@ Como registrar: a entrada mais nova fica no topo, com versão, data (horário de
   - escolhe a página, clica no texto e escreve; o que mudou fica marcado em amarelo, com botão para desfazer;
   - textos que se repetem em todas as páginas (faixa do topo e rodapé) ficam com contorno roxo, e a mudança vale para as 7 páginas;
   - ao publicar, o painel salva no GitHub, sobe a versão do rodapé, registra a mudança aqui neste arquivo e atualiza os dados para o Google (JSON-LD) quando o texto aparece lá também.
-- **Entrada:** só com uma chave de acesso do GitHub, criada pelo Mec e restrita ao repositório do site. A chave fica só no navegador dele e não está em nenhum arquivo. O painel não aparece no Google (robots.txt e noindex). (pedido do Mec · `COMMIT`)
+- **Entrada:** só com uma chave de acesso do GitHub, criada pelo Mec e restrita ao repositório do site. A chave fica só no navegador dele e não está em nenhum arquivo. O painel não aparece no Google (robots.txt e noindex). (pedido do Mec · `85f6931`)
 
 ## 0.0.1033 — 13/12/2026
 - **Perguntas frequentes (Processo):** as 20 perguntas agora estão em 3 grupos: Loja e agendamento · Peças e ocasiões · Tecidos, tamanhos e cuidados. Cada pergunta tem um link direto que abre a resposta sozinho. Exemplos: processo.html#tamanhos, #horario, #pagamento, #traje-do-convite, #cuidados, #fim-de-ano. Assim o Mec pode responder um cliente no WhatsApp mandando o link da pergunta.
