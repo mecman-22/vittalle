@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.github.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel — Vittalle Speciale</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23151516'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='40' font-weight='700' text-anchor='middle' fill='%23C9CBD0'%3EV%3C/text%3E%3C/svg%3E">
+<style>
+  :root{ --ink:#151516; --soft:#44454A; --paper:#F2F2F3; --line:#d6d7db; --silver:#C9CBD0; --blue:#4a7dff; --amber:#e0a000; --purple:#9b59d0; }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; height:100%; }
+  body{ font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--paper); }
+  button,input,select{ font:inherit; }
+  button{ cursor:pointer; border:1px solid var(--line); background:#fff; color:var(--ink); padding:7px 12px; border-radius:6px; }
+  button:disabled{ opacity:.45; cursor:default; }
+  button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible{ outline:2px solid var(--blue); outline-offset:2px; }
+  .sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .brand{ font-family:Georgia,serif; font-size:20px; letter-spacing:.01em; }
+  .brand em{ color:#6B6E75; }
+  .brand small{ font:600 11px/1 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#6B6E75; margin-left:8px; }
+
+  /* entrada */
+  #login{ max-width:620px; margin:6vh auto; padding:36px 34px; background:#fff; border:1px solid var(--line); border-radius:10px; }
+  #login h1{ font-family:Georgia,serif; font-weight:500; font-size:28px; margin:14px 0 6px; }
+  #login p{ color:var(--soft); }
+  #login ol{ color:var(--soft); padding-left:20px; }
+  #login li{ margin:6px 0; }
+  #login a{ color:var(--ink); }
+  #login label.f{ display:block; font-weight:600; margin:22px 0 6px; }
+  #tokenInput{ width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:6px; font-family:ui-monospace,Menlo,monospace; font-size:13px; }
+  .remember{ display:flex; gap:8px; align-items:center; margin:12px 0 18px; color:var(--soft); font-size:14px; }
+  #loginBtn{ background:var(--ink); color:#fff; border-color:var(--ink); padding:10px 20px; }
+  #loginMsg{ margin-top:14px; min-height:1.5em; color:#a33; }
+  .safe{ margin-top:22px; padding:12px 14px; background:var(--paper); border-radius:6px; font-size:13px; color:var(--soft); }
+
+  /* painel */
+  #app{ height:100%; display:flex; flex-direction:column; }
+  .bar{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:10px 16px; background:var(--ink); color:#ECECEE; }
+  .bar .brand{ color:#ECECEE; margin-right:6px; }
+  .bar .brand em{ color:var(--silver); }
+  .bar select{ padding:7px 10px; border-radius:6px; border:1px solid #555; background:#232326; color:#fff; }
+  .bar label{ display:flex; gap:6px; align-items:center; font-size:14px; }
+  .seg{ display:inline-flex; border:1px solid #555; border-radius:6px; overflow:hidden; }
+  .seg button{ border:0; border-radius:0; background:#232326; color:#ccc; padding:7px 10px; }
+  .seg button[aria-pressed="true"]{ background:#ECECEE; color:var(--ink); }
+  .bar .sp{ flex:1; }
+  .bar button.ghost{ background:transparent; color:#ECECEE; border-color:#555; }
+  #pub{ background:var(--amber); border-color:var(--amber); color:#151516; font-weight:600; }
+  .main{ flex:1; display:flex; min-height:0; }
+  #stage{ flex:1; display:flex; justify-content:center; background:#e4e5e8; min-width:0; }
+  #frame{ width:100%; height:100%; border:0; background:#fff; }
+  #stage.mobile{ padding:16px 0; }
+  #stage.mobile #frame{ width:390px; border:1px solid #bbb; border-radius:14px; }
+  aside{ width:330px; flex:none; overflow:auto; padding:16px 18px 30px; background:#fff; border-left:1px solid var(--line); }
+  aside h2{ font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:#6B6E75; margin:22px 0 8px; }
+  .status{ padding:10px 12px; border-radius:6px; background:var(--paper); font-size:14px; }
+  .status.ok{ background:#eaf6ee; color:#1d5b33; }
+  .status.err{ background:#fdecec; color:#8a1f1f; }
+  .how{ font-size:14px; color:var(--soft); margin:0; padding-left:18px; }
+  .how li{ margin:4px 0; }
+  .key{ display:inline-block; width:12px; height:12px; border-radius:2px; vertical-align:-1px; margin-right:4px; }
+  #edits{ list-style:none; margin:0; padding:0; }
+  #edits li{ border:1px solid var(--line); border-radius:8px; padding:10px; margin-bottom:10px; font-size:13px; }
+  #edits li.empty{ border-style:dashed; color:#888; }
+  #edits .before{ color:#8a1f1f; text-decoration:line-through; }
+  #edits .after{ color:#1d5b33; margin-top:4px; }
+  #edits .shared{ color:var(--purple); margin-top:4px; font-weight:600; }
+  #edits .row{ display:flex; gap:6px; margin-top:8px; }
+  #edits .row button{ padding:4px 10px; font-size:13px; }
+  #hist{ list-style:none; margin:0; padding:0; font-size:13px; }
+  #hist li{ padding:6px 0; border-bottom:1px solid #eee; }
+  #hist span{ display:block; color:#888; font-size:12px; }
+  #hist a{ color:var(--ink); }
+  @media (max-width:900px){
+    .main{ flex-direction:column; }
+    aside{ width:auto; border-left:0; border-top:1px solid var(--line); max-height:40vh; }
+  }
+</style>
+</head>
+<body>
+
+<section id="login" hidden>
+  <div class="brand">Vittalle <em>Speciale</em><small>Painel</small></div>
+  <h1>Editar o site pelo navegador</h1>
+  <p>Para entrar, use uma chave de acesso do GitHub. Ela é criada uma vez e vale só para o repositório do site.</p>
+  <ol>
+    <li>Abra <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">github.com → criar chave (fine-grained token)</a> já logado na conta <b>mecman-22</b>.</li>
+    <li>Nome: <b>Painel Vittalle</b>. Validade: <b>90 dias</b>.</li>
+    <li>Em <b>Repository access</b>, escolha <b>Only select repositories</b> e marque <b>mecman-22/vittalle</b>.</li>
+    <li>Em <b>Permissions → Repository permissions → Contents</b>, escolha <b>Read and write</b>.</li>
+    <li>Clique em <b>Generate token</b>, copie a chave (começa com <code>github_pat_</code>) e cole abaixo.</li>
+  </ol>
+  <form id="loginForm" autocomplete="off">
+    <label class="f" for="tokenInput">Chave de acesso</label>
+    <input id="tokenInput" type="password" autocomplete="off" spellcheck="false" required placeholder="github_pat_…">
+    <label class="remember"><input type="checkbox" id="remember"> Lembrar neste aparelho (use só no seu computador ou celular)</label>
+    <button id="loginBtn" type="submit">Entrar</button>
+    <div id="loginMsg" role="alert"></div>
+  </form>
+  <div class="safe">A chave fica guardada só neste navegador e vai direto para o GitHub. Ela não é enviada para nenhum outro lugar e não aparece no site. Se perder o aparelho, apague a chave em github.com → Settings → Developer settings.</div>
+</section>
+
+<div id="app" hidden>
+  <div class="bar">
+    <span class="brand">Vittalle <em>Speciale</em><small>Painel</small></span>
+    <label for="page" class="sr">Página</label>
+    <select id="page" aria-label="Página para editar"></select>
+    <label><input type="checkbox" id="festas"> Ver edição de festas</label>
+    <span class="seg" role="group" aria-label="Tamanho da prévia">
+      <button type="button" data-device="desktop" aria-pressed="true">Computador</button>
+      <button type="button" data-device="mobile" aria-pressed="false">Celular</button>
+    </span>
+    <span class="sp"></span>
+    <button type="button" id="reload" class="ghost">Recarregar</button>
+    <button type="button" id="discard" class="ghost" disabled>Descartar</button>
+    <button type="button" id="pub" disabled>Publicar</button>
+    <button type="button" id="logout" class="ghost">Sair</button>
+  </div>
+  <div class="main">
+    <div id="stage"><iframe id="frame" title="Prévia editável da página"></iframe></div>
+    <aside>
+      <div id="status" class="status" role="status" aria-live="polite">Carregando…</div>
+      <h2>Como editar</h2>
+      <ol class="how">
+        <li>Passe o mouse: os textos editáveis ganham contorno <span class="key" style="background:var(--blue)"></span>azul.</li>
+        <li>Clique e escreva. O que mudou fica <span class="key" style="background:var(--amber)"></span>amarelo.</li>
+        <li>Contorno <span class="key" style="background:var(--purple)"></span>roxo: texto que se repete em todas as páginas (faixa do topo e rodapé). A mudança vale para todas.</li>
+        <li>Clique em <b>Publicar</b>. A versão do rodapé sobe sozinha e o site atualiza em 1 a 2 minutos.</li>
+      </ol>
+      <h2>Edições desta página</h2>
+      <ul id="edits"></ul>
+      <h2>Últimas publicações</h2>
+      <ul id="hist"></ul>
+    </aside>
+  </div>
+</div>
+
+<script src="admin.js?v=1"></script>
+</body>
+</html>
