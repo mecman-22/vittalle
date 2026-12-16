@@ -44,9 +44,13 @@ Como ela é, e deve continuar:
 - **Ao publicar,** o painel faz um único commit na `main` com:
   - os textos novos;
   - a versão +1 no rodapé das 7 páginas;
-  - uma entrada em notas/versoes.md marcada "(painel admin)", sem hash de commit;
+  - uma entrada em notas/versoes.md marcada "(painel admin)", sem hash de commit, dizendo quem editou ("pelo Mec" ou o nome e @usuário de quem publicou);
   - os textos iguais nos dados JSON-LD, que também são atualizados.
 - **Textos repetidos em todas as páginas** (faixa .announce, faixa de festas e rodapé) mudam nas 7 páginas de uma vez. Menu, régua lateral e número da versão não são editáveis no painel.
 - **Sessões e rotinas que mexerem no site:** sempre `git pull` antes, porque o Mec pode ter publicado pelo painel. Uma mudança do painel que contrarie as regras acima (por exemplo, o slogan) vale como nova decisão do Mec.
 - **Se mudar a estrutura das páginas** (header, footer, .announce, .festas-bar, rodapé com "Versão 0.0.NNNN (DD/MM/AAAA)"), conferir se o painel continua funcionando: as constantes ficam no topo de vtsadm10.js.
-
+- **Outras pessoas (desde a 0.0.1036):**
+  - o Mec convida a conta do GitHub da pessoa como colaboradora do repositório;
+  - a pessoa entra com a chave clássica dela, só com a permissão public_repo;
+  - para tirar o acesso, o Mec remove a pessoa em Settings → Collaborators;
+  - nunca compartilhar a chave do Mec.

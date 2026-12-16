@@ -11,6 +11,7 @@
 <style>
   :root{ --ink:#151516; --soft:#44454A; --paper:#F2F2F3; --line:#d6d7db; --silver:#C9CBD0; --blue:#4a7dff; --amber:#e0a000; --purple:#9b59d0; }
   *{ box-sizing:border-box; }
+  [hidden]{ display:none !important; }
   html,body{ margin:0; height:100%; }
   body{ font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--paper); }
   button,input,select{ font:inherit; }
@@ -34,6 +35,11 @@
   .remember{ display:flex; gap:8px; align-items:center; margin:12px 0 18px; color:var(--soft); font-size:14px; }
   #loginBtn{ background:var(--ink); color:#fff; border-color:var(--ink); padding:10px 20px; }
   #loginMsg{ margin-top:14px; min-height:1.5em; color:#a33; }
+  .lh{ font-size:15px; margin:22px 0 4px; }
+  .collab{ margin-top:14px; padding:12px 14px; border:1px solid var(--line); border-radius:8px; }
+  .collab summary{ cursor:pointer; font-weight:600; }
+  .collab p{ font-size:13px; margin:6px 0 0; }
+  #who{ font-size:13px; color:var(--silver); }
   .safe{ margin-top:22px; padding:12px 14px; background:var(--paper); border-radius:6px; font-size:13px; color:var(--soft); }
 
   /* painel */
@@ -85,7 +91,8 @@
 <section id="login" hidden>
   <div class="brand">Vittalle <em>Speciale</em><small>Painel</small></div>
   <h1>Editar o site pelo navegador</h1>
-  <p>Para entrar, use uma chave de acesso do GitHub. Ela é criada uma vez e vale só para o repositório do site.</p>
+  <p>Para entrar, use uma chave de acesso do GitHub criada na <b>sua própria conta</b>. Cada pessoa tem a sua; nunca use a chave de outra pessoa.</p>
+  <h2 class="lh">É o Mec (dono do site)?</h2>
   <ol>
     <li>Abra <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">github.com → criar chave (fine-grained token)</a> já logado na conta <b>mecman-22</b>.</li>
     <li>Nome: <b>Painel Vittalle</b>. Validade: <b>90 dias</b>.</li>
@@ -93,9 +100,19 @@
     <li>Em <b>Permissions → Repository permissions → Contents</b>, escolha <b>Read and write</b>.</li>
     <li>Clique em <b>Generate token</b>, copie a chave (começa com <code>github_pat_</code>) e cole abaixo.</li>
   </ol>
+  <details class="collab">
+    <summary>É colaborador (outra pessoa da equipe)?</summary>
+    <ol>
+      <li>Peça ao Mec para convidar a sua conta do GitHub como colaborador do site e aceite o convite (chega por e-mail).</li>
+      <li>Logado na <b>sua</b> conta, abra <a href="https://github.com/settings/tokens/new?scopes=public_repo&amp;description=Painel%20Vittalle" target="_blank" rel="noopener noreferrer">github.com → criar chave clássica</a>.</li>
+      <li>Validade: <b>90 dias</b>. Deixe marcada só a permissão <b>public_repo</b>.</li>
+      <li>Clique em <b>Generate token</b>, copie a chave (começa com <code>ghp_</code>) e cole abaixo.</li>
+    </ol>
+    <p>O seu nome do GitHub fica registrado em cada publicação. Se você sair da equipe, o Mec remove o seu acesso e a chave para de funcionar.</p>
+  </details>
   <form id="loginForm" autocomplete="off">
     <label class="f" for="tokenInput">Chave de acesso</label>
-    <input id="tokenInput" type="password" autocomplete="off" spellcheck="false" required placeholder="github_pat_…">
+    <input id="tokenInput" type="password" autocomplete="off" spellcheck="false" required placeholder="github_pat_… ou ghp_…">
     <label class="remember"><input type="checkbox" id="remember"> Lembrar neste aparelho (use só no seu computador ou celular)</label>
     <button id="loginBtn" type="submit">Entrar</button>
     <div id="loginMsg" role="alert"></div>
@@ -117,6 +134,7 @@
     <button type="button" id="reload" class="ghost">Recarregar</button>
     <button type="button" id="discard" class="ghost" disabled>Descartar</button>
     <button type="button" id="pub" disabled>Publicar</button>
+    <span id="who"></span>
     <button type="button" id="logout" class="ghost">Sair</button>
   </div>
   <div class="main">
@@ -138,6 +156,6 @@
   </div>
 </div>
 
-<script src="vtsadm10.js?v=1"></script>
+<script src="vtsadm10.js?v=2"></script>
 </body>
 </html>

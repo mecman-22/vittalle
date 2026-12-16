@@ -7,6 +7,10 @@ Como registrar: a entrada mais nova fica no topo, com versão, data (horário de
 
 ---
 
+## 0.0.1036 — 16/12/2026
+- **Painel de edição:** cada publicação agora registra quem editou. Aparece "pelo Mec" quando é a conta mecman-22, ou o nome e o usuário do GitHub da outra pessoa. O nome também vai na mensagem do commit.
+- **Tela de entrada do painel:** ganhou o passo a passo para colaboradores (convite do Mec e chave clássica com a permissão public_repo) e mostra no topo quem está conectado. Também foi corrigido um defeito: o painel vazio aparecia embaixo da tela de entrada. (pedido do Mec · `COMMIT`)
+
 ## 0.0.1035 — 16/12/2026
 - **Painel de edição:** por segurança, a pedido do Mec, o endereço mudou de admin.html para **vtsadm10.html**. O endereço antigo deixou de existir. Ele também saiu do robots.txt, para não ficar listado lá; o painel continua fora do Google pela marcação noindex. (pedido do Mec · `f728641`)
 

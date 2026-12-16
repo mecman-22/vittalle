@@ -34,6 +34,7 @@
   let cur = null;          // { path, text, sha, commit }
   let editables = [];
   let busy = false;
+  let who = null;          // { login, name } de quem entrou
   let afterLoad = null;    // mensagem a mostrar quando a prévia terminar de carregar
 
   /* ---------- GitHub ---------- */
@@ -66,7 +67,7 @@
     const s = e && e.status;
     if (s === 401) return 'O GitHub recusou a chave de acesso (ela pode ter expirado ou estar errada). Clique em Sair e entre com uma chave nova.';
     if (s === 403) return 'O GitHub recusou a ação. A chave precisa ter a permissão "Contents: Read and write" no repositório vittalle. Detalhe: ' + e.message;
-    if (s === 404) return 'Não encontrei o repositório ou o arquivo. A chave precisa dar acesso ao repositório mecman-22/vittalle.';
+    if (s === 404) return 'O GitHub não deixou esta chave ver o repositório mecman-22/vittalle. Se você é o dono, confira se marcou o repositório ao criar a chave. Se você é colaborador, aceite o convite do Mec e use a chave clássica (veja "É colaborador?" acima).';
     if (s === 409 || s === 422) return 'O site foi alterado em outro lugar enquanto você editava. Suas edições continuam na tela: anote os textos, recarregue a página e aplique de novo.';
     if (e instanceof TypeError) return 'Sem conexão com o GitHub. Confira a internet e tente de novo.';
     return 'Erro: ' + (e && e.message || e);
@@ -166,6 +167,15 @@
     return [cut(o), cut(n)];
   }
 
+  // Nome de quem publicou, limpo para entrar no histórico (só letras, números e sinais simples).
+  function safeName(s) { return String(s).replace(/[^\p{L}\p{N} .'-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 60); }
+  function editorLabel() {
+    if (!who || !who.login) return 'por uma conta não identificada';
+    if (who.login.toLowerCase() === OWNER) return 'pelo Mec';
+    const login = safeName(who.login), name = safeName(who.name);
+    return name && name !== login ? `por ${name} (@${login})` : `por @${login}`;
+  }
+
   /* ---------- interface ---------- */
   function setStatus(msg, kind = '') {
     const s = $('#status');
@@ -182,9 +192,14 @@
   }
   async function enter(t, remember) {
     token = t.trim();
-    if (!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(token)) throw fail('Essa não parece uma chave do GitHub. Ela começa com "github_pat_".');
+    if (!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(token)) throw fail('Essa não parece uma chave do GitHub. Ela começa com "github_pat_" ou com "ghp_".');
     const r = await gh(R);
-    if (r.permissions && r.permissions.push === false) throw fail('Essa conta do GitHub não tem permissão para alterar o site.');
+    if (r.permissions && r.permissions.push === false) throw fail('Essa conta do GitHub não tem permissão para alterar o site. Peça ao Mec para convidar você como colaborador.');
+    try {
+      const u = await gh('/user');
+      who = { login: String(u.login || ''), name: String(u.name || '') };
+    } catch (e) { who = null; }
+    $('#who').textContent = who ? 'Conectado como ' + (who.name || who.login) : '';
     sessionStorage.setItem(TK, token);
     if (remember) localStorage.setItem(TK, token); else localStorage.removeItem(TK);
     $('#login').hidden = true;
@@ -198,6 +213,7 @@
     sessionStorage.removeItem(TK);
     localStorage.removeItem(TK);
     token = '';
+    who = null;
     editables = [];
     $('#frame').srcdoc = '';
     showLogin('Você saiu do painel.');
@@ -395,7 +411,7 @@
       const nv = '0.0.' + (max + 1), date = brDate();
       for (const p of paths) files[p] = files[p].replace(VRE, `Versão ${nv} (${date})`);
       const vers = (await getFile('notas/versoes.md', head)).text;
-      let entry = `## ${nv} — ${date}\n- **${label} (painel admin):** ${ch.length} ${ch.length === 1 ? 'texto editado' : 'textos editados'} pelo Mec no navegador:\n`;
+      let entry = `## ${nv} — ${date}\n- **${label} (painel admin):** ${ch.length} ${ch.length === 1 ? 'texto editado' : 'textos editados'} ${editorLabel()} no navegador:\n`;
       for (const el of ch) { const [o, n] = diffPair(plain(el.__orig), plain(clean(el))); entry += `  - "${o}" → "${n}"${el.__shared ? ' (todas as páginas)' : ''}\n`; }
       if (synced) entry += '- Os dados para o Google (JSON-LD) foram atualizados junto.\n';
       const at = vers.indexOf('\n## 0.0.');
@@ -404,7 +420,7 @@
       // 6) um único commit com tudo
       const base = await gh(`${R}/git/commits/${head}`);
       const tree = await gh(`${R}/git/trees`, { method: 'POST', body: JSON.stringify({ base_tree: base.tree.sha, tree: Object.entries(files).map(([path, content]) => ({ path, mode: '100644', type: 'blob', content })) }) });
-      const commit = await gh(`${R}/git/commits`, { method: 'POST', body: JSON.stringify({ message: `Painel admin: ${ch.length} ${ch.length === 1 ? 'texto editado' : 'textos editados'} em ${label} (versão ${nv})`, tree: tree.sha, parents: [head] }) });
+      const commit = await gh(`${R}/git/commits`, { method: 'POST', body: JSON.stringify({ message: `Painel admin: ${ch.length} ${ch.length === 1 ? 'texto editado' : 'textos editados'} em ${label} (versão ${nv})${who ? ' — por @' + safeName(who.login) : ''}`, tree: tree.sha, parents: [head] }) });
       await gh(`${R}/git/refs/heads/${BRANCH}`, { method: 'PATCH', body: JSON.stringify({ sha: commit.sha, force: false }) });
 
       busy = false;
