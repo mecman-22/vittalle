@@ -1,0 +1,9 @@
+Fontes usadas no site Vittalle Speciale, servidas pelo próprio site (pasta fonts/).
+Todas são livres, sob a licença SIL Open Font License 1.1 (https://openfontlicense.org),
+que permite usar e hospedar as fontes em sites, inclusive comerciais.
+
+- Fraunces: Copyright 2020 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces)
+- Inter: Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+- JetBrains Mono: Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+
+Arquivos baixados do Google Fonts em 19/12/2026, subconjunto "latin" (cobre o português).
