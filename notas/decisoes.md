@@ -54,3 +54,10 @@ Como ela é, e deve continuar:
   - a pessoa entra com a chave clássica dela, só com a permissão public_repo;
   - para tirar o acesso, o Mec remove a pessoa em Settings → Collaborators;
   - nunca compartilhar a chave do Mec.
+
+## Fontes no próprio site (desde a versão 0.0.1037)
+
+- **Onde estão:** Fraunces, Inter e JetBrains Mono ficam na pasta fonts/, com as licenças em fonts/LICENCAS.txt. Os `@font-face` estão no topo de style.css.
+- **Não voltar a usar o Google Fonts:** nada de links para fonts.googleapis.com ou fonts.gstatic.com.
+- **CSP de todas as páginas:** `style-src 'self' 'unsafe-inline'` e `font-src 'self'`.
+- **Para usar um peso ou estilo novo,** baixar o arquivo woff2 (subconjunto latin) para fonts/ e declarar no style.css.
