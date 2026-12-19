@@ -13,7 +13,7 @@ Como registrar: a entrada mais nova fica no topo, com versão, data (horário de
   - o texto aparece mais cedo, porque as duas fontes principais são baixadas logo no início;
   - os visitantes deixam de ser enviados ao Google só para carregar fontes, o que é melhor para a privacidade.
 - **Segurança:** a proteção de código (CSP) de todas as páginas e do painel ficou mais restrita: fontes e estilos só do próprio site.
-- **Auditoria:** as 7 páginas e o painel, no computador e no celular, estão sem erros, sem links quebrados, sem fotos faltando, sem rolagem lateral, com os títulos em ordem e com os dados para o Google válidos. O painel continua publicando certo. (style.css v=34 · auditoria a pedido do Mec · `COMMIT`)
+- **Auditoria:** as 7 páginas e o painel, no computador e no celular, estão sem erros, sem links quebrados, sem fotos faltando, sem rolagem lateral, com os títulos em ordem e com os dados para o Google válidos. O painel continua publicando certo. (style.css v=34 · auditoria a pedido do Mec · `b4365dd`)
 
 ## 0.0.1036 — 16/12/2026
 - **Painel de edição:** cada publicação agora registra quem editou. Aparece "pelo Mec" quando é a conta mecman-22, ou o nome e o usuário do GitHub da outra pessoa. O nome também vai na mensagem do commit.
