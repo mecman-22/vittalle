@@ -39,21 +39,25 @@ Como ela é, e deve continuar:
 ## Painel de edição (vtsadm10.html, desde a versão 0.0.1034; endereço trocado na 0.0.1035)
 
 - **Arquivos:** vtsadm10.html e vtsadm10.js, na raiz do site. Até a 0.0.1034 eram admin.html e admin.js. O Mec trocou o endereço por segurança: **não citar o endereço do painel no robots.txt, no sitemap nem em links do site.** A página tem noindex.
-- **Como funciona:** o Mec entra com uma chave de acesso do GitHub (fine-grained token, só o repositório mecman-22/vittalle, permissão Contents: Read and write). A chave fica só no navegador dele; nunca colocar chave em arquivo.
+- **Como funciona (desde a 0.0.1038):** cada pessoa entra com **usuário e senha**.
+  - Na primeira configuração, o Mec cola uma única vez uma chave do GitHub (fine-grained token, só o repositório mecman-22/vittalle, permissão Contents: Read and write) e cria o usuário dele.
+  - A chave do GitHub fica cifrada (AES-GCM) com uma chave-mestra aleatória.
+  - Cada usuário guarda a chave-mestra cifrada com a própria senha (PBKDF2-SHA256, 600 mil iterações).
+  - Tudo isso fica em **vtsadm10-contas.json**, na raiz. O arquivo é público, mas não serve sem a senha. **Não apagar nem editar à mão.**
+  - Senha com no mínimo 12 caracteres. Papéis: "admin" cuida dos usuários; "editor" só edita textos. Os papéis valem só dentro do painel, porque todos usam a mesma chave por trás.
+  - Os administradores usam o botão "Usuários" para adicionar e remover pessoas, trocar a própria senha, renovar a chave do GitHub quando ela vencer e "Renovar a segurança". Esta última troca a chave-mestra e a chave do GitHub e deixa só o administrador, para depois de remover alguém de quem se desconfia.
+  - Nunca colocar chave ou senha em texto puro em nenhum arquivo.
 - **O que edita:** só textos (títulos, parágrafos, botões, perguntas). Fotos, links, cores e estrutura continuam sendo feitos pelo Claude.
 - **Ao publicar,** o painel faz um único commit na `main` com:
   - os textos novos;
   - a versão +1 no rodapé das 7 páginas;
-  - uma entrada em notas/versoes.md marcada "(painel admin)", sem hash de commit, dizendo quem editou ("pelo Mec" ou o nome e @usuário de quem publicou);
+  - uma entrada em notas/versoes.md marcada "(painel admin)", sem hash de commit, dizendo quem editou ("pelo Mec" ou o nome cadastrado de quem publicou);
   - os textos iguais nos dados JSON-LD, que também são atualizados.
 - **Textos repetidos em todas as páginas** (faixa .announce, faixa de festas e rodapé) mudam nas 7 páginas de uma vez. Menu, régua lateral e número da versão não são editáveis no painel.
 - **Sessões e rotinas que mexerem no site:** sempre `git pull` antes, porque o Mec pode ter publicado pelo painel. Uma mudança do painel que contrarie as regras acima (por exemplo, o slogan) vale como nova decisão do Mec.
 - **Se mudar a estrutura das páginas** (header, footer, .announce, .festas-bar, rodapé com "Versão 0.0.NNNN (DD/MM/AAAA)"), conferir se o painel continua funcionando: as constantes ficam no topo de vtsadm10.js.
-- **Outras pessoas (desde a 0.0.1036):**
-  - o Mec convida a conta do GitHub da pessoa como colaboradora do repositório;
-  - a pessoa entra com a chave clássica dela, só com a permissão public_repo;
-  - para tirar o acesso, o Mec remove a pessoa em Settings → Collaborators;
-  - nunca compartilhar a chave do Mec.
+- **Outras pessoas:** desde a 0.0.1038, um administrador cadastra a pessoa no painel, em Usuários → Adicionar pessoa. A pessoa não precisa de conta no GitHub. O jeito antigo, de colaborador do GitHub com chave própria, foi abandonado.
+- **Histórico:** as publicações dizem quem editou pelo nome cadastrado no painel. No GitHub, o autor técnico dos commits é sempre a conta dona da chave (mecman-22).
 
 ## Fontes no próprio site (desde a versão 0.0.1037)
 

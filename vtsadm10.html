@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://api.github.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -39,12 +39,39 @@
   .collab{ margin-top:14px; padding:12px 14px; border:1px solid var(--line); border-radius:8px; }
   .collab summary{ cursor:pointer; font-weight:600; }
   .collab p{ font-size:13px; margin:6px 0 0; }
-  #who{ font-size:13px; color:var(--silver); }
+  #who{ font-size:13px; color:var(--silver); padding:0 4px; }
+  .bar > button{ padding:7px 10px; }
+  #login, #setup{ max-width:620px; margin:6vh auto; padding:36px 34px; background:#fff; border:1px solid var(--line); border-radius:10px; }
+  #setup h1{ font-family:Georgia,serif; font-weight:500; font-size:28px; margin:14px 0 6px; }
+  #setup p, #setup ol{ color:var(--soft); }
+  #setup ol{ padding-left:20px; } #setup li{ margin:6px 0; } #setup a{ color:var(--ink); }
+  #setup label.f{ display:block; font-weight:600; margin:16px 0 6px; }
+  .inp{ width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:6px; background:#fff; }
+  .inp.mono{ font-family:ui-monospace,Menlo,monospace; font-size:13px; }
+  button.primary{ background:var(--ink); color:#fff; border-color:var(--ink); padding:10px 20px; margin-top:18px; }
+  button.danger{ background:#8a1f1f; color:#fff; border-color:#8a1f1f; padding:10px 20px; }
+  button.link{ border:0; background:none; padding:0; color:var(--ink); text-decoration:underline; margin-left:14px; }
+  #setupLink{ margin-top:18px; } #setupLink button.link{ margin-left:0; }
+  .msg{ margin-top:14px; min-height:1.5em; color:#a33; }
+  #usersDlg{ width:min(720px, 94vw); max-height:90vh; border:0; border-radius:12px; padding:22px 26px 28px; }
+  #usersDlg::backdrop{ background:rgba(21,21,22,.55); }
+  .dlg-head{ display:flex; justify-content:space-between; align-items:center; }
+  .dlg-head h2{ font-family:Georgia,serif; font-weight:500; margin:0; }
+  #usersDlg h3{ font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:#6B6E75; margin:24px 0 8px; }
+  #usersDlg .status{ margin-top:12px; }
+  #udList{ list-style:none; padding:0; margin:0; }
+  #udList li{ display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid #eee; font-size:14px; }
+  .grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px 14px; align-items:end; }
+  .grid label{ font-size:13px; font-weight:600; display:flex; flex-direction:column; gap:4px; }
+  .grid button.primary, .grid button.danger{ margin-top:0; justify-self:start; }
+  .pw{ display:flex; gap:6px; } .pw .inp{ flex:1; }
+  .hint{ font-size:13px; color:var(--soft); margin:0 0 8px; }
+  @media (max-width:600px){ .grid{ grid-template-columns:1fr; } }
   .safe{ margin-top:22px; padding:12px 14px; background:var(--paper); border-radius:6px; font-size:13px; color:var(--soft); }
 
   /* painel */
   #app{ height:100%; display:flex; flex-direction:column; }
-  .bar{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:10px 16px; background:var(--ink); color:#ECECEE; }
+  .bar{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:10px 16px; background:var(--ink); color:#ECECEE; }
   .bar .brand{ color:#ECECEE; margin-right:6px; }
   .bar .brand em{ color:var(--silver); }
   .bar select{ padding:7px 10px; border-radius:6px; border:1px solid #555; background:#232326; color:#fff; }
@@ -90,34 +117,48 @@
 
 <section id="login" hidden>
   <div class="brand">Vittalle <em>Speciale</em><small>Painel</small></div>
-  <h1>Editar o site pelo navegador</h1>
-  <p>Para entrar, use uma chave de acesso do GitHub criada na <b>sua própria conta</b>. Cada pessoa tem a sua; nunca use a chave de outra pessoa.</p>
-  <h2 class="lh">É o Mec (dono do site)?</h2>
+  <h1>Entrar no painel</h1>
+  <p>Entre com o usuário e a senha que o administrador do site criou para você.</p>
+  <form id="loginForm">
+    <label class="f" for="userInput">Usuário</label>
+    <input id="userInput" class="inp" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+    <label class="f" for="passInput">Senha</label>
+    <input id="passInput" class="inp" type="password" autocomplete="current-password" required>
+    <label class="remember"><input type="checkbox" id="remember"> Continuar conectado neste aparelho (use só no seu computador ou celular)</label>
+    <button id="loginBtn" class="primary" type="submit">Entrar</button>
+    <div id="loginMsg" class="msg" role="alert"></div>
+  </form>
+  <p id="setupLink" hidden><button type="button" id="showSetup" class="link">Primeira configuração do painel (só o Mec, uma única vez)</button></p>
+  <div class="safe">Esqueceu a senha? Peça ao administrador para cadastrar uma nova. Por segurança, cada tentativa de senha leva cerca de um segundo.</div>
+</section>
+
+<section id="setup" hidden>
+  <div class="brand">Vittalle <em>Speciale</em><small>Painel</small></div>
+  <h1>Primeira configuração</h1>
+  <p>Isto é feito uma única vez. Você cria uma chave do GitHub e a guarda no painel, protegida pela sua senha. Depois disso, você e a equipe entram só com usuário e senha.</p>
   <ol>
-    <li>Abra <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">github.com → criar chave (fine-grained token)</a> já logado na conta <b>mecman-22</b>.</li>
-    <li>Nome: <b>Painel Vittalle</b>. Validade: <b>90 dias</b>.</li>
+    <li>Abra <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">github.com → criar chave (fine-grained token)</a>, logado na conta <b>mecman-22</b>.</li>
+    <li>Nome: <b>Painel Vittalle</b>. Validade: a maior que o GitHub oferecer (por exemplo, <b>1 ano</b>).</li>
     <li>Em <b>Repository access</b>, escolha <b>Only select repositories</b> e marque <b>mecman-22/vittalle</b>.</li>
     <li>Em <b>Permissions → Repository permissions → Contents</b>, escolha <b>Read and write</b>.</li>
     <li>Clique em <b>Generate token</b>, copie a chave (começa com <code>github_pat_</code>) e cole abaixo.</li>
   </ol>
-  <details class="collab">
-    <summary>É colaborador (outra pessoa da equipe)?</summary>
-    <ol>
-      <li>Peça ao Mec para convidar a sua conta do GitHub como colaborador do site e aceite o convite (chega por e-mail).</li>
-      <li>Logado na <b>sua</b> conta, abra <a href="https://github.com/settings/tokens/new?scopes=public_repo&amp;description=Painel%20Vittalle" target="_blank" rel="noopener noreferrer">github.com → criar chave clássica</a>.</li>
-      <li>Validade: <b>90 dias</b>. Deixe marcada só a permissão <b>public_repo</b>.</li>
-      <li>Clique em <b>Generate token</b>, copie a chave (começa com <code>ghp_</code>) e cole abaixo.</li>
-    </ol>
-    <p>O seu nome do GitHub fica registrado em cada publicação. Se você sair da equipe, o Mec remove o seu acesso e a chave para de funcionar.</p>
-  </details>
-  <form id="loginForm" autocomplete="off">
-    <label class="f" for="tokenInput">Chave de acesso</label>
-    <input id="tokenInput" type="password" autocomplete="off" spellcheck="false" required placeholder="github_pat_… ou ghp_…">
-    <label class="remember"><input type="checkbox" id="remember"> Lembrar neste aparelho (use só no seu computador ou celular)</label>
-    <button id="loginBtn" type="submit">Entrar</button>
-    <div id="loginMsg" role="alert"></div>
+  <form id="setupForm" autocomplete="off">
+    <label class="f" for="suToken">Chave do GitHub</label>
+    <input id="suToken" class="inp mono" type="password" autocomplete="off" spellcheck="false" required placeholder="github_pat_…">
+    <label class="f" for="suName">Seu nome (aparece no histórico)</label>
+    <input id="suName" class="inp" type="text" value="Mec" required>
+    <label class="f" for="suUser">Seu usuário</label>
+    <input id="suUser" class="inp" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" value="mec" required>
+    <label class="f" for="suPass">Sua senha (pelo menos 12 caracteres)</label>
+    <input id="suPass" class="inp" type="password" autocomplete="new-password" minlength="12" required>
+    <label class="f" for="suPass2">Repita a senha</label>
+    <input id="suPass2" class="inp" type="password" autocomplete="new-password" minlength="12" required>
+    <button id="setupBtn" class="primary" type="submit">Configurar e entrar</button>
+    <button id="backLogin" class="link" type="button">Voltar</button>
+    <div id="setupMsg" class="msg" role="alert"></div>
   </form>
-  <div class="safe">A chave fica guardada só neste navegador e vai direto para o GitHub. Ela não é enviada para nenhum outro lugar e não aparece no site. Se perder o aparelho, apague a chave em github.com → Settings → Developer settings.</div>
+  <div class="safe">A chave fica guardada embaralhada pela senha e não aparece em nenhum lugar. Use uma senha forte e que você não usa em outros sites: quem descobrir a senha consegue editar o site.</div>
 </section>
 
 <div id="app" hidden>
@@ -125,7 +166,7 @@
     <span class="brand">Vittalle <em>Speciale</em><small>Painel</small></span>
     <label for="page" class="sr">Página</label>
     <select id="page" aria-label="Página para editar"></select>
-    <label><input type="checkbox" id="festas"> Ver edição de festas</label>
+    <label><input type="checkbox" id="festas"> Festas</label>
     <span class="seg" role="group" aria-label="Tamanho da prévia">
       <button type="button" data-device="desktop" aria-pressed="true">Computador</button>
       <button type="button" data-device="mobile" aria-pressed="false">Celular</button>
@@ -135,6 +176,7 @@
     <button type="button" id="discard" class="ghost" disabled>Descartar</button>
     <button type="button" id="pub" disabled>Publicar</button>
     <span id="who"></span>
+    <button type="button" id="usersBtn" class="ghost" hidden>Usuários</button>
     <button type="button" id="logout" class="ghost">Sair</button>
   </div>
   <div class="main">
@@ -156,6 +198,40 @@
   </div>
 </div>
 
-<script src="vtsadm10.js?v=2"></script>
+<dialog id="usersDlg" aria-labelledby="udT">
+  <div class="dlg-head"><h2 id="udT">Usuários do painel</h2><button type="button" id="udClose">Fechar</button></div>
+  <div id="udMsg" class="status" role="status" hidden></div>
+  <h3>Quem tem acesso</h3>
+  <ul id="udList"></ul>
+  <h3>Adicionar pessoa</h3>
+  <form id="addForm" class="grid" autocomplete="off">
+    <label>Nome <input id="adName" class="inp" type="text" required placeholder="João Silva"></label>
+    <label>Usuário <input id="adUser" class="inp" type="text" autocapitalize="none" spellcheck="false" required placeholder="joao.silva"></label>
+    <label>Senha (mín. 12) <span class="pw"><input id="adPass" class="inp" type="password" autocomplete="new-password" minlength="12" required><button type="button" id="genPass">Gerar</button></span></label>
+    <label>Tipo <select id="adRole" class="inp"><option value="editor">Editor (só edita textos)</option><option value="admin">Administrador (também cuida dos usuários)</option></select></label>
+    <button type="submit" class="primary">Adicionar</button>
+  </form>
+  <h3>Trocar a minha senha</h3>
+  <form id="pwForm" class="grid" autocomplete="off">
+    <label>Nova senha <input id="npPass" class="inp" type="password" autocomplete="new-password" minlength="12" required></label>
+    <label>Repita <input id="npPass2" class="inp" type="password" autocomplete="new-password" minlength="12" required></label>
+    <button type="submit" class="primary">Trocar senha</button>
+  </form>
+  <h3>Renovar a chave do GitHub</h3>
+  <p class="hint">Quando a chave vencer, crie outra no GitHub (os mesmos passos da primeira configuração) e cole aqui. Ninguém precisa trocar de senha.</p>
+  <form id="tokForm" class="grid" autocomplete="off">
+    <label>Nova chave <input id="rtToken" class="inp mono" type="password" autocomplete="off" spellcheck="false" required placeholder="github_pat_…"></label>
+    <button type="submit" class="primary">Renovar chave</button>
+  </form>
+  <h3>Renovar a segurança</h3>
+  <p class="hint">Use depois de remover alguém em quem você não confia mais, ou se achar que uma senha vazou. Crie uma chave nova no GitHub e apague a antiga. O painel troca tudo e deixa só você com acesso; depois você cadastra de novo quem deve continuar.</p>
+  <form id="resetForm" class="grid" autocomplete="off">
+    <label>Chave nova do GitHub <input id="rsToken" class="inp mono" type="password" autocomplete="off" spellcheck="false" required placeholder="github_pat_…"></label>
+    <label>Sua senha atual <input id="rsPass" class="inp" type="password" autocomplete="current-password" required></label>
+    <button type="submit" class="danger">Renovar a segurança</button>
+  </form>
+</dialog>
+
+<script src="vtsadm10.js?v=3"></script>
 </body>
 </html>
