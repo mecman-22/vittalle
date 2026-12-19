@@ -13,7 +13,7 @@ Como registrar: a entrada mais nova fica no topo, com versão, data (horário de
   - **Botão "Usuários"** (só administradores): adicionar pessoa (editor ou administrador, com botão para gerar senha), remover, trocar a própria senha, renovar a chave do GitHub quando ela vencer e "Renovar a segurança".
   - **Proteção:** senha com no mínimo 12 caracteres, mensagem igual para usuário ou senha errados, cada tentativa leva cerca de um segundo, e quem for removido perde o acesso na próxima vez que abrir o painel.
   - **Histórico:** cada publicação registra o nome de quem editou.
-- **Correção:** se a página falhasse ao carregar logo depois de um login correto, o painel desconectava a pessoa. Agora só mostra o aviso. (pedido do Mec · `COMMIT`)
+- **Correção:** se a página falhasse ao carregar logo depois de um login correto, o painel desconectava a pessoa. Agora só mostra o aviso. (pedido do Mec · `e6d65ac`)
 
 ## 0.0.1037 — 19/12/2026
 - **Fontes do site (todas as páginas):** as letras (Fraunces, Inter e JetBrains Mono) deixaram de vir do Google Fonts e agora ficam no próprio site, na pasta fonts/. O visual é o mesmo, mas:
