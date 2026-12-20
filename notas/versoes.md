@@ -7,6 +7,9 @@ Como registrar: a entrada mais nova fica no topo, com versão, data (horário de
 
 ---
 
+## 0.0.1040 — 20/12/2026
+- **Painel de edição:** a senha mínima dos logins caiu de 12 para 8 caracteres, a pedido do Mec. Vale para a primeira configuração, para adicionar pessoa e para trocar a senha. As senhas já cadastradas continuam valendo. (pedido do Mec · `COMMIT`)
+
 ## 0.0.1039 — 20/12/2026
 - **Painel de edição:** o quadro "Últimas publicações" agora aparece só para administradores (hoje, só o Mec). Editores, como o ajudante, não veem o histórico. (pedido do Mec · `f146656`)
 

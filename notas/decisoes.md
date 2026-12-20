@@ -44,7 +44,7 @@ Como ela é, e deve continuar:
   - A chave do GitHub fica cifrada (AES-GCM) com uma chave-mestra aleatória.
   - Cada usuário guarda a chave-mestra cifrada com a própria senha (PBKDF2-SHA256, 600 mil iterações).
   - Tudo isso fica em **vtsadm10-contas.json**, na raiz. O arquivo é público, mas não serve sem a senha. **Não apagar nem editar à mão.**
-  - Senha com no mínimo 12 caracteres. Papéis: "admin" cuida dos usuários; "editor" só edita textos. Os papéis valem só dentro do painel, porque todos usam a mesma chave por trás.
+  - Senha com no mínimo 8 caracteres (era 12 até a 0.0.1039; o Mec pediu 8 na 0.0.1040). Papéis: "admin" cuida dos usuários; "editor" só edita textos. Os papéis valem só dentro do painel, porque todos usam a mesma chave por trás.
   - Os administradores usam o botão "Usuários" para adicionar e remover pessoas, trocar a própria senha, renovar a chave do GitHub quando ela vencer e "Renovar a segurança". Esta última troca a chave-mestra e a chave do GitHub e deixa só o administrador, para depois de remover alguém de quem se desconfia.
   - Nunca colocar chave ou senha em texto puro em nenhum arquivo.
   - O quadro "Últimas publicações" e o botão "Usuários" aparecem só para administradores (desde a 0.0.1039).

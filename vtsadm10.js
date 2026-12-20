@@ -219,7 +219,7 @@
   const normUser = (u) => String(u || '').trim().toLowerCase();
   function checkUser(u) { if (!/^[a-z0-9._-]{3,30}$/.test(u)) throw fail('O usuário deve ter de 3 a 30 letras sem acento, números, ponto, hífen ou sublinhado (ex.: joao.silva).'); }
   function checkPass(pw, pw2, u) {
-    if (pw.length < 12) throw fail('A senha precisa ter pelo menos 12 caracteres.');
+    if (pw.length < 8) throw fail('A senha precisa ter pelo menos 8 caracteres.');
     if (pw2 !== undefined && pw !== pw2) throw fail('As duas senhas não são iguais.');
     if (u && pw.toLowerCase().includes(u)) throw fail('A senha não pode conter o nome de usuário.');
   }

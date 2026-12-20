@@ -150,10 +150,10 @@
     <input id="suName" class="inp" type="text" value="Mec" required>
     <label class="f" for="suUser">Seu usuário</label>
     <input id="suUser" class="inp" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" value="mec" required>
-    <label class="f" for="suPass">Sua senha (pelo menos 12 caracteres)</label>
-    <input id="suPass" class="inp" type="password" autocomplete="new-password" minlength="12" required>
+    <label class="f" for="suPass">Sua senha (pelo menos 8 caracteres)</label>
+    <input id="suPass" class="inp" type="password" autocomplete="new-password" minlength="8" required>
     <label class="f" for="suPass2">Repita a senha</label>
-    <input id="suPass2" class="inp" type="password" autocomplete="new-password" minlength="12" required>
+    <input id="suPass2" class="inp" type="password" autocomplete="new-password" minlength="8" required>
     <button id="setupBtn" class="primary" type="submit">Configurar e entrar</button>
     <button id="backLogin" class="link" type="button">Voltar</button>
     <div id="setupMsg" class="msg" role="alert"></div>
@@ -209,14 +209,14 @@
   <form id="addForm" class="grid" autocomplete="off">
     <label>Nome <input id="adName" class="inp" type="text" required placeholder="João Silva"></label>
     <label>Usuário <input id="adUser" class="inp" type="text" autocapitalize="none" spellcheck="false" required placeholder="joao.silva"></label>
-    <label>Senha (mín. 12) <span class="pw"><input id="adPass" class="inp" type="password" autocomplete="new-password" minlength="12" required><button type="button" id="genPass">Gerar</button></span></label>
+    <label>Senha (mín. 8) <span class="pw"><input id="adPass" class="inp" type="password" autocomplete="new-password" minlength="8" required><button type="button" id="genPass">Gerar</button></span></label>
     <label>Tipo <select id="adRole" class="inp"><option value="editor">Editor (só edita textos)</option><option value="admin">Administrador (também cuida dos usuários)</option></select></label>
     <button type="submit" class="primary">Adicionar</button>
   </form>
   <h3>Trocar a minha senha</h3>
   <form id="pwForm" class="grid" autocomplete="off">
-    <label>Nova senha <input id="npPass" class="inp" type="password" autocomplete="new-password" minlength="12" required></label>
-    <label>Repita <input id="npPass2" class="inp" type="password" autocomplete="new-password" minlength="12" required></label>
+    <label>Nova senha <input id="npPass" class="inp" type="password" autocomplete="new-password" minlength="8" required></label>
+    <label>Repita <input id="npPass2" class="inp" type="password" autocomplete="new-password" minlength="8" required></label>
     <button type="submit" class="primary">Trocar senha</button>
   </form>
   <h3>Renovar a chave do GitHub</h3>
@@ -234,6 +234,6 @@
   </form>
 </dialog>
 
-<script src="vtsadm10.js?v=4"></script>
+<script src="vtsadm10.js?v=5"></script>
 </body>
 </html>
