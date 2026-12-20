@@ -8,7 +8,7 @@ Como registrar: a entrada mais nova fica no topo, com versão, data (horário de
 ---
 
 ## 0.0.1039 — 20/12/2026
-- **Painel de edição:** o quadro "Últimas publicações" agora aparece só para administradores (hoje, só o Mec). Editores, como o ajudante, não veem o histórico. (pedido do Mec · `COMMIT`)
+- **Painel de edição:** o quadro "Últimas publicações" agora aparece só para administradores (hoje, só o Mec). Editores, como o ajudante, não veem o histórico. (pedido do Mec · `f146656`)
 
 ## 0.0.1038 — 19/12/2026
 - **Painel de edição com usuário e senha (pedido do Mec):** cada pessoa entra com usuário e senha, sem precisar de chave nem de conta no GitHub.
