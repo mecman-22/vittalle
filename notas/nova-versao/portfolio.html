@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfólio — Vittalle Speciale (prévia)</title>
+<meta name="claude:search" content="Prévia do novo portfólio de uma alfaiataria, em preto, dourado e marfim. Mostra as peças da loja em uma vitrine com filtros por categoria e abre cada foto ampliada com os detalhes e um botão para consultar a disponibilidade pelo WhatsApp. Lembra a galeria de produtos de uma marca de moda masculina.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d0d0e">
+<link rel="stylesheet" href="nova.css">
+</head>
+<body>
+
+<header class="top solid" id="top">
+  <a class="logo" href="index.html">Vittalle <i>Speciale</i></a>
+  <nav class="menu" aria-label="Menu principal">
+    <a href="index.html#categorias">Coleção</a>
+    <a href="index.html#excelencia">A alfaiataria</a>
+    <a href="index.html#ocasioes">Ocasiões</a>
+    <a href="portfolio.html" aria-current="page">Portfólio</a>
+    <a href="index.html#visite">A loja</a>
+  </nav>
+  <a class="btn gold sm" data-wa="Olá! Conheci a Vittalle pelo site e gostaria de agendar uma prova.">Agendar prova</a>
+</header>
+
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="brand">Portfólio</p>
+      <h1>Peças que já saíram da Vittalle</h1>
+      <p class="lead">Fotos reais da loja e de clientes. Toque numa peça para ver os detalhes e consultar a disponibilidade pelo WhatsApp.</p>
+    </div>
+  </section>
+
+  <section class="band ivory pf">
+    <div class="wrap">
+      <div class="filters" id="pfFilters" role="group" aria-label="Filtrar o portfólio"></div>
+      <p class="count" id="pfCount" aria-live="polite"></p>
+      <div class="grid pf-grid" id="pfGrid"></div>
+      <p class="note">Prévia: tecido e acabamento de cada peça aparecem quando o Mec informar. As cores foram descritas a partir das fotos.</p>
+    </div>
+  </section>
+
+  <section class="band dark cta-band">
+    <div class="wrap split">
+      <div>
+        <h2>Não encontrou a sua peça?</h2>
+        <p class="lead">Mande uma foto de referência ou conte a ocasião. A gente mostra os tecidos e monta a peça com você.</p>
+      </div>
+      <div class="actions end">
+        <a class="btn gold" data-wa="Olá! Vi o portfólio da Vittalle no site e queria uma peça sob medida. Posso mandar uma foto de referência?">Mandar uma referência</a>
+        <a class="btn line" href="index.html#visite">Como chegar</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="index.html">Vittalle <i>Speciale</i></a>
+    <p>Alfaiataria sob medida · Shopping Nova Iguaçu · Piso 1 · Loja 3034</p>
+    <p class="small">Prévia da nova versão do site. Ainda não publicada.</p>
+  </div>
+</footer>
+
+<dialog class="lb" id="lb" aria-labelledby="lbTitle">
+  <div class="lb-in">
+    <figure class="lb-fig"><img id="lbImg" alt=""></figure>
+    <div class="lb-info">
+      <p class="brand" id="lbKind"></p>
+      <h2 id="lbTitle"></h2>
+      <dl id="lbDl"></dl>
+      <a class="btn gold" id="lbWa" target="_blank" rel="noopener">Consultar disponibilidade</a>
+      <div class="lb-nav">
+        <button type="button" id="lbPrev" aria-label="Peça anterior">← Anterior</button>
+        <button type="button" id="lbNext" aria-label="Próxima peça">Próxima →</button>
+      </div>
+    </div>
+    <button type="button" class="lb-x" id="lbX" aria-label="Fechar">×</button>
+  </div>
+</dialog>
+
+<a class="wa-float" data-wa="Olá! Vi o portfólio da Vittalle no site e gostaria de falar com um alfaiate." aria-label="Falar com a Vittalle no WhatsApp"><span class="wa-tip">Fale com um alfaiate</span><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5 0-.8.4s-1 1-1 2.5 1 2.9 1.2 3.1 2 3.2 5 4.5c1.9.8 2.6.9 3.5.7.6 0 1.9-.8 2.1-1.5s.3-1.3.2-1.5-.3-.2-.6-.3z"/></svg></a>
+
+<script src="portfolio.js"></script>
+<script src="nova.js"></script>
+</body>
+</html>

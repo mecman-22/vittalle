@@ -166,6 +166,36 @@ footer{ background:#000; padding:48px 0; border-top:1px solid var(--line); }
 .wa-float.show .wa-tip, .wa-float:hover .wa-tip{ opacity:1; transform:none; }
 @keyframes pulse{ 0%, 100%{ box-shadow:0 10px 30px rgba(0,0,0,.4), 0 0 0 0 rgba(31,143,88,.5); } 50%{ box-shadow:0 10px 30px rgba(0,0,0,.4), 0 0 0 12px rgba(31,143,88,0); } }
 
+
+/* portfólio */
+.page-head{ padding:150px 0 70px; background:radial-gradient(ellipse at 80% 0%, rgba(201,169,107,.16), transparent 55%), var(--black); }
+.page-head h1{ font-size:clamp(40px, 5.6vw, 68px); max-width:16ch; }
+.page-head .lead{ margin-bottom:0; }
+.filters small{ opacity:.6; margin-left:4px; }
+.count{ font-size:14px; color:var(--ink-soft); margin:0 0 20px; }
+.pf-item{ background:none; border:0; padding:0; text-align:left; font:inherit; }
+.more{ margin-top:34px; }
+.more .btn{ margin-top:0; }
+.cta-band .lead{ margin-bottom:0; }
+.actions.end{ justify-content:flex-end; }
+@media (max-width:900px){ .actions.end{ justify-content:flex-start; } }
+
+.lb{ width:min(1100px, 94vw); max-height:92vh; padding:0; border:0; background:var(--coal); color:var(--ivory); overflow:auto; }
+.lb::backdrop{ background:rgba(0,0,0,.82); }
+.lb-in{ position:relative; display:grid; grid-template-columns:minmax(0, 1.25fr) minmax(0, 1fr); }
+.lb-fig{ background:#000; max-height:92vh; }
+.lb-fig img{ object-fit:contain; max-height:92vh; }
+.lb-info{ padding:56px 36px 36px; display:flex; flex-direction:column; gap:18px; }
+.lb-info h2{ font-size:clamp(28px, 3vw, 38px); }
+.lb-info .brand{ margin:0; }
+.lb dl{ margin:0; }
+.lb dl div{ display:flex; justify-content:space-between; gap:16px; padding:11px 0; border-bottom:1px solid var(--line); }
+.lb dt{ opacity:.7; } .lb dd{ margin:0; text-align:right; }
+.lb-nav{ display:flex; gap:10px; margin-top:auto; }
+.lb-nav button, .lb-x{ min-height:44px; padding:0 16px; background:transparent; color:var(--ivory); border:1px solid var(--line); font:inherit; cursor:pointer; }
+.lb-x{ position:absolute; top:10px; right:10px; width:44px; padding:0; font-size:26px; line-height:1; border:0; }
+@media (max-width:800px){ .lb-in{ grid-template-columns:1fr; } .lb-fig, .lb-fig img{ max-height:60vh; } .lb-info{ padding:26px 22px 22px; } }
+
 /* entrada suave */
 .js .rv{ opacity:0; transform:translateY(18px); transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
 .js .rv.in{ opacity:1; transform:none; }

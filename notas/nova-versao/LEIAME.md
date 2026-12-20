@@ -10,10 +10,12 @@ Esta pasta fica em notas/, que o _config.yml exclui do site publicado. Nada daqu
 
 ## Arquivos
 - index.html, nova.css e nova.js: a página inicial nova.
+- portfolio.html e portfolio.js: o portfólio novo, com as 12 fotos reais do portfólio atual. Tem filtros (Todos, Ternos, Blazers, Esporte Fino, Acessórios, Calçados) e foto ampliada com categoria, cor, tecido e acabamento (só aparece o que estiver preenchido), anterior e próxima e o botão "Consultar disponibilidade". Para preencher tecido e acabamento, editar a lista items em portfolio.js.
 - fonts/: cópia das fontes do site.
 - img/: fotos em WebP (800 e 1600 px). **Não vão para o GitHub** (estão no .gitignore). As fotos de referência foram enviadas pelo Mec no chat e não são fotos da Vittalle; o repositório é público. As de acessórios, calçados e sandália saíram de img/fotos/ do site. Cópia de todas na prévia do Claude.
 
 ## Antes de publicar
+- Pedir ao Mec o tecido e o acabamento de cada peça do portfólio e mais fotos de ternos, que hoje são só 1.
 - Trocar as fotos de referência por fotos próprias das peças da Vittalle, ou por fotos com licença para uso comercial.
 - Avaliações: entram só as verdadeiras, enviadas pelo Mec.
 - Conflitos com notas/decisoes.md, que precisam de decisão do Mec:
