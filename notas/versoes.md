@@ -9,7 +9,7 @@ Como registrar: a entrada mais nova fica no topo, com versão, data (horário de
 
 ## 0.0.1041 — 20/12/2026
 - **Painel de edição, quadro "Últimas publicações"** (só administradores): cada item agora mostra quem fez a mudança. Aparece o nome cadastrado no painel, "Claude (assistente)" para as mudanças do Claude, ou o nome da conta do GitHub nas mudanças antigas. O quadro passou a mostrar as 10 últimas.
-- As ações de usuários (adicionar, remover, trocar senha, renovar chave) também passaram a registrar quem fez. (pedido do Mec · `COMMIT`)
+- As ações de usuários (adicionar, remover, trocar senha, renovar chave) também passaram a registrar quem fez. (pedido do Mec · `14ba439`)
 
 ## 0.0.1040 — 20/12/2026
 - **Painel de edição:** a senha mínima dos logins caiu de 12 para 8 caracteres, a pedido do Mec. Vale para a primeira configuração, para adicionar pessoa e para trocar a senha. As senhas já cadastradas continuam valendo. (pedido do Mec · `78adea7`)
