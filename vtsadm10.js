@@ -312,6 +312,7 @@
     $('#who').textContent = (sess.n || sess.u);
     $('#who').title = 'Conectado como ' + (sess.n || sess.u);
     $('#usersBtn').hidden = sess.p !== 'admin';
+    $('#histBox').hidden = sess.p !== 'admin';
     try {
       const r = await gh(R);
       if (r.permissions && r.permissions.push === false) throw fail('A chave do painel não tem permissão para alterar o site.');
@@ -364,6 +365,7 @@
   function logout() {
     if (changed().length && !confirm('Há edições não publicadas. Sair mesmo assim?')) return;
     clearSess();
+    $('#histBox').hidden = true; $('#hist').textContent = '';
     editables = [];
     $('#frame').srcdoc = '';
     showLogin('Você saiu do painel.');
@@ -521,6 +523,9 @@
     }
   }
   async function loadHistory() {
+    const box = $('#histBox');
+    box.hidden = !(sess && sess.p === 'admin');
+    if (box.hidden) { $('#hist').textContent = ''; return; }
     const ul = $('#hist');
     try {
       const commits = await gh(`${R}/commits?sha=${BRANCH}&per_page=6`);

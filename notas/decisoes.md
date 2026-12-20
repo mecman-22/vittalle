@@ -47,6 +47,7 @@ Como ela é, e deve continuar:
   - Senha com no mínimo 12 caracteres. Papéis: "admin" cuida dos usuários; "editor" só edita textos. Os papéis valem só dentro do painel, porque todos usam a mesma chave por trás.
   - Os administradores usam o botão "Usuários" para adicionar e remover pessoas, trocar a própria senha, renovar a chave do GitHub quando ela vencer e "Renovar a segurança". Esta última troca a chave-mestra e a chave do GitHub e deixa só o administrador, para depois de remover alguém de quem se desconfia.
   - Nunca colocar chave ou senha em texto puro em nenhum arquivo.
+  - O quadro "Últimas publicações" e o botão "Usuários" aparecem só para administradores (desde a 0.0.1039).
 - **O que edita:** só textos (títulos, parágrafos, botões, perguntas). Fotos, links, cores e estrutura continuam sendo feitos pelo Claude.
 - **Ao publicar,** o painel faz um único commit na `main` com:
   - os textos novos;

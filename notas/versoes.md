@@ -7,6 +7,9 @@ Como registrar: a entrada mais nova fica no topo, com versão, data (horário de
 
 ---
 
+## 0.0.1039 — 20/12/2026
+- **Painel de edição:** o quadro "Últimas publicações" agora aparece só para administradores (hoje, só o Mec). Editores, como o ajudante, não veem o histórico. (pedido do Mec · `COMMIT`)
+
 ## 0.0.1038 — 19/12/2026
 - **Painel de edição com usuário e senha (pedido do Mec):** cada pessoa entra com usuário e senha, sem precisar de chave nem de conta no GitHub.
   - **Primeira configuração:** o Mec cola uma única vez a chave do GitHub e cria o usuário dele. A chave fica guardada embaralhada pelas senhas no arquivo vtsadm10-contas.json.
