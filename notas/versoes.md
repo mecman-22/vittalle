@@ -15,7 +15,7 @@ Como registrar: a entrada mais nova fica no topo, com versão, data (horário de
   - **título e descrição da página no Google**, com os dados de compartilhamento junto;
   - **Desfazer** a última ação e **Descartar** tudo antes de publicar.
 - **Ao publicar:** se as perguntas frequentes mudaram, a lista que o Google lê (JSON-LD) é refeita sozinha. Fotos, textos e versão vão num único commit.
-- **Por dentro:** o painel agora localiza cada elemento pela posição exata no arquivo e troca só aquele trecho. Menu, cabeçalho, rodapé e faixas do topo continuam travados para fotos, links e listas. (pedido do Mec · `COMMIT`)
+- **Por dentro:** o painel agora localiza cada elemento pela posição exata no arquivo e troca só aquele trecho. Menu, cabeçalho, rodapé e faixas do topo continuam travados para fotos, links e listas. (pedido do Mec · `f6776d1`)
 
 ## 0.0.1041 — 20/12/2026
 - **Painel de edição, quadro "Últimas publicações"** (só administradores): cada item agora mostra quem fez a mudança. Aparece o nome cadastrado no painel, "Claude (assistente)" para as mudanças do Claude, ou o nome da conta do GitHub nas mudanças antigas. O quadro passou a mostrar as 10 últimas.
