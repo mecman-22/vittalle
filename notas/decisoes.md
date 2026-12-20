@@ -56,6 +56,7 @@ Como ela é, e deve continuar:
   - itens de lista, com duplicar, mover e remover nos seletores de ITEMS em vtsadm10.js;
   - título e descrição da página.
   Cores, menu, cabeçalho, rodapé (fora textos) e estrutura das seções continuam sendo feitos pelo Claude.
+- **Banner liberado para editores:** decisão do Mec em 20/12/2026. Editores também podem trocar o banner da página inicial pelo painel.
 - **Fotos trocadas pelo painel:** podem substituir fotos escolhidas pelo Mec, como a vitrine e o banner. A troca feita pelo painel vale como nova decisão do Mec. Os arquivos antigos ficam no repositório.
 - **Formato do HTML:** o painel mapeia o arquivo pela ordem das tags e exige que essa ordem bata com a da página montada pelo navegador. Ao editar HTML à mão, manter tags bem fechadas, com html, head e body explícitos e sem tbody implícito. Se o mapa falhar, o painel avisa e só deixa editar textos.
 - **Ao publicar,** o painel faz um único commit na `main` com:
