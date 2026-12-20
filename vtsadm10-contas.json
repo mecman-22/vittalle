@@ -23,6 +23,15 @@
       "iter": 600000,
       "iv": "c4UUTNvNvVciNiQU",
       "ct": "HsjXXjm3JCrocUJbWGiAn/+M0bZvTqY0sM/3HHUnWX60LINgTQy8pHoYMgVQZsim"
+    },
+    {
+      "usuario": "luan",
+      "nome": "Luan",
+      "papel": "editor",
+      "sal": "MzY2AV6uqAiAvvgWo+/vEw==",
+      "iter": 600000,
+      "iv": "eqdiON/tO1Y2kh8S",
+      "ct": "7xhmpFHD8Kcj/tMZQEKBKTvhzFYk0ueYPOWQJtOht6sctuAfoyJn4pvYHTLdIbcP"
     }
   ]
 }
