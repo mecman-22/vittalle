@@ -17,9 +17,9 @@ Esta pasta fica em notas/, que o _config.yml exclui do site publicado. Nada daqu
 - Trocar as fotos de referência por fotos próprias das peças da Vittalle, ou por fotos com licença para uso comercial.
 - Avaliações: entram só as verdadeiras, enviadas pelo Mec.
 - Conflitos com notas/decisoes.md, que precisam de decisão do Mec:
-  - paleta (o dourado foi recusado em 07/11 e a oficial é grafite e prata);
   - banner com o logo, que na prévia foi trocado pela foto de abertura.
 - Integrar com o resto do site (menu para as páginas reais, edição de festas, painel de edição, CSP, versão no rodapé).
 
 ## Decisões do Mec para a nova versão
 - 20/12/2026: o título principal (h1) da página inicial nova é a frase da proposta, "Elegância não se compra pronta. Ela é feita para você." O slogan "A elegância na hora de vestir. Está na Vittalle" continua como citação em "Nossa excelência". Quando a nova versão for publicada, atualizar notas/decisoes.md (que hoje diz que o slogan é o h1) e o JSON-LD.
+- 20/12/2026: a nova versão usa a paleta da proposta: preto, dourado champagne (#c9a96b) e marfim. Isso substitui, para a nova versão, a recusa do dourado de 07/11 e a regra de grafite e prata. Quando ela for publicada, atualizar notas/decisoes.md e as instruções da rotina Vittalle+.
