@@ -1,0 +1,23 @@
+# Nova versão do site (em construção, não publicada)
+
+Proposta do Mec em 20/12/2026: posicionar a Vittalle como alfaiataria premium, moderna e acessível.
+- Visual: preto como cor principal, dourado champagne nos detalhes e marfim para equilibrar. Títulos em Fraunces e textos em Inter.
+- Prioridades: (1) página inicial, (2) fotos profissionais, (3) portfólio, (4) WhatsApp, (5) ocasiões, (6) avaliações, (7) SEO e parte técnica.
+
+## Onde ver
+Prévia privada do Mec, no Claude: https://claude.ai/artifact/KfDexaST77HRpbuJu7XWu9 (slug 971a8ec6-ee1e-4d6d-b4c4-a393491ec0b4).
+Esta pasta fica em notas/, que o _config.yml exclui do site publicado. Nada daqui vai ao ar sozinho.
+
+## Arquivos
+- index.html, nova.css e nova.js: a página inicial nova.
+- fonts/: cópia das fontes do site.
+- img/: fotos em WebP (800 e 1600 px). **Não vão para o GitHub** (estão no .gitignore). As fotos de referência foram enviadas pelo Mec no chat e não são fotos da Vittalle; o repositório é público. As de acessórios, calçados e sandália saíram de img/fotos/ do site. Cópia de todas na prévia do Claude.
+
+## Antes de publicar
+- Trocar as fotos de referência por fotos próprias das peças da Vittalle, ou por fotos com licença para uso comercial.
+- Avaliações: entram só as verdadeiras, enviadas pelo Mec.
+- Conflitos com notas/decisoes.md, que precisam de decisão do Mec:
+  - paleta (o dourado foi recusado em 07/11 e a oficial é grafite e prata);
+  - título principal (o oficial é "A elegância na hora de vestir. Está na Vittalle"; na prévia ele aparece como citação em "Nossa excelência");
+  - banner com o logo, que na prévia foi trocado pela foto de abertura.
+- Integrar com o resto do site (menu para as páginas reais, edição de festas, painel de edição, CSP, versão no rodapé).
