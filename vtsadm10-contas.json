@@ -1,0 +1,19 @@
+{
+  "versao": 1,
+  "aviso": "Contas do painel de edição. As chaves estão cifradas com as senhas; não edite este arquivo à mão.",
+  "chave": {
+    "iv": "iirTgUFCiwIabKN1",
+    "ct": "Nqt8MNKJHQMsXDdQws5TpU645x/MqyYDjHNZ9859Ws0i94qxQtb+NXfM33YnVsoWTMG+hYfhsbGy0pEU7EcqjYSWnVv11BOxlwnui2saWdVMjgPZCaY7n1GRwExIhQwxQjIdGQDGubsHbIFAVQ=="
+  },
+  "usuarios": [
+    {
+      "usuario": "mec",
+      "nome": "MEC",
+      "papel": "admin",
+      "sal": "KfZ/n2Si2IMM+CXzSO5FIg==",
+      "iter": 600000,
+      "iv": "9kjB3UzaDK6hlbOv",
+      "ct": "1EoDyk+FasgCeKInPe1jSzftSo8zhVhqMd4HUwUJZ7A2SimVAVP2VOlVTctaUa+a"
+    }
+  ]
+}
