@@ -263,7 +263,8 @@
     const c = await readContas();
     if (!c || !c.sha) throw fail('Não consegui ler a versão atual das contas. Tente de novo.');
     const data = await mutate(c.data);
-    const body = { message: msg, content: b64(enc.encode(JSON.stringify(data, null, 2) + '\n')), branch: BRANCH, sha: c.sha };
+    const by = editorName();
+    const body = { message: msg + (by ? ' — por ' + by : ''), content: b64(enc.encode(JSON.stringify(data, null, 2) + '\n')), branch: BRANCH, sha: c.sha };
     await gh(`${R}/contents/${CONTAS}`, { method: 'PUT', body: JSON.stringify(body) });
     return data;
   }
@@ -357,7 +358,7 @@
       chave: await sealToken(kRaw, tok),
       usuarios: [await wrapFor(u, nome, 'admin', senha, kRaw)]
     };
-    const body = { message: 'Painel: primeira configuração das contas de acesso', content: b64(enc.encode(JSON.stringify(data, null, 2) + '\n')), branch: BRANCH };
+    const body = { message: 'Painel: primeira configuração das contas de acesso — por ' + nome, content: b64(enc.encode(JSON.stringify(data, null, 2) + '\n')), branch: BRANCH };
     await gh(`${R}/contents/${CONTAS}`, { method: 'PUT', body: JSON.stringify(body) });
     sess = { t: tok, k: b64(kRaw), u, n: nome, p: 'admin' };
     await start(false);
@@ -528,16 +529,23 @@
     if (box.hidden) { $('#hist').textContent = ''; return; }
     const ul = $('#hist');
     try {
-      const commits = await gh(`${R}/commits?sha=${BRANCH}&per_page=6`);
+      const commits = await gh(`${R}/commits?sha=${BRANCH}&per_page=10`);
       ul.textContent = '';
       for (const c of commits) {
+        const first = c.commit.message.split('\n')[0];
+        const m = first.match(/^(.*?) — por (.+)$/);
+        const author = (c.commit.author && c.commit.author.name) || (c.author && c.author.login) || '';
+        let by = m ? m[2] : (author === 'Claude' ? 'Claude (assistente)' : (author || 'não identificado'));
         const li = document.createElement('li');
         const a = document.createElement('a');
         a.href = c.html_url; a.target = '_blank'; a.rel = 'noopener noreferrer';
-        a.textContent = short(c.commit.message.split('\n')[0], 80);
+        a.textContent = short(m ? m[1] : first, 80);
         const d = document.createElement('span');
         d.textContent = new Date(c.commit.author.date).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
-        li.append(d, a);
+        const w = document.createElement('span');
+        w.className = 'by';
+        w.textContent = 'por ' + by;
+        li.append(d, a, w);
         ul.append(li);
       }
     } catch (e) { ul.textContent = 'Não consegui ler o histórico.'; }
