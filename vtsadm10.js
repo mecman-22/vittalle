@@ -30,6 +30,8 @@
     [data-ed]:focus{ outline:2px solid #4a7dff; outline-offset:3px; }
     [data-ed].ed-changed{ outline:2px solid #e0a000 !important; background-color:rgba(255,196,0,.12) !important; }
     html{ scroll-behavior:auto !important; }
+    img{ cursor:pointer; }
+    [data-sel]{ outline:3px solid #0aa5a5 !important; outline-offset:4px; }
     .festas-only{ }`;
 
   const $ = (s) => document.querySelector(s);
@@ -134,10 +136,6 @@
       }
       return r;
     }).join('');
-  }
-  function elementRx(el) {
-    const tag = el.tagName.toLowerCase();
-    return new RegExp('(<' + tag + '\\b[^>]*>)(' + innerRx(el.__orig) + ')(</' + tag + '>)', 'g');
   }
   function syncJsonLd(src, oldText, newText) {
     let n = 0;
@@ -364,7 +362,7 @@
     await start(false);
   }
   function logout() {
-    if (changed().length && !confirm('Há edições não publicadas. Sair mesmo assim?')) return;
+    if (dirty() && !confirm('Há mudanças não publicadas. Sair mesmo assim?')) return;
     clearSess();
     $('#histBox').hidden = true; $('#hist').textContent = '';
     editables = [];
@@ -410,25 +408,144 @@
     renderUsers().catch((e) => udMsg(human(e), 'err'));
   }
 
+  /* ---------- mapa do arquivo ----------
+     Acha, no texto do arquivo, onde começa e termina cada elemento, na mesma ordem
+     em que o navegador monta a página. Assim cada mudança feita na prévia vira uma
+     troca exata de trecho no arquivo, sem reescrever o resto. */
+  const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
+  const RAW = new Set(['script', 'style', 'textarea', 'title']);
+  function tokenize(src) {
+    const els = [], stack = [], low = src.toLowerCase(), n = src.length;
+    let i = 0;
+    while (i < n) {
+      const lt = src.indexOf('<', i);
+      if (lt < 0) break;
+      if (src.startsWith('<!--', lt)) { const e = src.indexOf('-->', lt + 4); if (e < 0) throw fail('Comentário sem fim no arquivo.'); i = e + 3; continue; }
+      const c1 = src[lt + 1];
+      if (c1 === '!' || c1 === '?') { i = src.indexOf('>', lt) + 1 || n; continue; }
+      if (c1 === '/') {
+        const m = /^<\/([a-zA-Z][a-zA-Z0-9-]*)\s*>/.exec(src.slice(lt, lt + 80));
+        if (!m) { i = lt + 1; continue; }
+        const name = m[1].toLowerCase();
+        let k = stack.length - 1;
+        while (k >= 0 && els[stack[k]].tag !== name) k--;
+        if (k < 0) { i = lt + m[0].length; continue; }
+        for (let j = stack.length - 1; j > k; j--) { const el = els[stack[j]]; el.close = lt; el.end = lt; }
+        const el = els[stack[k]];
+        el.close = lt; el.end = lt + m[0].length;
+        stack.length = k;
+        i = el.end;
+        continue;
+      }
+      const m = /^<([a-zA-Z][a-zA-Z0-9-]*)/.exec(src.slice(lt, lt + 60));
+      if (!m) { i = lt + 1; continue; }
+      const name = m[1].toLowerCase();
+      let j = lt + m[0].length, q = null;
+      while (j < n) { const c = src[j]; if (q) { if (c === q) q = null; } else if (c === '"' || c === "'") q = c; else if (c === '>') break; j++; }
+      const openEnd = j + 1;
+      const el = { tag: name, start: lt, openEnd, close: openEnd, end: openEnd, parent: stack.length ? stack[stack.length - 1] : -1 };
+      els.push(el);
+      if (VOID.has(name) || src[j - 1] === '/') { i = openEnd; continue; }
+      if (RAW.has(name)) {
+        const e = low.indexOf('</' + name, openEnd);
+        if (e < 0) throw fail('Bloco <' + name + '> sem fim no arquivo.');
+        el.close = e; el.end = src.indexOf('>', e) + 1; i = el.end; continue;
+      }
+      stack.push(els.length - 1);
+      i = openEnd;
+    }
+    for (const k of stack) { const el = els[k]; el.close = n; el.end = n; }
+    return els;
+  }
+  // Elementos da prévia na ordem do arquivo (sem os que o painel acrescenta).
+  function domOrder(doc) { return [...doc.querySelectorAll('*')].filter((x) => !x.hasAttribute('data-adm')); }
+
+  function setAttrSrc(src, i, name, value) {
+    const t = tokenize(src)[i];
+    let tag = src.slice(t.start, t.openEnd);
+    const re = new RegExp('\\s' + name + '(?=[\\s=>/])(\\s*=\\s*("[^"]*"|\'[^\']*\'|[^\\s>]+))?', 'i');
+    if (value === null) tag = tag.replace(re, '');
+    else if (re.test(tag)) tag = tag.replace(re, ' ' + name + '="' + escAttr(value) + '"');
+    else tag = tag.replace(/\s*(\/?)>$/, (mm, sl) => ' ' + name + '="' + escAttr(value) + '"' + (sl ? ' /' : '') + '>');
+    return src.slice(0, t.start) + tag + src.slice(t.openEnd);
+  }
+  function lineIndent(src, pos) { let s = pos; while (s > 0 && (src[s - 1] === ' ' || src[s - 1] === '\t')) s--; return src[s - 1] === '\n' || s === 0 ? src.slice(s, pos) : ''; }
+  function removeSrc(src, i) {
+    const t = tokenize(src)[i];
+    let s = t.start;
+    while (s > 0 && (src[s - 1] === ' ' || src[s - 1] === '\t')) s--;
+    if (src[s - 1] === '\n') s--; else s = t.start;
+    return src.slice(0, s) + src.slice(t.end);
+  }
+  function uniqueId(src, id) { let k = 2; while (src.includes('id="' + id + '-' + k + '"')) k++; return id + '-' + k; }
+  function duplicateSrc(src, i) {
+    const t = tokenize(src)[i];
+    let block = src.slice(t.start, t.end);
+    block = block.replace(/(\sid=")([^"]+)(")/g, (mm, a, id, c) => a + uniqueId(src, id) + c);
+    const ind = lineIndent(src, t.start);
+    return src.slice(0, t.end) + (ind ? '\n' + ind : '') + block + src.slice(t.end);
+  }
+  function siblings(toks, i) { const p = toks[i].parent; const out = []; toks.forEach((x, k) => { if (x.parent === p) out.push(k); }); return out; }
+  function moveSrc(src, i, dir) {
+    const toks = tokenize(src);
+    const sib = siblings(toks, i), at = sib.indexOf(i), other = sib[at + dir];
+    if (other === undefined) return null;
+    const a = toks[Math.min(i, other)], b = toks[Math.max(i, other)];
+    return src.slice(0, a.start) + src.slice(b.start, b.end) + src.slice(a.end, b.start) + src.slice(a.start, a.end) + src.slice(b.end);
+  }
+  function countIn(toks, i) { const t = toks[i]; return toks.filter((x) => x.start >= t.start && x.start < t.end).length; }
+
+  /* ---------- itens que podem ser duplicados, movidos ou removidos ---------- */
+  const ITEMS = [
+    ['.faq-list > details', 'Pergunta frequente'], ['.showcase-item', 'Peça da vitrine'], ['.explore-card', 'Atalho'],
+    ['.process-item', 'Etapa do processo'], ['.occ', 'Ocasião'], ['.service-card', 'Serviço'], ['.gallery-item', 'Foto do portfólio'],
+    ['.malha-item', 'Tecido do catálogo'], ['.malha-sub', 'Linha de tecidos'], ['.hours-row', 'Linha de horário']
+  ];
+  const LOCKED = 'header, nav, footer, .announce, .festas-bar, .tape-rail, .lightbox, .pick-bar, .skip-link, .wa-float';
+
+  /* ---------- carregar e mostrar ---------- */
+  function newState(path, text, sha, commit) {
+    return { path, base: text, work: text, sha, commit, undo: [], log: [], shared: [], ld: [], files: {}, dims: {} };
+  }
+  function dirty() { return !!cur && (changed().length > 0 || cur.log.length > 0); }
+  let selected = null;     // índice do elemento selecionado na prévia
+  let scrollKeep = null;
+  let pendingTexts = null; // textos em edição que voltam depois de desfazer
+  const previews = {};     // fotos novas desta sessão: caminho -> data URL (para a prévia antes de publicar)
+
   async function loadPage(path, ref) {
     setStatus('Carregando ' + pageLabel(path) + '…');
     const commit = ref || await headSha();
     const f = await getFile(path, commit);
-    cur = { path, text: f.text, sha: f.sha, commit };
+    cur = newState(path, f.text, f.sha, commit);
+    selected = null; scrollKeep = null;
     $('#page').value = path;
     renderPreview();
   }
   function renderPreview() {
-    const doc = new DOMParser().parseFromString(cur.text, 'text/html');
-    doc.querySelectorAll('script, meta[http-equiv], base').forEach((n) => n.remove());
-    const base = doc.createElement('base');
-    base.href = location.origin + '/';
-    doc.head.prepend(base);
+    const doc = new DOMParser().parseFromString(cur.work, 'text/html');
+    const order = domOrder(doc);
+    const toks = tokenize(cur.work);
+    cur.mapOk = order.length === toks.length && order.every((el, k) => el.tagName.toLowerCase() === toks[k].tag);
+    order.forEach((el, k) => el.setAttribute('data-i', String(k)));
+    doc.querySelectorAll('script').forEach((s) => { s.setAttribute('type', 'text/plain'); s.removeAttribute('src'); });
+    doc.querySelectorAll('meta[http-equiv]').forEach((x) => x.removeAttribute('http-equiv'));
+    doc.querySelectorAll('base').forEach((x) => x.setAttribute('href', location.origin + '/'));
+    if (!doc.querySelector('base')) { const b = doc.createElement('base'); b.href = location.origin + '/'; b.setAttribute('data-adm', ''); doc.head.prepend(b); }
+    doc.querySelectorAll('img[src], source[srcset], img[srcset]').forEach((x) => {
+      for (const at of ['src', 'srcset']) {
+        const v = x.getAttribute(at);
+        if (v) x.setAttribute(at, v.replace(/img\/painel\/[\w.-]+\.jpg/g, (p) => previews[p] || p));
+      }
+    });
     if ($('#festas').checked) doc.documentElement.classList.add('festas');
     const st = doc.createElement('style');
+    st.setAttribute('data-adm', '');
     st.textContent = EDITOR_CSS;
     doc.head.append(st);
     const frame = $('#frame');
+    const old = frame.contentWindow && frame.contentWindow.scrollY;
+    if (scrollKeep === null && old) scrollKeep = old;
     frame.onload = () => { if (frame.srcdoc) setupFrame(frame.contentDocument); };
     frame.srcdoc = '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
   }
@@ -437,34 +554,29 @@
     for (const c of el.querySelectorAll('*')) if (!INLINE.has(c.tagName)) return false;
     return true;
   }
+  const idx = (el) => (el && el.getAttribute ? +el.getAttribute('data-i') : -1);
   function setupFrame(doc) {
     editables = [];
-    const counts = new Map();
-    const all = [...doc.querySelectorAll('*')];
-    for (const el of all) {
-      const k = el.tagName + '\u0000' + el.innerHTML;
-      const n = counts.get(k) || 0;
-      el.__ord = n;
-      el.__key = k;
-      counts.set(k, n + 1);
-    }
     for (const el of doc.body.querySelectorAll(SEL)) {
       if (el.closest('[data-ed]') || el.closest(EXCL) || !leafish(el)) continue;
       el.__orig = el.innerHTML;
       el.__origClean = clean(el);
-      el.__total = counts.get(el.__key);
       el.__shared = !!el.closest(SHARED);
+      el.dataset.ed = '1';
       editables.push(el);
     }
-    editables.forEach((el, i) => {
-      el.dataset.ed = String(i);
+    editables.forEach((el) => {
       el.contentEditable = 'true';
       el.spellcheck = true;
       if (el.__shared) { el.classList.add('ed-shared'); el.title = 'Este texto se repete em todas as páginas: a mudança vale para todas.'; }
     });
     doc.querySelectorAll('details').forEach((d) => { d.open = true; });
 
-    doc.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('a, summary, button, label')) e.preventDefault(); }, true);
+    doc.addEventListener('click', (e) => {
+      if (!e.target.closest) return;
+      if (e.target.closest('a, summary, button, label')) e.preventDefault();
+      select(e.target);
+    }, true);
     doc.addEventListener('submit', (e) => e.preventDefault(), true);
     doc.addEventListener('dragstart', (e) => e.preventDefault(), true);
     doc.addEventListener('drop', (e) => e.preventDefault(), true);
@@ -485,44 +597,308 @@
       }
       if (e.key === 'Escape') el.blur();
     });
+    if (pendingTexts) {
+      for (const [i, html] of pendingTexts) { const el = doc.querySelector('[data-i="' + i + '"][data-ed]'); if (el) { el.innerHTML = html; el.classList.toggle('ed-changed', clean(el) !== el.__origClean); } }
+      pendingTexts = null;
+    }
+    if (scrollKeep) { doc.defaultView.scrollTo(0, scrollKeep); scrollKeep = null; }
+    const keep = selected;
+    selected = null;
+    if (keep !== null && keep >= 0) { const el = doc.querySelector('[data-i="' + keep + '"]'); if (el) select(el, true); }
+    else renderInspector();
+    renderPageForm(doc);
     renderEdits();
-    if (afterLoad) { setStatus(afterLoad, 'ok'); afterLoad = null; }
-    else setStatus(pageLabel(cur.path) + ': ' + editables.length + ' textos editáveis. Clique num texto para mudar.', 'ok');
+    if (!cur.mapOk) setStatus('Nesta página só dá para editar textos: o arquivo tem um formato que o painel não reconhece por inteiro. Peça ao Claude para conferir.', 'err');
+    else if (afterLoad) { setStatus(afterLoad, 'ok'); afterLoad = null; }
+    else setStatus(pageLabel(cur.path) + ': clique num texto para escrever, ou numa foto, link ou item para ver as opções ao lado.', 'ok');
   }
   function refresh(el) {
     el.classList.toggle('ed-changed', clean(el) !== el.__origClean);
     renderEdits();
   }
+
+  /* ---------- seleção e opções ---------- */
+  function fdoc() { return $('#frame').contentDocument; }
+  function select(target, quiet) {
+    const doc = fdoc();
+    doc.querySelectorAll('[data-sel]').forEach((x) => x.removeAttribute('data-sel'));
+    selected = null;
+    if (!cur.mapOk || target.closest(LOCKED)) { renderInspector(); return; }
+    const img = target.closest('img');
+    const item = itemOf(target);
+    const link = target.closest('a');
+    const focus = img || link || item;
+    if (!focus) { renderInspector(); return; }
+    focus.setAttribute('data-sel', '');
+    selected = idx(focus);
+    renderInspector(target);
+    if (!quiet) $('#inspector').scrollIntoView({ block: 'nearest' });
+  }
+  function itemOf(el) {
+    for (const [s, name] of ITEMS) { const it = el.closest(s); if (it && !it.closest(LOCKED)) return Object.assign(it, { __kind: name }); }
+    return null;
+  }
+  function h(tag, attrs, ...kids) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) { if (k === 'on') for (const [ev, fn] of Object.entries(v)) e.addEventListener(ev, fn); else if (v !== null && v !== undefined) e.setAttribute(k, v); }
+    for (const k of kids) if (k !== null && k !== undefined) e.append(k);
+    return e;
+  }
+  function renderInspector(target) {
+    const box = $('#inspector');
+    box.textContent = '';
+    if (selected === null || !target) {
+      box.append(h('p', { class: 'hint' }, 'Clique numa foto, num link ou num item de lista (pergunta, tecido, foto do portfólio…) para ver o que dá para fazer.'));
+      return;
+    }
+    const img = target.closest('img');
+    const link = target.closest('a');
+    const item = itemOf(target);
+    if (img) {
+      const alt = h('input', { class: 'inp', type: 'text', value: img.getAttribute('alt') || '' });
+      const file = h('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp', hidden: '' });
+      file.addEventListener('change', () => { if (file.files[0]) replaceImage(img, file.files[0]); });
+      box.append(h('div', { class: 'insp' },
+        h('h3', {}, 'Foto'),
+        h('button', { type: 'button', class: 'primary sm', on: { click: () => file.click() } }, 'Trocar foto…'), file,
+        h('p', { class: 'hint' }, 'A foto nova é cortada no mesmo formato da atual e reduzida no próprio navegador. Use JPG ou PNG.'),
+        h('label', { class: 'lbl' }, 'Descrição da foto (para o Google e para quem usa leitor de tela)'), alt,
+        h('button', { type: 'button', class: 'sm', on: { click: () => doOp('Descrição de foto alterada', (s) => setAttrSrc(s, idx(img), 'alt', alt.value.trim())) } }, 'Salvar descrição')));
+    }
+    if (link && !link.closest(LOCKED)) {
+      const href = link.getAttribute('href') || '';
+      const wa = /^https:\/\/wa\.me\/(\d+)(?:\?text=(.*))?$/.exec(href);
+      if (wa) {
+        let msg = '';
+        try { msg = decodeURIComponent(wa[2] || ''); } catch (e) { msg = wa[2] || ''; }
+        const ta = h('textarea', { class: 'inp', rows: '4' }); ta.value = msg;
+        box.append(h('div', { class: 'insp' },
+          h('h3', {}, 'Botão de WhatsApp'),
+          h('label', { class: 'lbl' }, 'Mensagem que já vem escrita para o cliente'), ta,
+          h('button', { type: 'button', class: 'sm', on: { click: () => {
+            const t = ta.value.trim();
+            if (!t) { setStatus('A mensagem não pode ficar vazia.', 'err'); return; }
+            doOp('Mensagem de WhatsApp alterada', (s) => setAttrSrc(s, idx(link), 'href', `https://wa.me/${wa[1]}?text=${encodeURIComponent(t)}`));
+          } } }, 'Salvar mensagem')));
+      } else {
+        const inp = h('input', { class: 'inp', type: 'text', value: href });
+        box.append(h('div', { class: 'insp' },
+          h('h3', {}, 'Link'),
+          h('label', { class: 'lbl' }, 'Para onde o link leva (ex.: loja.html, https://…, tel:+55…)'), inp,
+          h('button', { type: 'button', class: 'sm', on: { click: () => {
+            const v = inp.value.trim();
+            if (!/^(https?:\/\/[^\s"<>]+|tel:\+?[\d\s()-]+|mailto:[^\s"<>]+|#[\w-]+|[\w-]+\.html(#[\w-]+)?)$/i.test(v)) { setStatus('Endereço inválido. Use algo como loja.html, https://… ou tel:+55…', 'err'); return; }
+            doOp('Link alterado', (s) => setAttrSrc(s, idx(link), 'href', v));
+          } } }, 'Salvar link')));
+      }
+    }
+    if (item) {
+      const i = idx(item);
+      box.append(h('div', { class: 'insp' },
+        h('h3', {}, item.__kind),
+        h('div', { class: 'row' },
+          h('button', { type: 'button', class: 'sm', title: 'Cria uma cópia logo abaixo, para você editar', on: { click: () => doOp('Duplicado: ' + item.__kind, (s) => duplicateSrc(s, i), (toks) => i + countIn(toks, i)) } }, 'Duplicar'),
+          h('button', { type: 'button', class: 'sm', on: { click: () => doOp('Movido para cima: ' + item.__kind, (s) => moveSrc(s, i, -1), (toks, s0) => { const sib = siblings(tokenize(s0), i); return sib[sib.indexOf(i) - 1]; }) } }, '↑ Subir'),
+          h('button', { type: 'button', class: 'sm', on: { click: () => doOp('Movido para baixo: ' + item.__kind, (s) => moveSrc(s, i, 1), (toks, s0) => { const t0 = tokenize(s0); const sib = siblings(t0, i); const nx = sib[sib.indexOf(i) + 1]; return nx === undefined ? i : i + countIn(t0, nx); }) } }, '↓ Descer'),
+          h('button', { type: 'button', class: 'sm danger', on: { click: () => {
+            const left = siblings(tokenize(cur.work), i).filter((k) => tokenize(cur.work)[k].tag === tokenize(cur.work)[i].tag).length;
+            if (left <= 1 && !confirm('Este é o último item da lista. Remover mesmo assim?')) return;
+            if (!confirm('Remover este item? Dá para desfazer antes de publicar.')) return;
+            doOp('Removido: ' + item.__kind, (s) => removeSrc(s, i), () => -1);
+          } } }, 'Remover')),
+        h('p', { class: 'hint' }, 'Para criar um item novo: duplique um parecido e depois troque os textos e a foto.')));
+    }
+    if (!box.children.length) box.append(h('p', { class: 'hint' }, 'Nada a ajustar aqui além do texto.'));
+  }
+
+  /* ---------- título e descrição da página (Google) ---------- */
+  function headInfo(doc) {
+    const q = (s) => doc.querySelector(s);
+    return { title: q('title'), desc: q('meta[name="description"]'), ogt: q('meta[property="og:title"]'), ogd: q('meta[property="og:description"]'), twt: q('meta[name="twitter:title"]'), twd: q('meta[name="twitter:description"]') };
+  }
+  function renderPageForm(doc) {
+    const hi = headInfo(doc);
+    $('#pgTitle').value = hi.title ? hi.title.textContent : '';
+    $('#pgDesc').value = hi.desc ? hi.desc.getAttribute('content') || '' : '';
+    $('#pgBox').hidden = !cur.mapOk || !hi.title;
+  }
+  function savePageInfo() {
+    const t = $('#pgTitle').value.trim(), d = $('#pgDesc').value.trim();
+    if (t.length < 10 || t.length > 90) { setStatus('O título precisa ter de 10 a 90 caracteres.', 'err'); return; }
+    if (d.length < 50 || d.length > 200) { setStatus('A descrição precisa ter de 50 a 200 caracteres.', 'err'); return; }
+    const hi = headInfo(fdoc());
+    const oldT = hi.title.textContent, oldD = hi.desc ? hi.desc.getAttribute('content') : '';
+    if (t === oldT && d === oldD) { setStatus('Nada mudou no título e na descrição.', ''); return; }
+    doOp('Título e descrição da página (Google) alterados', (s) => {
+      const toks = tokenize(s);
+      const ti = idx(hi.title);
+      s = s.slice(0, toks[ti].openEnd) + esc(t) + s.slice(toks[ti].close);
+      for (const [el, v, old] of [[hi.desc, d, oldD], [hi.ogt, t, oldT], [hi.twt, t, oldT], [hi.ogd, d, oldD], [hi.twd, d, oldD]]) {
+        if (el && (el === hi.desc || el.getAttribute('content') === old)) s = setAttrSrc(s, idx(el), 'content', v);
+      }
+      return s;
+    }, () => selected);
+  }
+
+  /* ---------- operações (com desfazer) ---------- */
+  function foldText() {
+    const ch = changed();
+    if (!ch.length) return;
+    const toks = tokenize(cur.work);
+    const reps = [];
+    const caps = [];
+    for (const el of ch) {
+      const t = toks[idx(el)];
+      const html = clean(el);
+      reps.push({ s: t.openEnd, e: t.close, html });
+      const o = plain(el.__orig), nn = plain(html);
+      cur.log.push({ type: 'text', o, n: nn, shared: el.__shared });
+      if (el.__shared) cur.shared.push({ tag: el.tagName.toLowerCase(), orig: el.__orig, html });
+      if (o.length >= 12 && o !== nn) cur.ld.push([o, nn]);
+      const holder = el.classList.contains('cap') && el.closest('[data-cap]');
+      if (holder) caps.push([idx(holder), nn]);
+      el.__orig = el.innerHTML; el.__origClean = clean(el); el.classList.remove('ed-changed');
+    }
+    reps.sort((a, b) => b.s - a.s);
+    let s = cur.work;
+    for (const r of reps) s = s.slice(0, r.s) + r.html + s.slice(r.e);
+    for (const [i, v] of caps) s = setAttrSrc(s, i, 'data-cap', v);
+    cur.work = s;
+  }
+  function doOp(label, fn, nextSel) {
+    if (busy) return;
+    if (!cur.mapOk) { setStatus('Nesta página só dá para editar textos.', 'err'); return; }
+    try {
+      for (const el of changed()) if (!plain(clean(el))) throw fail('Um texto ficou vazio. Escreva algo ou desfaça antes de continuar.');
+      const snap = { work: cur.work, files: { ...cur.files }, dims: { ...cur.dims }, log: cur.log.length, shared: cur.shared.length, ld: cur.ld.length, texts: changed().map((el) => [idx(el), el.innerHTML]) };
+      foldText();
+      const before = cur.work;
+      const out = fn(cur.work);
+      if (out === null || out === undefined) { setStatus('Não dá para mover mais nessa direção.', ''); return; }
+      tokenize(out);
+      snap.afterFold = before;
+      cur.undo.push(snap);
+      cur.work = out;
+      cur.log.push({ type: 'op', label });
+      if (nextSel) selected = nextSel(tokenize(out), before);
+      if (selected === undefined || selected < 0) selected = null;
+      renderPreview();
+    } catch (e) { setStatus(human(e), 'err'); }
+  }
+  function undoLast() {
+    const snap = cur.undo.pop();
+    if (!snap) return;
+    cur.work = snap.work; cur.files = snap.files; cur.dims = snap.dims;
+    cur.log.length = snap.log; cur.shared.length = snap.shared; cur.ld.length = snap.ld;
+    selected = null;
+    pendingTexts = snap.texts;
+    renderPreview();
+  }
+
+  /* ---------- trocar foto ---------- */
+  function natural(url) {
+    if (cur.dims[url]) return Promise.resolve(cur.dims[url]);
+    return new Promise((res, rej) => {
+      const im = new Image();
+      im.onload = () => res({ w: im.naturalWidth, h: im.naturalHeight });
+      im.onerror = () => rej(fail('Não consegui ler o tamanho da foto atual (' + url + ').'));
+      im.src = new URL(url, location.origin + '/').href;
+    });
+  }
+  async function encodeCrop(bmp, W, H) {
+    const s = Math.min(1, bmp.width / W, bmp.height / H);
+    const w = Math.max(1, Math.round(W * s)), hh = Math.max(1, Math.round(H * s));
+    const ratio = W / H;
+    let sw = bmp.width, sh = bmp.width / ratio;
+    if (sh > bmp.height) { sh = bmp.height; sw = sh * ratio; }
+    const sx = (bmp.width - sw) / 2, sy = (bmp.height - sh) / 2;
+    const cv = document.createElement('canvas');
+    cv.width = w; cv.height = hh;
+    const cx = cv.getContext('2d');
+    cx.imageSmoothingQuality = 'high';
+    cx.drawImage(bmp, sx, sy, sw, sh, 0, 0, w, hh);
+    const blob = await new Promise((r) => cv.toBlob(r, 'image/jpeg', 0.84));
+    const bytes = new Uint8Array(await blob.arrayBuffer());
+    return { w, h: hh, b64: b64(bytes), url: cv.toDataURL('image/jpeg', 0.84) };
+  }
+  async function replaceImage(img, file) {
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { setStatus('Use uma foto em JPG, PNG ou WEBP.', 'err'); return; }
+    if (file.size > 25 * 1024 * 1024) { setStatus('Foto muito grande (mais de 25 MB).', 'err'); return; }
+    setStatus('Preparando a foto…');
+    try {
+      const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+      if (bmp.width < 300 || bmp.height < 300) throw fail('Foto pequena demais. Use uma com pelo menos 300 pixels de cada lado.');
+      const id = Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36);
+      const made = new Map();
+      const files = {}, dims = {};
+      const make = async (url) => {
+        const key = url.split('?')[0];
+        if (made.has(key)) return made.get(key);
+        const d = await natural(url);
+        const r = await encodeCrop(bmp, d.w, d.h);
+        const path = `img/painel/${id}-${r.w}x${r.h}.jpg`;
+        files[path] = r.b64; dims[path] = { w: r.w, h: r.h }; previews[path] = r.url;
+        made.set(key, path);
+        return path;
+      };
+      const iImg = idx(img);
+      const src = img.getAttribute('src');
+      const set = img.getAttribute('srcset');
+      const pic = img.parentElement && img.parentElement.tagName === 'PICTURE' ? img.parentElement : null;
+      const holder = img.closest('[data-full]');
+      const attrs = [];
+      const nsrc = await make(src);
+      attrs.push([iImg, 'src', nsrc]);
+      if (img.hasAttribute('width')) { attrs.push([iImg, 'width', String(dims[nsrc].w)]); attrs.push([iImg, 'height', String(dims[nsrc].h)]); }
+      // Monta o srcset novo com a largura real de cada arquivo (sem repetir larguras).
+      const newSet = async (val) => {
+        const parts = [], seen = new Set();
+        for (const part of val.split(',')) {
+          const [u, dsc] = part.trim().split(/\s+/);
+          const np = await make(u);
+          if (dsc && /w$/.test(dsc)) { const w = dims[np].w; if (seen.has(w)) continue; seen.add(w); parts.push(np + ' ' + w + 'w'); }
+          else parts.push(np + (dsc ? ' ' + dsc : ''));
+        }
+        return parts.join(', ');
+      };
+      if (set) attrs.push([iImg, 'srcset', await newSet(set)]);
+      if (pic) for (const so of pic.querySelectorAll('source[srcset]')) attrs.push([idx(so), 'srcset', await newSet(so.getAttribute('srcset'))]);
+      if (holder) attrs.push([idx(holder), 'data-full', nsrc]);
+      bmp.close && bmp.close();
+      doOp('Foto trocada', (s) => {
+        for (const [i, n, v] of attrs) s = setAttrSrc(s, i, n, v);
+        Object.assign(cur.files, files); Object.assign(cur.dims, dims);
+        return s;
+      }, () => iImg);
+    } catch (e) { setStatus(human(e), 'err'); }
+  }
+
+  /* ---------- lista de mudanças ---------- */
   function renderEdits() {
     const list = $('#edits');
     list.textContent = '';
     const ch = changed();
-    $('#pub').disabled = busy || !ch.length;
-    $('#pub').textContent = ch.length ? `Publicar ${ch.length} ${ch.length === 1 ? 'edição' : 'edições'}` : 'Publicar';
-    $('#discard').disabled = busy || !ch.length;
-    if (!ch.length) {
-      const li = document.createElement('li');
-      li.className = 'empty';
-      li.textContent = 'Nenhuma edição ainda.';
-      list.append(li);
-      return;
+    const total = (cur ? cur.log.length : 0) + ch.length;
+    $('#pub').disabled = busy || !total;
+    $('#pub').textContent = total ? `Publicar ${total} ${total === 1 ? 'mudança' : 'mudanças'}` : 'Publicar';
+    $('#discard').disabled = busy || !total;
+    $('#undoBtn').disabled = busy || !(cur && cur.undo.length);
+    if (!total) { list.append(h('li', { class: 'empty' }, 'Nenhuma mudança ainda.')); return; }
+    if (cur) for (const x of cur.log) {
+      if (x.type === 'text') list.append(h('li', {}, h('div', { class: 'before' }, short(x.o)), h('div', { class: 'after' }, short(x.n) || '(vazio)'), x.shared ? h('div', { class: 'shared' }, 'Vale para todas as páginas') : null));
+      else list.append(h('li', { class: 'op' }, x.label));
     }
     for (const el of ch) {
-      const li = document.createElement('li');
-      const b = document.createElement('div'); b.className = 'before'; b.textContent = short(plain(el.__orig));
-      const a = document.createElement('div'); a.className = 'after'; a.textContent = short(plain(clean(el))) || '(vazio)';
-      li.append(b, a);
-      if (el.__shared) { const s = document.createElement('div'); s.className = 'shared'; s.textContent = 'Vale para todas as páginas'; li.append(s); }
-      const row = document.createElement('div'); row.className = 'row';
-      const see = document.createElement('button'); see.type = 'button'; see.textContent = 'Ver';
-      see.onclick = () => { el.scrollIntoView({ block: 'center' }); el.focus(); };
-      const undo = document.createElement('button'); undo.type = 'button'; undo.textContent = 'Desfazer';
-      undo.onclick = () => { el.innerHTML = el.__orig; refresh(el); };
-      row.append(see, undo);
-      li.append(row);
-      list.append(li);
+      list.append(h('li', {},
+        h('div', { class: 'before' }, short(plain(el.__orig))),
+        h('div', { class: 'after' }, short(plain(clean(el))) || '(vazio)'),
+        el.__shared ? h('div', { class: 'shared' }, 'Vale para todas as páginas') : null,
+        h('div', { class: 'row' },
+          h('button', { type: 'button', on: { click: () => { el.scrollIntoView({ block: 'center' }); el.focus(); } } }, 'Ver'),
+          h('button', { type: 'button', on: { click: () => { el.innerHTML = el.__orig; refresh(el); } } }, 'Desfazer'))));
     }
   }
+
   async function loadHistory() {
     const box = $('#histBox');
     box.hidden = !(sess && sess.p === 'admin');
@@ -551,13 +927,41 @@
     } catch (e) { ul.textContent = 'Não consegui ler o histórico.'; }
   }
 
+
   /* ---------- publicar ---------- */
+  function faqItems(src) {
+    const doc = new DOMParser().parseFromString(src, 'text/html');
+    return [...doc.querySelectorAll('.faq-list details')].map((d) => {
+      const s = d.querySelector('summary');
+      const q = s ? s.textContent.replace(/\s+/g, ' ').trim() : '';
+      const a = [...d.querySelectorAll('p')].map((p) => p.textContent).join(' ').replace(/\s+/g, ' ').trim();
+      return { q, a };
+    }).filter((x) => x.q && x.a);
+  }
+  // Se as perguntas frequentes mudaram, refaz a lista que o Google lê (JSON-LD FAQPage).
+  function regenFaq(src, base) {
+    const now = faqItems(src);
+    if (JSON.stringify(now) === JSON.stringify(faqItems(base))) return { src, n: 0 };
+    let n = 0;
+    const out = src.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (all, a, body, c) => {
+      let j;
+      try { j = JSON.parse(body); } catch (e) { return all; }
+      if (!j || j['@type'] !== 'FAQPage') return all;
+      j.mainEntity = now.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } }));
+      n++;
+      return a + (body.match(/^\s*/)[0]) + JSON.stringify(j, null, 2) + (body.match(/\s*$/)[0]) + c;
+    });
+    return { src: out, n };
+  }
   async function publish() {
-    const ch = changed();
-    if (!ch.length || busy) return;
-    for (const el of ch) if (!plain(clean(el))) { setStatus('Um texto ficou vazio. Escreva algo ou clique em Desfazer.', 'err'); return; }
+    if (busy || !cur) return;
+    for (const el of changed()) if (!plain(clean(el))) { setStatus('Um texto ficou vazio. Escreva algo ou clique em Desfazer.', 'err'); return; }
+    foldText();
+    const total = cur.log.length;
+    renderEdits();
+    if (!total) return;
     const label = pageLabel(cur.path);
-    if (!confirm(`Publicar ${ch.length} ${ch.length === 1 ? 'edição' : 'edições'} em "${label}"? O site atualiza em 1 a 2 minutos.`)) return;
+    if (!confirm(`Publicar ${total} ${total === 1 ? 'mudança' : 'mudanças'} em "${label}"? O site atualiza em 1 a 2 minutos.`)) return;
     busy = true; renderEdits();
     setStatus('Publicando…');
     try {
@@ -566,45 +970,25 @@
       const got = await Promise.all(paths.map((p) => getFile(p, head)));
       const files = {};
       paths.forEach((p, i) => { files[p] = got[i].text; });
-      if (got[paths.indexOf(cur.path)].sha !== cur.sha) throw fail('Esta página foi alterada em outro lugar desde que você abriu. Suas edições continuam na tela: anote os textos, clique em Recarregar e aplique de novo.');
+      if (got[paths.indexOf(cur.path)].sha !== cur.sha) throw fail('Esta página foi alterada em outro lugar desde que você abriu. Anote as suas mudanças, clique em Recarregar e aplique de novo.');
 
-      // 1) textos desta página
-      const reps = [];
-      for (const el of ch.filter((x) => !x.__shared)) {
-        const ms = [...files[cur.path].matchAll(elementRx(el))];
-        if (ms.length !== el.__total) throw fail(`Não consegui localizar com segurança o texto "${short(plain(el.__orig), 50)}" no arquivo. Nada foi publicado. Peça esta mudança ao Claude.`);
-        const m = ms[el.__ord];
-        const start = m.index + m[1].length;
-        reps.push({ start, end: start + m[2].length, html: clean(el) });
-      }
-      reps.sort((a, b) => b.start - a.start);
-      for (let i = 1; i < reps.length; i++) if (reps[i].end > reps[i - 1].start) throw fail('Duas edições se sobrepõem. Publique uma de cada vez.');
-      let src = files[cur.path];
-      for (const r of reps) src = src.slice(0, r.start) + r.html + src.slice(r.end);
-      files[cur.path] = src;
+      // 1) esta página, com todas as mudanças
+      const faq = regenFaq(cur.work, cur.base);
+      files[cur.path] = faq.src;
 
       // 2) textos que se repetem em todas as páginas
-      for (const el of ch.filter((x) => x.__shared)) {
-        const html = clean(el);
-        let found = 0;
-        for (const p of paths) {
-          files[p] = files[p].replace(elementRx(el), (m, a, inner, c) => { found++; return a + html + c; });
-        }
-        if (!files[cur.path].includes(html)) throw fail(`Não consegui localizar com segurança o texto "${short(plain(el.__orig), 50)}". Nada foi publicado. Peça esta mudança ao Claude.`);
-        if (!found) throw fail('Texto repetido não encontrado.');
+      for (const x of cur.shared) {
+        const re = new RegExp('(<' + x.tag + '\\b[^>]*>)(' + innerRx(x.orig) + ')(</' + x.tag + '>)', 'g');
+        for (const p of paths) if (p !== cur.path) files[p] = files[p].replace(re, (m, a, inner, c) => a + x.html + c);
       }
+      // 3) dados para o Google com o mesmo texto (ex.: slogan)
+      let synced = faq.n;
+      for (const [o, n] of cur.ld) for (const p of paths) { const r = syncJsonLd(files[p], o, n); files[p] = r.src; synced += r.n; }
 
-      // 3) dados para o Google (perguntas frequentes e outros textos longos iguais)
-      let synced = 0;
-      for (const el of ch) {
-        const o = plain(el.__orig), n = plain(clean(el));
-        if (o.length < 12 || o === n) continue;
-        for (const p of paths) { const r = syncJsonLd(files[p], o, n); files[p] = r.src; synced += r.n; }
-      }
-
-      // 4) conferência: cada texto novo aparece na página
-      const txt = plain(new DOMParser().parseFromString(files[cur.path], 'text/html').body.innerHTML);
-      for (const el of ch) if (!txt.includes(plain(clean(el)))) throw fail('A conferência final falhou. Nada foi publicado. Peça esta mudança ao Claude.');
+      // 4) conferência
+      tokenize(files[cur.path]);
+      for (const p of paths) for (const blk of files[p].matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(blk[1]);
+      const used = Object.keys(cur.files).filter((p) => files[cur.path].includes(p));
 
       // 5) versão do site (+1 nas 7 páginas) e histórico
       let max = 0;
@@ -612,16 +996,26 @@
       const nv = '0.0.' + (max + 1), date = brDate();
       for (const p of paths) files[p] = files[p].replace(VRE, `Versão ${nv} (${date})`);
       const vers = (await getFile('notas/versoes.md', head)).text;
-      let entry = `## ${nv} — ${date}\n- **${label} (painel admin):** ${ch.length} ${ch.length === 1 ? 'texto editado' : 'textos editados'} ${editorLabel()} no navegador:\n`;
-      for (const el of ch) { const [o, n] = diffPair(plain(el.__orig), plain(clean(el))); entry += `  - "${o}" → "${n}"${el.__shared ? ' (todas as páginas)' : ''}\n`; }
+      let entry = `## ${nv} — ${date}\n- **${label} (painel admin):** ${total} ${total === 1 ? 'mudança feita' : 'mudanças feitas'} ${editorLabel()} no navegador:\n`;
+      for (const x of cur.log) {
+        if (x.type === 'text') { const [o, n] = diffPair(x.o, x.n); entry += `  - "${o}" → "${n}"${x.shared ? ' (todas as páginas)' : ''}\n`; }
+        else entry += `  - ${x.label}\n`;
+      }
+      if (used.length) entry += `- ${used.length} ${used.length === 1 ? 'arquivo de foto novo' : 'arquivos de foto novos'} em img/painel/.\n`;
       if (synced) entry += '- Os dados para o Google (JSON-LD) foram atualizados junto.\n';
       const at = vers.indexOf('\n## 0.0.');
       files['notas/versoes.md'] = at < 0 ? vers + '\n' + entry : vers.slice(0, at + 1) + entry + '\n' + vers.slice(at + 1);
 
-      // 6) um único commit com tudo
+      // 6) um único commit com tudo (fotos incluídas)
+      const treeItems = Object.entries(files).map(([path, content]) => ({ path, mode: '100644', type: 'blob', content }));
+      for (const p of used) {
+        setStatus('Enviando fotos…');
+        const blob = await gh(`${R}/git/blobs`, { method: 'POST', body: JSON.stringify({ content: cur.files[p], encoding: 'base64' }) });
+        treeItems.push({ path: p, mode: '100644', type: 'blob', sha: blob.sha });
+      }
       const base = await gh(`${R}/git/commits/${head}`);
-      const tree = await gh(`${R}/git/trees`, { method: 'POST', body: JSON.stringify({ base_tree: base.tree.sha, tree: Object.entries(files).map(([path, content]) => ({ path, mode: '100644', type: 'blob', content })) }) });
-      const commit = await gh(`${R}/git/commits`, { method: 'POST', body: JSON.stringify({ message: `Painel admin: ${ch.length} ${ch.length === 1 ? 'texto editado' : 'textos editados'} em ${label} (versão ${nv})${editorName() ? ' — por ' + editorName() : ''}`, tree: tree.sha, parents: [head] }) });
+      const tree = await gh(`${R}/git/trees`, { method: 'POST', body: JSON.stringify({ base_tree: base.tree.sha, tree: treeItems }) });
+      const commit = await gh(`${R}/git/commits`, { method: 'POST', body: JSON.stringify({ message: `Painel admin: ${total} ${total === 1 ? 'mudança' : 'mudanças'} em ${label} (versão ${nv})${editorName() ? ' — por ' + editorName() : ''}`, tree: tree.sha, parents: [head] }) });
       await gh(`${R}/git/refs/heads/${BRANCH}`, { method: 'PATCH', body: JSON.stringify({ sha: commit.sha, force: false }) });
 
       busy = false;
@@ -744,7 +1138,7 @@
   });
   sel.addEventListener('change', async () => {
     const want = sel.value;
-    if (changed().length && !confirm('Há edições não publicadas nesta página. Trocar de página e descartar?')) { sel.value = cur.path; return; }
+    if (dirty() && !confirm('Há mudanças não publicadas nesta página. Trocar de página e descartar?')) { sel.value = cur.path; return; }
     try { await loadPage(want); } catch (e) { setStatus(human(e), 'err'); }
   });
   $('#festas').addEventListener('change', () => {
@@ -757,16 +1151,19 @@
   }));
   $('#pub').addEventListener('click', publish);
   $('#discard').addEventListener('click', () => {
-    if (!confirm('Descartar todas as edições desta página?')) return;
-    for (const el of changed()) { el.innerHTML = el.__orig; el.classList.remove('ed-changed'); }
-    renderEdits();
+    if (!confirm('Descartar todas as mudanças desta página?')) return;
+    cur = newState(cur.path, cur.base, cur.sha, cur.commit);
+    selected = null;
+    renderPreview();
   });
+  $('#undoBtn').addEventListener('click', undoLast);
+  $('#pgSave').addEventListener('click', savePageInfo);
   $('#reload').addEventListener('click', async () => {
-    if (changed().length && !confirm('Recarregar descarta as edições não publicadas. Continuar?')) return;
+    if (dirty() && !confirm('Recarregar descarta as mudanças não publicadas. Continuar?')) return;
     try { await loadPage(cur ? cur.path : 'index.html'); loadHistory(); } catch (e) { setStatus(human(e), 'err'); }
   });
   $('#logout').addEventListener('click', logout);
-  window.addEventListener('beforeunload', (e) => { if (changed().length) { e.preventDefault(); e.returnValue = ''; } });
+  window.addEventListener('beforeunload', (e) => { if (dirty()) { e.preventDefault(); e.returnValue = ''; } });
 
   boot();
 })();

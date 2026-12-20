@@ -67,6 +67,18 @@
   .pw{ display:flex; gap:6px; } .pw .inp{ flex:1; }
   .hint{ font-size:13px; color:var(--soft); margin:0 0 8px; }
   @media (max-width:600px){ .grid{ grid-template-columns:1fr; } }
+  #inspector .insp{ border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin-bottom:10px; }
+  #inspector h3{ font-size:14px; margin:0 0 8px; }
+  #inspector .hint, .pgform .hint{ font-size:12px; color:var(--soft); margin:6px 0; }
+  .lbl{ display:block; font-size:12px; font-weight:600; margin:8px 0 4px; }
+  button.sm{ padding:5px 10px; font-size:13px; margin-top:8px; }
+  button.primary.sm{ margin-top:0; }
+  button.sm.danger{ background:#fff; color:#8a1f1f; border-color:#e2b4b4; }
+  #inspector .row{ display:flex; flex-wrap:wrap; gap:6px; }
+  #edits li.op{ color:#1d5b33; }
+  .pgform{ margin-top:16px; border-top:1px solid var(--line); padding-top:10px; }
+  .pgform summary{ cursor:pointer; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:#6B6E75; font-weight:600; }
+  textarea.inp{ resize:vertical; font:inherit; }
   .safe{ margin-top:22px; padding:12px 14px; background:var(--paper); border-radius:6px; font-size:13px; color:var(--soft); }
 
   /* painel */
@@ -174,6 +186,7 @@
     </span>
     <span class="sp"></span>
     <button type="button" id="reload" class="ghost">Recarregar</button>
+    <button type="button" id="undoBtn" class="ghost" disabled>Desfazer</button>
     <button type="button" id="discard" class="ghost" disabled>Descartar</button>
     <button type="button" id="pub" disabled>Publicar</button>
     <span id="who"></span>
@@ -184,15 +197,28 @@
     <div id="stage"><iframe id="frame" title="Prévia editável da página"></iframe></div>
     <aside>
       <div id="status" class="status" role="status" aria-live="polite">Carregando…</div>
-      <h2>Como editar</h2>
-      <ol class="how">
-        <li>Passe o mouse: os textos editáveis ganham contorno <span class="key" style="background:var(--blue)"></span>azul.</li>
-        <li>Clique e escreva. O que mudou fica <span class="key" style="background:var(--amber)"></span>amarelo.</li>
-        <li>Contorno <span class="key" style="background:var(--purple)"></span>roxo: texto que se repete em todas as páginas (faixa do topo e rodapé). A mudança vale para todas.</li>
-        <li>Clique em <b>Publicar</b>. A versão do rodapé sobe sozinha e o site atualiza em 1 a 2 minutos.</li>
-      </ol>
-      <h2>Edições desta página</h2>
+      <h2>Selecionado</h2>
+      <div id="inspector"></div>
+      <h2>Mudanças desta página</h2>
       <ul id="edits"></ul>
+      <details class="pgform" id="pgBox" hidden>
+        <summary>Título e descrição no Google</summary>
+        <label class="lbl" for="pgTitle">Título da página (aparece na aba e no Google)</label>
+        <input id="pgTitle" class="inp" type="text" maxlength="90">
+        <label class="lbl" for="pgDesc">Descrição (texto que aparece embaixo do título no Google)</label>
+        <textarea id="pgDesc" class="inp" rows="3" maxlength="200"></textarea>
+        <button type="button" id="pgSave" class="sm">Salvar título e descrição</button>
+      </details>
+      <details class="pgform">
+        <summary>Como editar</summary>
+        <ol class="how">
+          <li><b>Textos:</b> clique e escreva. Contorno <span class="key" style="background:var(--blue)"></span>azul = editável; <span class="key" style="background:var(--amber)"></span>amarelo = mudou; <span class="key" style="background:var(--purple)"></span>roxo = vale para todas as páginas.</li>
+          <li><b>Fotos:</b> clique na foto e use "Trocar foto…". Também dá para mudar a descrição.</li>
+          <li><b>Links e WhatsApp:</b> clique no botão e mude o destino ou a mensagem pronta.</li>
+          <li><b>Listas</b> (perguntas, tecidos, fotos do portfólio, vitrine, ocasiões…): clique no item para duplicar, subir, descer ou remover. Para criar um novo, duplique um parecido e edite.</li>
+          <li><b>Desfazer</b> volta a última ação. Nada vai para o site antes de <b>Publicar</b>.</li>
+        </ol>
+      </details>
       <div id="histBox" hidden>
         <h2>Últimas publicações</h2>
         <ul id="hist"></ul>
@@ -235,6 +261,6 @@
   </form>
 </dialog>
 
-<script src="vtsadm10.js?v=6"></script>
+<script src="vtsadm10.js?v=7"></script>
 </body>
 </html>

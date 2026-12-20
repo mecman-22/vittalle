@@ -48,7 +48,16 @@ Como ela é, e deve continuar:
   - Os administradores usam o botão "Usuários" para adicionar e remover pessoas, trocar a própria senha, renovar a chave do GitHub quando ela vencer e "Renovar a segurança". Esta última troca a chave-mestra e a chave do GitHub e deixa só o administrador, para depois de remover alguém de quem se desconfia.
   - Nunca colocar chave ou senha em texto puro em nenhum arquivo.
   - O quadro "Últimas publicações" e o botão "Usuários" aparecem só para administradores (desde a 0.0.1039).
-- **O que edita:** só textos (títulos, parágrafos, botões, perguntas). Fotos, links, cores e estrutura continuam sendo feitos pelo Claude.
+- **O que edita (desde a 0.0.1042):**
+  - textos;
+  - fotos, que vão para img/painel/<id>-<largura>x<altura>.jpg, cortadas no formato da foto atual;
+  - descrição das fotos (alt);
+  - links e mensagens de WhatsApp;
+  - itens de lista, com duplicar, mover e remover nos seletores de ITEMS em vtsadm10.js;
+  - título e descrição da página.
+  Cores, menu, cabeçalho, rodapé (fora textos) e estrutura das seções continuam sendo feitos pelo Claude.
+- **Fotos trocadas pelo painel:** podem substituir fotos escolhidas pelo Mec, como a vitrine e o banner. A troca feita pelo painel vale como nova decisão do Mec. Os arquivos antigos ficam no repositório.
+- **Formato do HTML:** o painel mapeia o arquivo pela ordem das tags e exige que essa ordem bata com a da página montada pelo navegador. Ao editar HTML à mão, manter tags bem fechadas, com html, head e body explícitos e sem tbody implícito. Se o mapa falhar, o painel avisa e só deixa editar textos.
 - **Ao publicar,** o painel faz um único commit na `main` com:
   - os textos novos;
   - a versão +1 no rodapé das 7 páginas;

@@ -7,6 +7,16 @@ Como registrar: a entrada mais nova fica no topo, com versão, data (horário de
 
 ---
 
+## 0.0.1042 — 20/12/2026
+- **Painel de edição com muito mais recursos para os editores (pedido do Mec).** Além dos textos, agora dá para:
+  - **trocar fotos:** clique na foto, depois em "Trocar foto…". A foto nova é cortada no formato da atual, reduzida e limpa de dados (como localização) no próprio navegador, e vai para img/painel/. Dá para mudar a descrição da foto;
+  - **editar links e botões de WhatsApp:** muda o destino do link ou a mensagem que já vem escrita para o cliente;
+  - **mexer nas listas:** duplicar, subir, descer e remover itens (perguntas frequentes, tecidos, linhas de tecido, fotos do portfólio, vitrine, atalhos, etapas, ocasiões, serviços, linhas de horário). Para criar um item novo, duplica-se um parecido e edita-se;
+  - **título e descrição da página no Google**, com os dados de compartilhamento junto;
+  - **Desfazer** a última ação e **Descartar** tudo antes de publicar.
+- **Ao publicar:** se as perguntas frequentes mudaram, a lista que o Google lê (JSON-LD) é refeita sozinha. Fotos, textos e versão vão num único commit.
+- **Por dentro:** o painel agora localiza cada elemento pela posição exata no arquivo e troca só aquele trecho. Menu, cabeçalho, rodapé e faixas do topo continuam travados para fotos, links e listas. (pedido do Mec · `COMMIT`)
+
 ## 0.0.1041 — 20/12/2026
 - **Painel de edição, quadro "Últimas publicações"** (só administradores): cada item agora mostra quem fez a mudança. Aparece o nome cadastrado no painel, "Claude (assistente)" para as mudanças do Claude, ou o nome da conta do GitHub nas mudanças antigas. O quadro passou a mostrar as 10 últimas.
 - As ações de usuários (adicionar, remover, trocar senha, renovar chave) também passaram a registrar quem fez. (pedido do Mec · `14ba439`)
