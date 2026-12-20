@@ -14,6 +14,15 @@
       "iter": 600000,
       "iv": "9kjB3UzaDK6hlbOv",
       "ct": "1EoDyk+FasgCeKInPe1jSzftSo8zhVhqMd4HUwUJZ7A2SimVAVP2VOlVTctaUa+a"
+    },
+    {
+      "usuario": "janiely",
+      "nome": "Janiely",
+      "papel": "editor",
+      "sal": "o3MvbNd5ZuTKrgKQdzLeFw==",
+      "iter": 600000,
+      "iv": "c4UUTNvNvVciNiQU",
+      "ct": "HsjXXjm3JCrocUJbWGiAn/+M0bZvTqY0sM/3HHUnWX60LINgTQy8pHoYMgVQZsim"
     }
   ]
 }
