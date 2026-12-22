@@ -89,6 +89,26 @@
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+
+  /* menu do celular */
+  const mb = document.getElementById('menuBtn');
+  if (mb) {
+    const set = (on) => { top.classList.toggle('open', on); mb.setAttribute('aria-expanded', String(on)); mb.textContent = on ? 'Fechar' : 'Menu'; };
+    mb.addEventListener('click', () => set(!top.classList.contains('open')));
+    document.getElementById('menu').addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && top.classList.contains('open')) { set(false); mb.focus(); } });
+  }
+
+  /* perguntas: um link direto (ex.: processo.html#tamanhos) abre a resposta */
+  const openHash = () => {
+    let id = '';
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
+    const el = id && document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView({ block: 'start' }); }
+  };
+  addEventListener('hashchange', openHash);
+  openHash();
+
   const reveal = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); } }), { threshold: 0.12 });
   document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 80 + 'ms'; reveal.observe(el); });
 

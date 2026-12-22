@@ -12,6 +12,9 @@ Esta pasta fica em notas/, que o _config.yml exclui do site publicado. Nada daqu
 - index.html, nova.css e nova.js: a página inicial nova.
 - portfolio.html e portfolio.js: o portfólio novo, com as 12 fotos reais do portfólio atual. Tem filtros (Todos, Ternos, Blazers, Esporte Fino, Acessórios, Calçados) e foto ampliada com categoria, cor, tecido e acabamento (só aparece o que estiver preenchido), anterior e próxima e o botão "Consultar disponibilidade". Para preencher tecido e acabamento, editar a lista items em portfolio.js.
 - ocasioes.html: página de ocasiões especiais, com Casamentos, Formaturas e Executivo, guia de trajes do convite, grupos e "Quanto antes, melhor". Os cartões de ocasião da página inicial levam para cá (ocasioes.html#casamento, #formatura, #executivo). Os textos vêm do que já está confirmado nas perguntas frequentes do site. As fotos são de referência.
+- servicos.html, processo.html, tecidos.html (Catálogo: o endereço continua o mesmo) e loja.html: as outras páginas do site no visual novo, com os textos do site atual. O Processo tem as 20 perguntas agrupadas, com link direto (ex.: processo.html#tamanhos) e o FAQPage. O Catálogo tem as 23 fotos de tecido, o botão "Separar" e a foto ampliada (catalogo.js é cópia do app.js do site, com o aviso de origem). A Loja tem mapa, rota, Waze e "Avaliar no Google".
+- Menu igual nas 7 páginas (Início, Serviços, Ocasiões, Catálogo, Portfólio, Processo, A loja), com botão "Menu" no celular. O rodapé também é igual em todas, com endereço, telefone, redes e links.
+- Fotos do catálogo na prévia: cópia de img/costume-*.jpg e img/catalogo-400 e 550 do site. No site, esses caminhos já existem.
 - WhatsApp (nova.js, desde 22/12/2026):
   - o botão flutuante abre o painel "Fale com um alfaiate", com 7 assuntos, nome e data do evento opcionais e a mensagem pronta e editável;
   - o painel mostra se a loja está aberta agora, pelo horário de Brasília, com seg. a sáb. das 10h às 22h e domingo das 13h às 21h. Feriados não são detectados, por isso o painel mostra a linha de horários;
@@ -26,7 +29,7 @@ Esta pasta fica em notas/, que o _config.yml exclui do site publicado. Nada daqu
 - Avaliações: entram só as verdadeiras, enviadas pelo Mec.
 - Conflitos com notas/decisoes.md, que precisam de decisão do Mec:
   - banner com o logo, que na prévia foi trocado pela foto de abertura.
-- Integrar com o resto do site (menu para as páginas reais, edição de festas, painel de edição, CSP, versão no rodapé).
+- Integrar com o que o site atual tem e a prévia ainda não: edição de festas, painel de edição (o mapa de itens e as regras de vtsadm10.js precisam acompanhar as classes novas), meta CSP, versão no rodapé e página 404.
 
 ## Decisões do Mec para a nova versão
 - 20/12/2026: o título principal (h1) da página inicial nova é a frase da proposta, "Elegância não se compra pronta. Ela é feita para você." O slogan "A elegância na hora de vestir. Está na Vittalle" continua como citação em "Nossa excelência". Quando a nova versão for publicada, atualizar notas/decisoes.md (que hoje diz que o slogan é o h1) e o JSON-LD.
