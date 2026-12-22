@@ -23,6 +23,8 @@ h2{ font-size:clamp(32px, 4.4vw, 52px); }
 .small, .note{ font-size:13px; opacity:.75; }
 .note{ margin-top:22px; }
 
+.sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
 /* botões */
 .btn{ display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 26px; border-radius:2px; font:500 15px/1 var(--sans); letter-spacing:.02em; text-decoration:none; cursor:pointer; transition:background .25s, color .25s, border-color .25s, transform .25s; }
 .btn:hover{ transform:translateY(-1px); }
@@ -155,6 +157,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible{ outline:2px solid 
 .visit .small{ margin-top:18px; }
 .wide{ aspect-ratio:4/3; overflow:hidden; }
 
+/* endereço no rodapé e texto local */
+.nap{ font-style:normal; font-size:14px; opacity:.75; line-height:1.7; }
+.nap a{ color:var(--gold-2); }
+.local{ font-size:14px; opacity:.7; max-width:52ch; margin-top:14px; }
 footer{ background:#000; padding:48px 0; border-top:1px solid var(--line); }
 .foot{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px 30px; }
 .foot p{ margin:0; opacity:.7; font-size:14px; }
