@@ -9,7 +9,7 @@
   const OWNER = 'mecman-22', REPO = 'vittalle', BRANCH = 'main', API = 'https://api.github.com';
   const R = `/repos/${OWNER}/${REPO}`;
   const PAGES = [
-    ['index.html', 'Início'], ['servicos.html', 'Serviços'], ['processo.html', 'Processo'],
+    ['index.html', 'Início'], ['servicos.html', 'Serviços'], ['ocasioes.html', 'Ocasiões'], ['processo.html', 'Processo'],
     ['tecidos.html', 'Catálogo'], ['portfolio.html', 'Portfólio'], ['loja.html', 'Loja'],
     ['404.html', 'Página de erro (404)']
   ];
@@ -18,7 +18,7 @@
   const CONTAS = 'vtsadm10-contas.json';          // contas de acesso (chaves cifradas)
   const ITER = 600000;                            // custo do PBKDF2: deixa cada tentativa de senha lenta
   const SEL = 'h1,h2,h3,h4,p,li,summary,figcaption,a,span,div,strong,em,b,dt,dd,td,th,button,label,small';
-  const EXCL = 'header, nav, .foot-nav, .site-version, .tape-rail, .skip-link, .wa-float, .lightbox, .pick-bar, .sr-only, svg, [aria-hidden="true"], script, style, noscript';
+  const EXCL = 'header, nav, .foot-nav, .site-version, .menu-btn, .wa-panel, .lb, .tape-rail, .skip-link, .wa-float, .lightbox, .pick-bar, .sr-only, svg, [aria-hidden="true"], script, style, noscript';
   const SHARED = '.announce, .festas-bar, footer';
   const INLINE = new Set(['BR', 'EM', 'STRONG', 'B', 'I', 'SPAN', 'SMALL']);
   const NO_BREAK = new Set(['A', 'SUMMARY', 'BUTTON', 'SPAN', 'LABEL', 'STRONG', 'EM', 'B', 'SMALL', 'TD', 'TH', 'DT']);
@@ -497,11 +497,12 @@
 
   /* ---------- itens que podem ser duplicados, movidos ou removidos ---------- */
   const ITEMS = [
-    ['.faq-list > details', 'Pergunta frequente'], ['.showcase-item', 'Peça da vitrine'], ['.explore-card', 'Atalho'],
-    ['.process-item', 'Etapa do processo'], ['.occ', 'Ocasião'], ['.service-card', 'Serviço'], ['.gallery-item', 'Foto do portfólio'],
-    ['.malha-item', 'Tecido do catálogo'], ['.malha-sub', 'Linha de tecidos'], ['.hours-row', 'Linha de horário']
+    ['.faq details', 'Pergunta frequente'], ['.cat', 'Categoria'], ['.oc', 'Ocasião'], ['#grid .item', 'Peça da vitrine'],
+    ['.pf-item', 'Peça do portfólio'], ['.perks li', 'Diferencial'], ['.steps li', 'Etapa do processo'], ['.svc', 'Serviço'],
+    ['.moment', 'Momento'], ['.who li', 'Item da lista'], ['.dress article', 'Tipo de traje'], ['.malha-item', 'Tecido do catálogo'],
+    ['.malha-sub', 'Linha de tecidos'], ['.hours div', 'Linha de horário'], ['.store-pics figure', 'Foto da loja']
   ];
-  const LOCKED = 'header, nav, footer, .announce, .festas-bar, .tape-rail, .lightbox, .pick-bar, .skip-link, .wa-float';
+  const LOCKED = 'header, nav, footer, .announce, .festas-bar, .tape-rail, .lightbox, .lb, .pick-bar, .skip-link, .wa-float, .wa-panel, .menu-btn';
 
   /* ---------- carregar e mostrar ---------- */
   function newState(path, text, sha, commit) {

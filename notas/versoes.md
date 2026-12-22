@@ -7,6 +7,17 @@ Como registrar: a entrada mais nova fica no topo, com versão, data (horário de
 
 ---
 
+## 0.0.1043 — 22/12/2026
+- **Nova versão do site no ar (pedido do Mec: "Publicar agora"):**
+  - visual em preto, dourado champagne e marfim, com abertura em tela cheia e o título "Elegância não se compra pronta. Ela é feita para você.";
+  - página inicial nova: coleção, nossa excelência, ocasiões, inspirações com filtros, processo, dúvidas e a loja;
+  - páginas novas ou refeitas: Serviços, Ocasiões especiais (nova), Catálogo (com o "Separar"), Portfólio (com filtros e detalhes de cada peça), Processo (20 perguntas com link direto) e Loja (mapa, rota, Waze e avaliar no Google), além da 404;
+  - WhatsApp com o painel "Fale com um alfaiate", status da loja e aviso de origem nas mensagens;
+  - menu do celular e rodapé com endereço, telefone e redes, iguais em todas as páginas;
+  - SEO local: títulos e descrições com Nova Iguaçu, dados da loja para o Google (ClothingStore, FAQPage e BreadcrumbList) e Ocasiões no mapa do site;
+  - painel de edição adaptado às páginas novas.
+- Publicado pelo build.py de notas/nova-versao. Para voltar atrás: `git revert` deste commit. (pedido do Mec · `COMMIT`)
+
 ## 0.0.1042 — 20/12/2026
 - **Painel de edição com muito mais recursos para os editores (pedido do Mec).** Além dos textos, agora dá para:
   - **trocar fotos:** clique na foto, depois em "Trocar foto…". A foto nova é cortada no formato da atual, reduzida e limpa de dados (como localização) no próprio navegador, e vai para img/painel/. Dá para mudar a descrição da foto;

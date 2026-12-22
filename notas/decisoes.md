@@ -2,7 +2,23 @@
 
 Antes de mudar o site, leia este arquivo. Só mude o que está aqui se o Mec pedir de novo, com as próprias palavras.
 
-## Versão oficial: 0.0.1026 (11/12/2026)
+## Versão oficial atual: 0.0.1043 (22/12/2026), a nova versão
+
+O Mec aprovou e mandou publicar a nova versão ("Publicar agora"). Ela **substitui** a versão 0.0.1026, descrita mais abaixo só como histórico. Os arquivos de trabalho e as notas dela estão em `notas/nova-versao/` (LEIAME.md, SEO.md, PUBLICAR.md e build.py).
+
+- **Visual:** preto (#0d0d0e), dourado champagne (#c9a96b) e marfim (#f4efe6). Títulos em Fraunces e textos em Inter, servidas pelo próprio site. Isso substitui o grafite e prata e a recusa do dourado de 07/11.
+- **Título principal (h1) da página inicial:** "Elegância não se compra pronta. Ela é feita para você." O slogan "A elegância na hora de vestir. Está na Vittalle" continua como citação em "Nossa excelência" e no JSON-LD.
+- **Abertura:** foto em tela cheia (img/nova/hero-*). O banner antigo com o logo saiu da página inicial. O arquivo img/banner.jpg continua no repositório e na imagem de compartilhamento.
+- **Páginas (7, mais a 404):** index, servicos, ocasioes (nova), tecidos (Catálogo, o endereço não muda), portfolio, processo e loja. O menu e o rodapé são iguais em todas, com o botão "Menu" no celular.
+- **Arquivos:** nova.css, nova.js, portfolio.js e catalogo.js (cópia do app.js com o aviso de origem). Fotos novas em img/nova/. style.css e app.js antigos ficam no repositório, sem uso, para dar para voltar atrás.
+- **Fotos geradas por IA:** o Mec confirmou em 22/12 que as fotos de abertura, categorias, excelência, ocasiões e inspirações foram geradas por IA e podem ser usadas. Como não são peças reais, a seção da inicial se chama "Inspirações" e o botão diz "Quero uma assim". O Portfólio usa só fotos reais da loja.
+- **WhatsApp:** o botão flutuante abre o painel "Fale com um alfaiate", com assuntos, status de loja aberta ou fechada e mensagem pronta. Toda mensagem termina com "(Enviada pelo site, página X)", e isso fica, por decisão do Mec.
+- **Portfólio:** as peças ficam no HTML, com Cor, Tecido e Acabamento. "—" quer dizer que ainda não foi informado e não aparece na foto ampliada. O Mec preenche pelo painel.
+- **Avaliações:** a seção "Quem veste Vittalle" só volta com avaliações reais enviadas pelo Mec.
+- **Para mudar o site:** editar os arquivos da raiz direto. notas/nova-versao/ guarda a origem e o build.py, mas a raiz é a versão que vale. Se o Mec publicou pelo painel, a raiz já tem as mudanças dele.
+- **Para voltar à versão anterior:** `git revert` do commit da publicação de 22/12/2026.
+
+## Versão anterior (histórico): 0.0.1026 (11/12/2026)
 
 O Mec aprovou a versão 0.0.1026 como a versão oficial do site ("excelente, essa versão ficou boa como a oficial"). Commit `4aa77b9`. Para voltar a ela: `git checkout 4aa77b9 -- .`.
 

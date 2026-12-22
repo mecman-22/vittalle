@@ -17,13 +17,13 @@ Arquivos que andam junto com este:
 - `notas/pesquisa.md`: as pesquisas nos sites de referência.
 - `notas/fontes.md`: a lista de sites de referência do Mec.
 
-**Última atualização:** 16/12/2026
+**Última atualização:** 22/12/2026
 
 ---
 
 ## Situação atual
 
-- **Site:** https://vittallespeciale.com.br, na versão **0.0.1033** (13/12/2026).
+- **Site:** https://vittallespeciale.com.br, na versão **0.0.1043** (22/12/2026): a nova versão em preto, dourado e marfim. Ver notas/decisoes.md.
 - **Repositório:** `mecman-22/vittalle`, publicado pelo GitHub Pages a partir da branch `main`. O GitHub é a cópia oficial; nada depende do PC do Mec.
 - **Sessão em uso:** "Vittalle+" na nuvem, https://claude.ai/code/session_015Y43w5e6mdQXUFRfC9L1yZ
 - **Backup do banner original** (alta resolução): Google Drive, pasta "Vittalle Speciale - arquivos do site (backup)".
@@ -112,3 +112,8 @@ Versões 0.0.1021 a 0.0.1033.
   - pedido sobre NFT cancelado pelo Mec ("chat errado"); nada foi criado;
   - a memória da conta do Claude está desligada para o Claude Code, por isso as decisões e este backup ficam em `notas/`;
   - em 16/12 o Mec apagou a sessão 1, e este arquivo passou a ser o backup das sessões.
+- **De 16/12 a 22/12/2026, ainda na sessão 2:**
+  - painel de edição com usuário e senha, editores, histórico com o nome de quem editou e troca de fotos, links e listas (0.0.1034 a 0.0.1042);
+  - fontes servidas pelo próprio site (0.0.1037);
+  - domínio vtspeciale.com.br comprado pelo Mec; o redirecionamento espera o repositório vtspeciale-redirect;
+  - nova versão do site, feita em notas/nova-versao a partir da proposta do Mec e publicada na 0.0.1043.

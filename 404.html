@@ -3,58 +3,74 @@
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-gR/SbaPJ8T0JjqePgyICWtWwiBLrFQukkoeakcceFd4='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
-<script>document.documentElement.classList.add("js");var d=new Date(),m=d.getMonth(),n=d.getDate();if(m===11||(m===0&&n<=6))document.documentElement.classList.add("festas");</script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>document.documentElement.classList.add("js");var d=new Date(),m=d.getMonth(),n=d.getDate();if(m===11||(m===0&&n<=6))document.documentElement.classList.add("festas");</script>
 <base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Página não encontrada — Vittalle Speciale</title>
 <meta name="description" content="Esta página não foi encontrada. Volte ao início da Vittalle Speciale ou chame no WhatsApp.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#151516">
-<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=34">
+<meta name="geo.region" content="BR-RJ">
+<meta name="geo.placename" content="Nova Iguaçu">
+<meta name="theme-color" content="#0d0d0e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230d0d0e'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='40' font-weight='700' text-anchor='middle' fill='%23c9a96b'%3EV%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="nova.css">
 </head>
-<body>
-<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-<div class="wrap">
-  <div class="festas-bar festas-only" role="note">
-    <span class="fb-star" aria-hidden="true">✦</span><strong>Especial de fim de ano</strong><span class="fb-sep" aria-hidden="true">·</span><span class="fb-msg">Um feliz Natal e um próspero Ano Novo!</span><a href="index.html#festas">Ideias para as festas →</a>
-  </div>
-  <header class="top">
-    <a class="logo" href="index.html" style="text-decoration:none;color:inherit">Vittalle <em>Speciale</em></a>
-    <nav class="links" aria-label="Menu principal">
-      <a href="index.html">Início</a><a href="servicos.html">Serviços</a><a href="processo.html">Processo</a><a href="tecidos.html">Catálogo</a><a href="portfolio.html">Portfólio</a><a href="loja.html">Loja</a>
-    </nav>
-    <a class="cta-btn" href="https://wa.me/5521972672477?text=Ol%C3%A1%2C%20vi%20o%20site%20da%20Vittalle%20Speciale%20e%20gostaria%20de%20agendar%20uma%20prova.%20Posso%20informar%20o%20melhor%20dia%20e%20hor%C3%A1rio%3F" target="_blank" rel="noopener">Agendar prova</a>
-  </header>
-  <main id="conteudo">
-    <section class="location" style="margin-top:32px">
-      <div>
-        <span class="tag mono">Erro 404</span>
-        <h1>Esta página saiu da medida.</h1>
-        <div class="details">O endereço que você abriu não existe ou mudou de lugar. Volte ao início ou fale com a gente pelo WhatsApp.</div>
-        <div class="loc-actions">
-          <a class="btn-light" href="index.html">Voltar ao início</a>
-          <a class="btn-outline-light" href="https://wa.me/5521972672477?text=Ol%C3%A1%2C%20vi%20o%20site%20da%20Vittalle%20Speciale%20e%20gostaria%20de%20agendar%20uma%20prova.%20Posso%20informar%20o%20melhor%20dia%20e%20hor%C3%A1rio%3F" target="_blank" rel="noopener">Chamar no WhatsApp</a>
-        </div>
+<body data-page="Página não encontrada" data-topic="prova">
+
+<header class="top solid" id="top">
+  <a class="logo" href="index.html">Vittalle <i>Speciale</i></a>
+  <nav class="menu" id="menu" aria-label="Menu principal">
+    <a href="index.html">Início</a>
+    <a href="servicos.html">Serviços</a>
+    <a href="ocasioes.html">Ocasiões</a>
+    <a href="tecidos.html">Catálogo</a>
+    <a href="portfolio.html">Portfólio</a>
+    <a href="processo.html">Processo</a>
+    <a href="loja.html">A loja</a>
+  </nav>
+  <a class="btn gold sm cta" data-wa="Olá! Conheci a Vittalle pelo site e gostaria de agendar uma prova.">Agendar prova</a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-controls="menu" aria-expanded="false">Menu</button>
+</header>
+
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="brand">Erro 404</p>
+      <h1>Esta página saiu da medida.</h1>
+      <p class="lead">O endereço que você abriu não existe ou mudou de lugar. Volte ao início ou fale com a gente pelo WhatsApp.</p>
+      <div class="actions" style="margin-top:28px">
+        <a class="btn gold" href="index.html">Voltar ao início</a>
+        <a class="btn line" data-wa="Olá! Conheci a Vittalle pelo site e gostaria de falar com um alfaiate.">Chamar no WhatsApp</a>
       </div>
-      <nav class="quick-links" aria-label="Atalhos do site">
-        <span class="tag mono">Atalhos</span>
-        <a href="tecidos.html">Catálogo de tecidos e cores <span aria-hidden="true">→</span></a>
-        <a href="portfolio.html">Peças que já saíram daqui <span aria-hidden="true">→</span></a>
-        <a href="servicos.html#ocasioes">Roupa para casamento e eventos <span aria-hidden="true">→</span></a>
-        <a href="processo.html#duvidas">Perguntas frequentes <span aria-hidden="true">→</span></a>
-        <a href="loja.html#local">Endereço, horários e como chegar <span aria-hidden="true">→</span></a>
-      </nav>
-    </section>
-  </main>
-  <footer>
+    </div>
+  </section>
+  <section class="band ivory">
+    <div class="wrap narrow">
+      <h2>Atalhos</h2>
+      <ul class="who">
+        <li><a class="more-link" href="tecidos.html">Catálogo de tecidos e cores →</a></li>
+        <li><a class="more-link" href="portfolio.html">Peças que já saíram daqui →</a></li>
+        <li><a class="more-link" href="ocasioes.html">Roupa para casamento e eventos →</a></li>
+        <li><a class="more-link" href="processo.html#duvidas">Perguntas frequentes →</a></li>
+        <li><a class="more-link" href="loja.html">Endereço, horários e como chegar →</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="index.html">Vittalle <i>Speciale</i></a>
+    <address class="nap">Alfaiataria sob medida em Nova Iguaçu<br>Shopping Nova Iguaçu (Pedreira), Piso 1, Loja 3034 · Nova Iguaçu, RJ<br><a href="tel:+5521972672477">(21) 97267-2477</a> · <a href="https://www.instagram.com/vittalle.speciale" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/people/Vittalle-speciale/61560996083822/" target="_blank" rel="noopener">Facebook</a></address>
+    <nav class="foot-nav" aria-label="Páginas"><a href="index.html">Início</a><a href="servicos.html">Serviços</a><a href="ocasioes.html">Ocasiões</a><a href="tecidos.html">Catálogo</a><a href="portfolio.html">Portfólio</a><a href="processo.html">Processo</a><a href="loja.html">A loja</a></nav>
     <div class="festas-only foot-festas"><span aria-hidden="true">✦ </span>Um feliz Natal e um próspero Ano Novo!</div>
-    <div>© 2026 Vittalle Speciale — Alfaiataria Sob Medida <span class="site-version">· Versão 0.0.1042 (20/12/2026)</span></div>
-    <div class="foot-contact"><span>Shopping Nova Iguaçu · Piso 1 · Loja 3034</span><a href="tel:+5521972672477" aria-label="Ligar para a Vittalle Speciale: 21 97267-2477">(21) 97267-2477</a></div>
-    <div class="foot-nav"><a href="index.html">Início</a><a href="servicos.html">Serviços</a><a href="processo.html">Processo</a><a href="tecidos.html">Catálogo</a><a href="portfolio.html">Portfólio</a><a href="loja.html">Loja</a></div>
-  </footer>
-</div>
+    <p class="small">© 2026 Vittalle Speciale — Alfaiataria sob medida <span class="site-version">· Versão 0.0.1043 (22/12/2026)</span></p>
+  </div>
+</footer>
+
+<a class="wa-float" data-wa="Olá! Conheci a Vittalle pelo site e gostaria de falar com um alfaiate." aria-label="Falar com a Vittalle no WhatsApp"><span class="wa-tip">Fale com um alfaiate</span><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5 0-.8.4s-1 1-1 2.5 1 2.9 1.2 3.1 2 3.2 5 4.5c1.9.8 2.6.9 3.5.7.6 0 1.9-.8 2.1-1.5s.3-1.3.2-1.5-.3-.2-.6-.3z"/></svg></a>
+
+<script src="nova.js"></script>
 </body>
 </html>
