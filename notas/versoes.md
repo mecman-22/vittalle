@@ -7,6 +7,14 @@ Como registrar: a entrada mais nova fica no topo, com versão, data (horário de
 
 ---
 
+## 0.0.1044 — 22/12/2026
+- **Edição de Natal de volta (o Mec lembrou: "estás esquecendo do Natal"):**
+  - faixa dourada fixa no topo das 8 páginas: "✦ Especial de fim de ano · Um feliz Natal e um próspero Ano Novo!", com o botão "Ideias para as festas →". No celular, fica só a etiqueta e o botão;
+  - na página inicial, logo depois da abertura, o cartão "Natal e Réveillon, sob medida", com moldura dourada, estrelas que brilham devagar, os 3 botões de WhatsApp (Natal, Réveillon e Confraternização), o link para a linha Tropical e os votos;
+  - o painel "Fale com um alfaiate" ganhou o assunto "Natal e Réveillon" só nesse período;
+  - tudo isso some sozinho em 7/01, como antes.
+- nova.css e nova.js passaram a ter número de versão no endereço (?v=2), para quem já visitou o site receber os arquivos novos. (pedido do Mec · `COMMIT`)
+
 ## 0.0.1043 — 22/12/2026
 - **Nova versão do site no ar (pedido do Mec: "Publicar agora"):**
   - visual em preto, dourado champagne e marfim, com abertura em tela cheia e o título "Elegância não se compra pronta. Ela é feita para você.";

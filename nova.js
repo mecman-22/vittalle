@@ -73,6 +73,8 @@
     ['ajuste', 'Ajustar uma peça minha', 'gostaria de ajustar uma peça que já tenho.', false],
     ['outro', 'Outro assunto', 'gostaria de tirar uma dúvida.', false]
   ];
+  // na edição de festas (1º/12 a 6/01) entra o assunto de Natal e Réveillon
+  if (document.documentElement.classList.contains('festas')) TOPICS.splice(1, 0, ['festas', 'Natal e Réveillon', 'gostaria de uma peça para as festas de fim de ano.', true]);
   const fl = document.querySelector('.wa-float');
   const panel = document.createElement('div');
   panel.className = 'wa-panel';

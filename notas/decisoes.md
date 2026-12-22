@@ -15,6 +15,14 @@ O Mec aprovou e mandou publicar a nova versão ("Publicar agora"). Ela **substit
 - **WhatsApp:** o botão flutuante abre o painel "Fale com um alfaiate", com assuntos, status de loja aberta ou fechada e mensagem pronta. Toda mensagem termina com "(Enviada pelo site, página X)", e isso fica, por decisão do Mec.
 - **Portfólio:** as peças ficam no HTML, com Cor, Tecido e Acabamento. "—" quer dizer que ainda não foi informado e não aparece na foto ampliada. O Mec preenche pelo painel.
 - **Avaliações:** a seção "Quem veste Vittalle" só volta com avaliações reais enviadas pelo Mec.
+- **Edição de festas na nova versão (desde a 0.0.1044):**
+  - faixa dourada `.festas-bar` fixa no topo das 8 páginas;
+  - cartão `#festas` na página inicial, depois da abertura;
+  - votos no rodapé;
+  - assunto "Natal e Réveillon" no painel do WhatsApp.
+  Tudo com `festas-only`, que aparece só de 1º/12 a 6/01, e o script do `<head>` continua o mesmo (o hash da CSP não muda).
+- **Arquivos CSS e JS:** ao mudar nova.css ou nova.js, subir o `?v=` nas 8 páginas.
+- **Depois da publicação, a raiz vale como versão oficial.** notas/nova-versao/ ficou como histórico do projeto. As mudanças são feitas direto na raiz.
 - **Para mudar o site:** editar os arquivos da raiz direto. notas/nova-versao/ guarda a origem e o build.py, mas a raiz é a versão que vale. Se o Mec publicou pelo painel, a raiz já tem as mudanças dele.
 - **Para voltar à versão anterior:** `git revert` do commit da publicação de 22/12/2026 (`308e2ec`).
 
