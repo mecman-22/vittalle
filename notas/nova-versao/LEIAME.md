@@ -30,3 +30,4 @@ Esta pasta fica em notas/, que o _config.yml exclui do site publicado. Nada daqu
 ## Decisões do Mec para a nova versão
 - 20/12/2026: o título principal (h1) da página inicial nova é a frase da proposta, "Elegância não se compra pronta. Ela é feita para você." O slogan "A elegância na hora de vestir. Está na Vittalle" continua como citação em "Nossa excelência". Quando a nova versão for publicada, atualizar notas/decisoes.md (que hoje diz que o slogan é o h1) e o JSON-LD.
 - 20/12/2026: a nova versão usa a paleta da proposta: preto, dourado champagne (#c9a96b) e marfim. Isso substitui, para a nova versão, a recusa do dourado de 07/11 e a regra de grafite e prata. Quando ela for publicada, atualizar notas/decisoes.md e as instruções da rotina Vittalle+.
+- 22/12/2026: fica o aviso "(Enviada pelo site, página X)" no fim de toda mensagem de WhatsApp que sai do site.
