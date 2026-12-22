@@ -35,7 +35,7 @@
     ['oc-executivo', 'Executivo', 'Sofisticação para o ambiente profissional.', 'Homem de terno azul-marinho com colete em escritório', 'gostaria de ver opções de ternos para o trabalho.']
   ];
   if ($id('occ')) $id('occ').innerHTML = occ.map(([img, t, d, alt, m]) =>
-    `<a class="oc rv" data-wa="Olá! Conheci a Vittalle pelo site e ${esc(m)}">${pic(img, alt, '(max-width:900px) 100vw, 33vw')}<div><h3>${t}</h3><p>${d}</p><span>Falar com um alfaiate</span></div></a>`).join('');
+    `<a class="oc rv" href="ocasioes.html#${img.replace('oc-', '')}">${pic(img, alt, '(max-width:900px) 100vw, 33vw')}<div><h3>${t}</h3><p>${d}</p><span>Ver como a gente ajuda</span></div></a>`).join('');
 
   const items = [
     ['v-terno-marinho', 'Ternos', 'Terno azul-marinho com colete', 'Homem de terno azul-marinho com colete e gravata azul-clara'],
@@ -113,6 +113,7 @@
     ['casamento', 'Terno para casamento', 'vou a um casamento e gostaria de ver opções de terno.', true],
     ['formatura', 'Formatura', 'tenho uma formatura e gostaria de ver opções de terno.', true],
     ['trabalho', 'Ternos para o trabalho', 'gostaria de ver opções de ternos para o trabalho.', false],
+    ['grupo', 'Trajes para um grupo', 'gostaria de organizar trajes para um grupo (padrinhos ou amigos) que vai ao mesmo evento.', true],
     ['peca', 'Consultar uma peça', 'vi uma peça no site e gostaria de consultar a disponibilidade.', false],
     ['ajuste', 'Ajustar uma peça minha', 'gostaria de ajustar uma peça que já tenho.', false],
     ['outro', 'Outro assunto', 'gostaria de tirar uma dúvida.', false]
@@ -156,11 +157,9 @@
   // Assunto inicial conforme o que a pessoa está vendo.
   function guessTopic() {
     if (PAGE === 'Portfólio') return 'peca';
-    const occ = document.getElementById('ocasioes'), vit = document.getElementById('vitrine');
-    const inView = (el) => { if (!el) return false; const r = el.getBoundingClientRect(); return r.top < innerHeight * 0.6 && r.bottom > innerHeight * 0.4; };
-    if (inView(occ)) return 'casamento';
-    if (inView(vit)) return 'peca';
-    return 'prova';
+    const inView = (el) => { const r = el.getBoundingClientRect(); return r.top < innerHeight * 0.6 && r.bottom > innerHeight * 0.4; };
+    for (const el of document.querySelectorAll('section[data-topic]')) if (inView(el)) return el.dataset.topic;
+    return document.body.dataset.topic || 'prova';
   }
   function openPanel() {
     topic = guessTopic(); edited = false;

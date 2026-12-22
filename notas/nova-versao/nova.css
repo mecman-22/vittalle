@@ -197,6 +197,39 @@ footer{ background:#000; padding:48px 0; border-top:1px solid var(--line); }
 @media (max-width:800px){ .lb-in{ grid-template-columns:1fr; } .lb-fig, .lb-fig img{ max-height:60vh; } .lb-info{ padding:26px 22px 22px; } }
 
 
+
+/* ocasiões */
+.jump{ display:flex; flex-wrap:wrap; gap:8px; margin-top:30px; }
+.jump a{ min-height:42px; display:inline-flex; align-items:center; padding:0 16px; border:1px solid var(--line); border-radius:30px; text-decoration:none; font-size:14px; }
+.jump a:hover{ border-color:var(--gold); color:var(--gold-2); }
+.occ-sec h2{ margin:6px 0 18px; }
+.occ-sec p{ max-width:56ch; }
+.kicker{ font-family:var(--serif); font-style:italic; font-size:19px; color:var(--gold); margin:0; }
+.band.ivory .kicker{ color:#8a6c35; }
+.split.rev > figure{ order:2; }
+@media (max-width:900px){ .split.rev > figure{ order:0; } }
+.who{ list-style:none; padding:0; margin:24px 0 28px; border-top:1px solid rgba(27,26,24,.15); }
+.who li{ padding:14px 0; border-bottom:1px solid rgba(27,26,24,.15); display:grid; gap:4px; }
+.who b{ font-family:var(--serif); font-weight:500; font-size:19px; }
+.who span{ color:var(--ink-soft); font-size:15px; }
+.who.dark-list, .who.dark-list li{ border-color:var(--line); }
+.who.dark-list span{ color:rgba(244,239,230,.72); }
+.occ-sec .actions .btn, .early .btn{ margin-top:0; }
+.btn.line-dark{ border:1px solid var(--ink); color:var(--ink); }
+.btn.line-dark:hover{ background:rgba(27,26,24,.06); }
+.dress{ display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
+.dress article{ border:1px solid var(--line); padding:24px; }
+.dress h3{ font-size:22px; color:var(--gold-2); margin-bottom:10px; }
+.dress p{ margin:0; opacity:.82; font-size:15px; }
+.actions.center{ justify-content:center; margin-top:34px; }
+@media (max-width:900px){ .dress{ grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+@media (max-width:520px){ .dress{ grid-template-columns:1fr; } }
+.early{ background:var(--black); color:var(--ivory); padding:32px; }
+.early h3{ font-size:26px; color:var(--gold-2); margin-bottom:10px; }
+.early p{ opacity:.85; }
+.early ol{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px 28px; padding-left:20px; margin:18px 0 0; color:var(--gold-2); font-size:14px; }
+.early li{ padding-left:4px; }
+
 /* painel do WhatsApp */
 .wa-float.on svg{ animation:none; background:#176c43; }
 .wa-float.on .wa-tip{ opacity:0 !important; }

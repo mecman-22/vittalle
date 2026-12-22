@@ -11,6 +11,7 @@ Esta pasta fica em notas/, que o _config.yml exclui do site publicado. Nada daqu
 ## Arquivos
 - index.html, nova.css e nova.js: a página inicial nova.
 - portfolio.html e portfolio.js: o portfólio novo, com as 12 fotos reais do portfólio atual. Tem filtros (Todos, Ternos, Blazers, Esporte Fino, Acessórios, Calçados) e foto ampliada com categoria, cor, tecido e acabamento (só aparece o que estiver preenchido), anterior e próxima e o botão "Consultar disponibilidade". Para preencher tecido e acabamento, editar a lista items em portfolio.js.
+- ocasioes.html: página de ocasiões especiais, com Casamentos, Formaturas e Executivo, guia de trajes do convite, grupos e "Quanto antes, melhor". Os cartões de ocasião da página inicial levam para cá (ocasioes.html#casamento, #formatura, #executivo). Os textos vêm do que já está confirmado nas perguntas frequentes do site. As fotos são de referência.
 - WhatsApp (nova.js, desde 22/12/2026):
   - o botão flutuante abre o painel "Fale com um alfaiate", com 7 assuntos, nome e data do evento opcionais e a mensagem pronta e editável;
   - o painel mostra se a loja está aberta agora, pelo horário de Brasília, com seg. a sáb. das 10h às 22h e domingo das 13h às 21h. Feriados não são detectados, por isso o painel mostra a linha de horários;
