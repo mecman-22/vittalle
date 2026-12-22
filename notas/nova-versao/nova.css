@@ -98,6 +98,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible{ outline:2px solid 
 .perks span{ color:var(--ink-soft); font-size:15px; }
 @media (max-width:900px){ .split{ grid-template-columns:1fr; } .tall{ aspect-ratio:4/3; } }
 
+.pf-item{ cursor:pointer; }
+.pf-data{ margin:6px 0 4px; font-size:13px; color:var(--ink-soft); }
+.pf-data div{ display:flex; gap:6px; }
+.pf-data dt{ font-weight:600; } .pf-data dd{ margin:0; }
+
 /* ocasiões */
 .occ{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; }
 .oc{ position:relative; min-height:420px; overflow:hidden; display:flex; align-items:end; text-decoration:none; cursor:pointer; }

@@ -6,80 +6,15 @@
   const PAGE = document.body.dataset.page || 'site';
   const tag = (msg) => msg + '\n\n(Enviada pelo site, página ' + PAGE + ')';
   const wa = (msg) => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(tag(msg));
-  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const pic = (name, alt, sizes) => `<img src="img/${name}-800.webp" srcset="img/${name}-800.webp 800w, img/${name}-1600.webp 1600w" sizes="${sizes}" alt="${esc(alt)}" loading="lazy">`;
 
-  const cats = [
-    ['cat-ternos', 'Ternos e Blazers', 'Corte estruturado sob medida, para o grande dia e para o dia a dia.', 'Terno cinza risca de giz trespassado, em biblioteca', 'gostaria de conhecer os modelos de ternos e blazers.'],
-    ['cat-esporte', 'Esporte Fino', 'Peças versáteis que vão do escritório ao compromisso social.', 'Conjunto xadrez claro com colete, em sofá de veludo', 'gostaria de conhecer as peças de esporte fino.'],
-    ['cat-acessorios', 'Acessórios', 'Cintos, lenços e os detalhes que fecham o conjunto.', 'Cintos de couro expostos na loja Vittalle', 'gostaria de conhecer os acessórios.'],
-    ['cat-calcados', 'Calçados', 'Sapatos para acompanhar o caimento do seu terno.', 'Sapatos e malhas em exposição na loja Vittalle', 'gostaria de conhecer os calçados.']
-  ];
   const $id = (i) => document.getElementById(i);
-  if ($id('cats')) $id('cats').innerHTML = cats.map(([img, t, d, alt, m]) =>
-    `<a class="cat rv" data-wa="Olá! Conheci a Vittalle pelo site e ${esc(m)}">${pic(img, alt, '(max-width:520px) 100vw, (max-width:900px) 50vw, 25vw')}<div><h3>${t}</h3><p>${d}</p><span>Conhecer</span></div></a>`).join('');
-
-  const ico = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M4 12.5l5 5L20 6.5"/></svg>';
-  const perks = [
-    ['Atendimento personalizado', 'Você conversa com quem vai fazer a sua peça, com calma e sem pressa.'],
-    ['Peças sob medida', 'Medidas tiradas no seu corpo, para um caimento que é só seu.'],
-    ['Acabamento cuidadoso', 'Cada detalhe é decidido com você, da lapela ao botão.'],
-    ['Ajustes pós-entrega', 'Se algo precisar de retoque depois da entrega, é só falar com a gente.'],
-    ['Orientação de tecidos e cortes', 'Ajudamos a escolher o tecido e o corte certos para a ocasião e a estação.']
-  ];
-  if ($id('perks')) $id('perks').innerHTML = perks.map(([t, d]) => `<li class="rv">${ico}<b>${t}</b><span>${d}</span></li>`).join('');
-
-  const occ = [
-    ['oc-casamento', 'Casamentos', 'Elegância para momentos inesquecíveis.', 'Noivo de terno azul-marinho com flor na lapela', 'vou a um casamento e gostaria de ver opções de terno. Posso informar a data?'],
-    ['oc-formatura', 'Formaturas', 'Vista-se à altura da conquista.', 'Homem de terno azul-marinho em salão com lustre de cristal', 'tenho uma formatura e gostaria de ver opções de terno. Posso informar a data?'],
-    ['oc-executivo', 'Executivo', 'Sofisticação para o ambiente profissional.', 'Homem de terno azul-marinho com colete em escritório', 'gostaria de ver opções de ternos para o trabalho.']
-  ];
-  if ($id('occ')) $id('occ').innerHTML = occ.map(([img, t, d, alt, m]) =>
-    `<a class="oc rv" href="ocasioes.html#${img.replace('oc-', '')}">${pic(img, alt, '(max-width:900px) 100vw, 33vw')}<div><h3>${t}</h3><p>${d}</p><span>Ver como a gente ajuda</span></div></a>`).join('');
-
-  const items = [
-    ['v-terno-marinho', 'Ternos', 'Terno azul-marinho com colete', 'Homem de terno azul-marinho com colete e gravata azul-clara'],
-    ['v-blazer-xadrez', 'Blazers', 'Blazer xadrez azul', 'Homem de blazer xadrez azul sentado ao balcão'],
-    ['v-terno-preto', 'Ternos', 'Terno preto com colete', 'Terno preto com colete e gravata de bolinhas, fundo escuro'],
-    ['v-esporte-bege', 'Esporte Fino', 'Conjunto bege com colete', 'Conjunto bege com colete e gravata azul'],
-    ['v-terno-grafite', 'Ternos', 'Terno grafite com colete', 'Homem ajustando o punho de terno grafite em salão com lustres'],
-    ['v-blazer-principe', 'Blazers', 'Trespassado príncipe de gales', 'Paletó trespassado xadrez claro, em poltrona junto à lareira'],
-    ['v-sandalia', 'Acessórios', 'Sandália de couro', 'Sandália de couro da loja Vittalle'],
-    ['v-terno-azul', 'Ternos', 'Terno azul com colete trespassado', 'Homem de terno azul com colete trespassado em poltrona de couro'],
-    ['v-esporte-risca', 'Esporte Fino', 'Costume cinza risca', 'Homem de costume cinza risca encostado em parede de mármore'],
-    ['v-blazer-azul', 'Blazers', 'Blazer xadrez azul-marinho', 'Homem de blazer xadrez azul-marinho em poltrona de couro'],
-    ['cat-acessorios', 'Acessórios', 'Cintos de couro', 'Cintos de couro da loja Vittalle']
-  ];
-  const kinds = ['Todos', 'Ternos', 'Blazers', 'Esporte Fino', 'Acessórios'];
-  if ($id('grid')) {
-  document.getElementById('filters').innerHTML = kinds.map((k, i) => `<button type="button" data-k="${k}" aria-pressed="${i === 0}">${k}</button>`).join('');
-  document.getElementById('grid').innerHTML = items.map(([img, k, t, alt]) =>
-    `<a class="item rv" data-k="${k}" data-wa="Olá! Conheci a Vittalle pelo site e gostaria de consultar a disponibilidade: ${esc(t)} (${esc(k)}).">
-      <figure>${pic(img, alt, '(max-width:900px) 50vw, 25vw')}</figure><p>${k}</p><h3>${t}</h3><span>Consultar disponibilidade</span></a>`).join('');
-  document.getElementById('filters').addEventListener('click', (e) => {
+  // Vitrine da inicial: filtros (o conteúdo fica no HTML, para o Google e para o painel de edição)
+  if ($id('filters')) $id('filters').addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
     document.querySelectorAll('#filters button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     document.querySelectorAll('#grid .item').forEach((it) => { it.hidden = b.dataset.k !== 'Todos' && it.dataset.k !== b.dataset.k; });
   });
-  }
-
-  const steps = [
-    ['Consulta e medidas', 'Conversamos sobre ocasião, caimento e tecido. Suas medidas são tiradas com calma.'],
-    ['Escolha do tecido', 'Você decide entre as opções de tecido e acabamento, com a nossa orientação.'],
-    ['Prova', 'A peça é ajustada no seu corpo, ao vivo, antes do acabamento final.'],
-    ['Entrega', 'A peça pronta para vestir, com ajustes pós-entrega à disposição.']
-  ];
-  if ($id('steps')) $id('steps').innerHTML = steps.map(([t, d]) => `<li class="rv"><h3>${t}</h3><p>${d}</p></li>`).join('');
-
-  const faq = [
-    ['Onde fica a Vittalle Speciale?', 'No Shopping Nova Iguaçu (Pedreira), Piso 1, Loja 3034.'],
-    ['Preciso marcar horário?', 'Pode ir direto à loja no horário de funcionamento. Se preferir, chame no WhatsApp e conte a ocasião para combinarmos a sua prova.'],
-    ['Quais tamanhos vocês fazem?', 'Depende da linha de tecido: do 44 ao 70 no Fio Tinto e Elastano Liso, do 44 ao 66 no Oxford e do 46 ao 60 no Tropical e na Lã.'],
-    ['Vocês ajustam peças que eu já tenho?', 'Sim. Ajustamos caimento, comprimento e estrutura de peças que você já tem.'],
-    ['Quais formas de pagamento vocês aceitam?', 'Cartão de crédito, cartão de débito, dinheiro e Pix.']
-  ];
-  if ($id('faq')) $id('faq').innerHTML = faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
   document.querySelectorAll('[data-wa]').forEach((a) => { a.href = wa(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; });
 
