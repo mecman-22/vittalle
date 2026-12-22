@@ -16,7 +16,7 @@ O Mec aprovou e mandou publicar a nova versão ("Publicar agora"). Ela **substit
 - **Portfólio:** as peças ficam no HTML, com Cor, Tecido e Acabamento. "—" quer dizer que ainda não foi informado e não aparece na foto ampliada. O Mec preenche pelo painel.
 - **Avaliações:** a seção "Quem veste Vittalle" só volta com avaliações reais enviadas pelo Mec.
 - **Para mudar o site:** editar os arquivos da raiz direto. notas/nova-versao/ guarda a origem e o build.py, mas a raiz é a versão que vale. Se o Mec publicou pelo painel, a raiz já tem as mudanças dele.
-- **Para voltar à versão anterior:** `git revert` do commit da publicação de 22/12/2026.
+- **Para voltar à versão anterior:** `git revert` do commit da publicação de 22/12/2026 (`308e2ec`).
 
 ## Versão anterior (histórico): 0.0.1026 (11/12/2026)
 

@@ -16,7 +16,7 @@ Como registrar: a entrada mais nova fica no topo, com versão, data (horário de
   - menu do celular e rodapé com endereço, telefone e redes, iguais em todas as páginas;
   - SEO local: títulos e descrições com Nova Iguaçu, dados da loja para o Google (ClothingStore, FAQPage e BreadcrumbList) e Ocasiões no mapa do site;
   - painel de edição adaptado às páginas novas.
-- Publicado pelo build.py de notas/nova-versao. Para voltar atrás: `git revert` deste commit. (pedido do Mec · `COMMIT`)
+- Publicado pelo build.py de notas/nova-versao. Para voltar atrás: `git revert` deste commit. (pedido do Mec · `308e2ec`)
 
 ## 0.0.1042 — 20/12/2026
 - **Painel de edição com muito mais recursos para os editores (pedido do Mec).** Além dos textos, agora dá para:
