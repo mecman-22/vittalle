@@ -13,7 +13,7 @@ Como registrar: a entrada mais nova fica no topo, com versão, data (horário de
   - na página inicial, logo depois da abertura, o cartão "Natal e Réveillon, sob medida", com moldura dourada, estrelas que brilham devagar, os 3 botões de WhatsApp (Natal, Réveillon e Confraternização), o link para a linha Tropical e os votos;
   - o painel "Fale com um alfaiate" ganhou o assunto "Natal e Réveillon" só nesse período;
   - tudo isso some sozinho em 7/01, como antes.
-- nova.css e nova.js passaram a ter número de versão no endereço (?v=2), para quem já visitou o site receber os arquivos novos. (pedido do Mec · `COMMIT`)
+- nova.css e nova.js passaram a ter número de versão no endereço (?v=2), para quem já visitou o site receber os arquivos novos. (pedido do Mec · `8bb1d88`)
 
 ## 0.0.1043 — 22/12/2026
 - **Nova versão do site no ar (pedido do Mec: "Publicar agora"):**
