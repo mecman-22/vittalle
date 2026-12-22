@@ -15,7 +15,7 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 DIST = os.path.join(HERE, 'dist')
 
 # Fotos de referência (enviadas pelo Mec, não são da Vittalle). Só vão ao ar se o Mec confirmar que pode usar.
-FOTOS_REFERENCIA_LIBERADAS = False
+FOTOS_REFERENCIA_LIBERADAS = True  # 22/12/2026: o Mec confirmou que todas foram geradas por IA e podem ser usadas
 REFERENCIA = ['hero', 'cat-ternos', 'cat-esporte', 'excelencia', 'oc-casamento', 'oc-formatura', 'oc-executivo',
               'v-terno-marinho', 'v-terno-preto', 'v-terno-grafite', 'v-terno-azul', 'v-blazer-xadrez', 'v-blazer-principe',
               'v-blazer-azul', 'v-esporte-bege', 'v-esporte-risca']

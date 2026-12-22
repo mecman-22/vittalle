@@ -1,6 +1,6 @@
 # Como publicar a nova versão
 
-Situação em 22/12/2026: o pacote está pronto e testado, mas a **publicação está bloqueada até resolver as fotos de referência**.
+Situação em 22/12/2026: o pacote está pronto e testado. As fotos de referência foram liberadas pelo Mec (geradas por IA). Falta só a aprovação final para publicar.
 
 ## O pacote
 
