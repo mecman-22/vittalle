@@ -19,7 +19,7 @@
   const kinds = ['Todos', 'Ternos', 'Blazers', 'Esporte Fino', 'Acessórios', 'Calçados'];
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const msg = (it) => `Olá! Vi no portfólio da Vittalle a peça "${it[2]}" (${it[1]}) e gostaria de consultar a disponibilidade.`;
-  const wa = (m) => 'https://wa.me/5521972672477?text=' + encodeURIComponent(m);
+  const wa = (m) => 'https://wa.me/5521972672477?text=' + encodeURIComponent(m + '\n\n(Enviada pelo site, página Portfólio)');
   const src = (f, w) => `img/p-${f}-${w}.webp`;
 
   const grid = document.getElementById('pfGrid');

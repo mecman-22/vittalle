@@ -196,6 +196,34 @@ footer{ background:#000; padding:48px 0; border-top:1px solid var(--line); }
 .lb-x{ position:absolute; top:10px; right:10px; width:44px; padding:0; font-size:26px; line-height:1; border:0; }
 @media (max-width:800px){ .lb-in{ grid-template-columns:1fr; } .lb-fig, .lb-fig img{ max-height:60vh; } .lb-info{ padding:26px 22px 22px; } }
 
+
+/* painel do WhatsApp */
+.wa-float.on svg{ animation:none; background:#176c43; }
+.wa-float.on .wa-tip{ opacity:0 !important; }
+.wa-panel{ position:fixed; right:20px; bottom:92px; z-index:31; width:min(380px, calc(100vw - 24px)); max-height:calc(100svh - 110px); overflow:auto; background:var(--ivory); color:var(--ink); padding:20px; box-shadow:0 24px 60px rgba(0,0,0,.5); border-top:3px solid var(--gold); }
+.wa-head{ display:flex; justify-content:space-between; gap:10px; }
+.wa-head h2{ font-size:24px; }
+.wa-status{ margin:6px 0 0; font-size:14px; color:#8a1f1f; }
+.wa-status.open{ color:#1d6b40; }
+.wa-status.open::before{ content:""; display:inline-block; width:8px; height:8px; border-radius:50%; background:#1f8f58; margin-right:6px; }
+.wa-hours{ margin:2px 0 0; font-size:12px; color:var(--ink-soft); }
+.wa-x{ width:44px; height:44px; margin:-10px -10px 0 0; border:0; background:none; font-size:26px; cursor:pointer; color:var(--ink); }
+.wa-q{ margin:16px 0 8px; font-weight:600; font-size:14px; }
+.wa-topics{ display:flex; flex-wrap:wrap; gap:6px; }
+.wa-topics button{ min-height:38px; padding:0 12px; border:1px solid rgba(27,26,24,.25); border-radius:20px; background:#fff; color:var(--ink); font:500 13px var(--sans); cursor:pointer; }
+.wa-topics button[aria-pressed="true"]{ background:var(--ink); color:var(--ivory); border-color:var(--ink); }
+.wa-fields{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
+.wa-panel label{ display:flex; flex-direction:column; gap:4px; font-size:13px; font-weight:600; }
+.wa-panel label i{ font-style:normal; font-weight:400; color:var(--ink-soft); }
+.wa-panel label[hidden]{ display:none; }
+.wa-panel{ padding-bottom:24px; }
+.wa-panel input, .wa-panel textarea{ font:16px var(--sans); padding:9px 10px; border:1px solid rgba(27,26,24,.25); background:#fff; color:var(--ink); border-radius:2px; width:100%; }
+.wa-msg{ margin-top:12px; }
+.wa-msg textarea{ resize:vertical; font-size:15px; }
+.wa-go{ width:100%; margin-top:14px; }
+.wa-num{ margin:10px 0 0; text-align:center; font-size:13px; color:var(--ink-soft); }
+@media (max-width:520px){ .wa-panel{ right:12px; bottom:86px; } .wa-fields{ grid-template-columns:1fr; } }
+
 /* entrada suave */
 .js .rv{ opacity:0; transform:translateY(18px); transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
 .js .rv.in{ opacity:1; transform:none; }

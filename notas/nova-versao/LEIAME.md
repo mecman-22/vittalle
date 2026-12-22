@@ -11,6 +11,11 @@ Esta pasta fica em notas/, que o _config.yml exclui do site publicado. Nada daqu
 ## Arquivos
 - index.html, nova.css e nova.js: a página inicial nova.
 - portfolio.html e portfolio.js: o portfólio novo, com as 12 fotos reais do portfólio atual. Tem filtros (Todos, Ternos, Blazers, Esporte Fino, Acessórios, Calçados) e foto ampliada com categoria, cor, tecido e acabamento (só aparece o que estiver preenchido), anterior e próxima e o botão "Consultar disponibilidade". Para preencher tecido e acabamento, editar a lista items em portfolio.js.
+- WhatsApp (nova.js, desde 22/12/2026):
+  - o botão flutuante abre o painel "Fale com um alfaiate", com 7 assuntos, nome e data do evento opcionais e a mensagem pronta e editável;
+  - o painel mostra se a loja está aberta agora, pelo horário de Brasília, com seg. a sáb. das 10h às 22h e domingo das 13h às 21h. Feriados não são detectados, por isso o painel mostra a linha de horários;
+  - o assunto inicial depende do que a pessoa está vendo: o Portfólio abre em "Consultar uma peça", Ocasiões em "Casamento", a Vitrine em "Consultar uma peça";
+  - toda mensagem do site termina com "(Enviada pelo site, página X)", com X vindo de body[data-page], para o Mec saber de onde veio o contato.
 - fonts/: cópia das fontes do site.
 - img/: fotos em WebP (800 e 1600 px). **Não vão para o GitHub** (estão no .gitignore). As fotos de referência foram enviadas pelo Mec no chat e não são fotos da Vittalle; o repositório é público. As de acessórios, calçados e sandália saíram de img/fotos/ do site. Cópia de todas na prévia do Claude.
 
