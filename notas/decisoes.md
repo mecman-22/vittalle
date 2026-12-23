@@ -6,7 +6,12 @@ Antes de mudar o site, leia este arquivo. Só mude o que está aqui se o Mec ped
 
 O Mec aprovou e mandou publicar a nova versão ("Publicar agora"). Ela **substitui** a versão 0.0.1026, descrita mais abaixo só como histórico. Os arquivos de trabalho e as notas dela estão em `notas/nova-versao/` (LEIAME.md, SEO.md, PUBLICAR.md e build.py).
 
-- **Visual:** preto (#0d0d0e), dourado champagne (#c9a96b) e marfim (#f4efe6). Títulos em Fraunces e textos em Inter, servidas pelo próprio site. Isso substitui o grafite e prata e a recusa do dourado de 07/11.
+- **Visual (desde a 0.0.1045, 23/12/2026): prata e preto.** O Mec pediu "prata e preto" e o dourado saiu.
+  - Cores: preto #0d0d0e, prata #c9cbd0 / #eceef1, cinza #5c5f66 para detalhes sobre fundo claro e claro neutro #f2f2f3.
+  - Títulos em Fraunces e textos em Inter, servidas pelo próprio site.
+  - **Não voltar ao dourado.** O dourado valeu só na 0.0.1043 e na 0.0.1044.
+- **"V" da Vittalle na abertura (0.0.1045):** "V" prata grande, com "VITTALLE SPECIALE" embaixo, no espaço escuro à direita da foto de abertura (`.hero-mark`). Aparece em telas a partir de 1100 px.
+- **Régua no lado esquerdo (0.0.1045):** faixa preta de 46 px, com marcas a cada 10, 50 e 100 px e números a cada 100 px, que acompanha a altura da página. Uma marca prata mostra em que ponto a pessoa está, em "cm". Aparece só a partir de 901 px de largura e é criada pelo nova.js (`.ruler`, `.ruler-mark`).
 - **Título principal (h1) da página inicial:** "Elegância não se compra pronta. Ela é feita para você." O slogan "A elegância na hora de vestir. Está na Vittalle" continua como citação em "Nossa excelência" e no JSON-LD.
 - **Abertura:** foto em tela cheia (img/nova/hero-*). O banner antigo com o logo saiu da página inicial. O arquivo img/banner.jpg continua no repositório e na imagem de compartilhamento.
 - **Páginas (7, mais a 404):** index, servicos, ocasioes (nova), tecidos (Catálogo, o endereço não muda), portfolio, processo e loja. O menu e o rodapé são iguais em todas, com o botão "Menu" no celular.

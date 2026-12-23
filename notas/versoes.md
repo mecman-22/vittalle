@@ -7,6 +7,12 @@ Como registrar: a entrada mais nova fica no topo, com versão, data (horário de
 
 ---
 
+## 0.0.1045 — 23/12/2026
+- **Prata e preto (pedido do Mec):** o dourado saiu do site inteiro. Botões, detalhes, faixa de Natal, molduras e o ícone da aba agora são prata, sobre preto e cinza-claro.
+- **Logo "V" na abertura:** "V" prata grande, com "VITTALLE SPECIALE" embaixo, no espaço escuro à direita da foto, no computador.
+- **Régua do lado esquerdo:** no computador, uma régua preta com marcas prata mede a página de cima a baixo, com números a cada 100 px. Uma marca mostra em que "cm" do site a pessoa está enquanto rola.
+- nova.css e nova.js passaram para ?v=4. (pedido do Mec · `COMMIT`)
+
 ## 0.0.1044 — 22/12/2026
 - **Edição de Natal de volta (o Mec lembrou: "estás esquecendo do Natal"):**
   - faixa dourada fixa no topo das 8 páginas: "✦ Especial de fim de ano · Um feliz Natal e um próspero Ano Novo!", com o botão "Ideias para as festas →". No celular, fica só a etiqueta e o botão;

@@ -1,4 +1,4 @@
-/* Vittalle Speciale — nova versão */
+/* Vittalle Speciale */
 {
   document.documentElement.classList.add('js');
   const WA = '5521972672477';
@@ -43,6 +43,36 @@
   };
   addEventListener('hashchange', openHash);
   openHash();
+
+
+  /* régua do lado esquerdo: acompanha a altura da página, com números a cada 100 px (como centímetros)
+     e uma marca que mostra quanto da página já foi "medido" */
+  const ruler = document.createElement('div');
+  ruler.className = 'ruler';
+  ruler.setAttribute('aria-hidden', 'true');
+  const mark = document.createElement('div');
+  mark.className = 'ruler-mark'; mark.setAttribute('aria-hidden', 'true'); mark.innerHTML = '<span></span>';
+  document.body.prepend(ruler, mark);
+  document.body.classList.add('has-ruler');
+  const drawRuler = () => {
+    const h = document.documentElement.scrollHeight;
+    ruler.style.height = h + 'px';
+    let html = '';
+    for (let y = 100; y < h; y += 100) html += `<i style="top:${y}px">${y / 10}</i>`;
+    ruler.innerHTML = html;
+  };
+  const moveMark = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    const p = h > 0 ? scrollY / h : 0;
+    const y = 140 + p * (innerHeight - 190);
+    mark.style.top = y + 'px';
+    mark.firstChild.textContent = Math.round((scrollY + y) / 10) + ' cm';
+  };
+  drawRuler(); moveMark();
+  addEventListener('resize', () => { drawRuler(); moveMark(); });
+  addEventListener('load', () => { drawRuler(); moveMark(); });
+  addEventListener('scroll', moveMark, { passive: true });
+  if ('ResizeObserver' in window) new ResizeObserver(() => drawRuler()).observe(document.body);
 
   const reveal = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); } }), { threshold: 0.12 });
   document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 80 + 'ms'; reveal.observe(el); });
