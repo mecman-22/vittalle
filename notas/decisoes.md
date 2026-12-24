@@ -10,7 +10,7 @@ O Mec aprovou e mandou publicar a nova versão ("Publicar agora"). Ela **substit
   - Cores: preto #0d0d0e, dourado champagne #c9a96b / #e3cc9b, dourado escuro #8a6c35 sobre fundo claro e marfim #f4efe6.
   - Títulos em Fraunces e textos em Inter, servidas pelo próprio site.
   - Histórico: dourado na 0.0.1043 e 0.0.1044, prata e preto só na 0.0.1045, dourado de novo desde a 0.0.1046.
-- **"V" da Vittalle na abertura (0.0.1045, dourado desde a 0.0.1046):** "V" grande, em dourado, com "VITTALLE SPECIALE" embaixo, no espaço escuro à direita da foto de abertura (`.hero-mark`). Aparece em telas a partir de 1100 px.
+- **"V" da Vittalle na abertura (0.0.1045, dourado desde a 0.0.1046):** "V" grande, em dourado, sozinho (o "VITTALLE SPECIALE" embaixo saiu na 0.0.1047, a pedido do Mec), no espaço escuro à direita da foto de abertura (`.hero-mark`). Aparece em telas a partir de 1100 px.
 - **Régua no lado esquerdo (0.0.1045):** faixa preta de 46 px, com marcas douradas a cada 10, 50 e 100 px e números a cada 100 px, que acompanha a altura da página. Uma marca dourada mostra em que ponto a pessoa está, em "cm". Aparece só a partir de 901 px de largura e é criada pelo nova.js (`.ruler`, `.ruler-mark`).
 - **Título principal (h1) da página inicial:** "Elegância não se compra pronta. Ela é feita para você." O slogan "A elegância na hora de vestir. Está na Vittalle" continua como citação em "Nossa excelência" e no JSON-LD.
 - **Abertura:** foto em tela cheia (img/nova/hero-*). O banner antigo com o logo saiu da página inicial. O arquivo img/banner.jpg continua no repositório e na imagem de compartilhamento.

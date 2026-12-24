@@ -383,7 +383,6 @@ html.festas{ scroll-padding-top:118px; }
 .hero-mark b{ font-family:var(--serif); font-weight:600; font-size:clamp(170px, 19vw, 320px); line-height:.82;
   background:linear-gradient(165deg, #fff6e0 0%, #e3cc9b 28%, #8a6c35 55%, #f1dfb4 74%, #b8955a 100%); -webkit-background-clip:text; background-clip:text; color:transparent;
   filter:drop-shadow(0 14px 34px rgba(0,0,0,.65)); }
-.hero-mark span{ font:500 12px var(--sans); letter-spacing:.42em; color:#c9a96b; padding-left:.42em; border-top:1px solid rgba(201,169,107,.4); padding-top:12px; }
 @media (max-width:1100px){ .hero-mark{ display:none; } }
 
 /* régua no lado esquerdo, que mede a página (só em telas largas) */
