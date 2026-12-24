@@ -14,7 +14,7 @@ Como registrar: a entrada mais nova fica no topo, com versão, data (horário de
   - o ícone da aba;
   - o "V" da abertura;
   - a régua da esquerda.
-- nova.css e nova.js passaram para ?v=5. (pedido do Mec · `COMMIT`)
+- nova.css e nova.js passaram para ?v=5. (pedido do Mec · `33f1d66`)
 
 ## 0.0.1045 — 23/12/2026
 - **Prata e preto (pedido do Mec):** o dourado saiu do site inteiro. Botões, detalhes, faixa de Natal, molduras e o ícone da aba agora são prata, sobre preto e cinza-claro.
