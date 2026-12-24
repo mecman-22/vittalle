@@ -8,7 +8,7 @@ Como registrar: a entrada mais nova fica no topo, com versão, data (horário de
 ---
 
 ## 0.0.1047 — 24/12/2026
-- **Início:** saiu a linha e o texto "VITTALLE SPECIALE" embaixo do "V" dourado da abertura. Fica só o "V". (pedido do Mec · `COMMIT`)
+- **Início:** saiu a linha e o texto "VITTALLE SPECIALE" embaixo do "V" dourado da abertura. Fica só o "V". (pedido do Mec · `a564fd4`)
 
 ## 0.0.1046 — 24/12/2026
 - **Preto e dourado de novo (pedido do Mec):** o site mantém tudo da 0.0.1045, mas volta ao dourado champagne no lugar do prata. Mudaram para dourado:
